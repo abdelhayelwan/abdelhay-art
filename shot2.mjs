@@ -1,0 +1,11 @@
+import { chromium } from 'playwright-core';
+const [path, tag, width] = process.argv.slice(2);
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await browser.newContext({ viewport: { width: Number(width||1440), height: 900 }, locale: 'ar-EG' });
+const page = await ctx.newPage();
+await page.goto('http://127.0.0.1:4321' + path, { waitUntil: 'networkidle' });
+await page.evaluate(() => { document.querySelectorAll('[data-reveal]').forEach(e => e.classList.add('is-in')); });
+await page.waitForTimeout(600);
+await page.screenshot({ path: `/tmp/${tag}.png`, fullPage: true });
+console.log(tag, 'ok');
+await browser.close();

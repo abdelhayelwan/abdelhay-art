@@ -32,6 +32,7 @@ export const site = {
 export const nav = [
   { label: 'الأعمال', href: '/work/' },
   { label: 'أدوات', href: '/tools/' },
+  { label: 'كتابة', href: '/writing/' },
   { label: 'الخدمات', href: '/services/' },
   { label: 'عني', href: '/about/' },
   { label: 'السيرة', href: '/cv/' },
@@ -45,19 +46,28 @@ export const heroCases = [
 
 export const investigations = [
   {
-    title: 'ماذا بقي من قائمة ٢٠١٨؟ ٣٧ نطاقًا على الأقل ما زالت تعطي الإشارة نفسها',
+    title: 'شائعة وفاة محمد منير: من منشور محذوف إلى بيان الأسرة',
+    href: 'https://madarat.site/news/article-mxfyni4n',
+  },
+  {
+    title: 'آيزنكوت يطيح بنتنياهو.. ومن يمسك ملف غزة؟',
+    href: 'https://madarat.site/news/eisenkot-government-gaza-questions-2026-12-12',
+  },
+  {
+    title: 'ماذا بقي من قائمة ٢٠١٨؟ ٣٧ نطاقًا ما زالت تعطي الإشارة نفسها',
     href: 'https://madarat.site/news/ooni-2018-list-what-remains-2026',
-    year: '2026',
+  },
+  {
+    title: 'ما تُظهره قياسات OONI عن ٩٣ موقعًا إخباريًا ظهر في قائمة الحجب ٢٠١٨',
+    href: 'https://madarat.site/news/ooni-93-2018-mx399rmj',
   },
   {
     title: 'الفجوة الرقمية: سرعة الإنترنت الثابت تختلف من محافظة لأخرى',
     href: 'https://madarat.site/news/digital-divide-fixed-internet-egypt',
-    year: '2026',
   },
   {
-    title: 'ما تُظهره قياسات OONI عن ٩٣ موقعًا إخباريًا ظهرت في قائمة الحجب عام ٢٠١٨',
-    href: 'https://madarat.site/news/ooni-93-2018-mx399rmj',
-    year: '2026',
+    title: 'من الإجابة إلى التنفيذ: لماذا يثير وكيل Instinct كل هذا الجدل؟',
+    href: 'https://madarat.site/news/instinct-mxnfx1r3',
   },
 ];
 
