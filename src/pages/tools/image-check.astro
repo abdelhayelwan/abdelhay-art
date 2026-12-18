@@ -1,0 +1,252 @@
+---
+import Base from '../../layouts/Base.astro';
+const title = 'فحص بيانات الصورة (EXIF) — عبدالحي علوان';
+const description = 'أداة مجانية تقرا بيانات الصورة الوصفية محليًا: الكاميرا، التاريخ، وإحداثيات GPS، مع تنبيه للمخاطر ونسخة نضيفة من غير بيانات. الصورة مش بتترفع على أي سيرفر.';
+---
+<Base title={title} description={description} path="/tools/image-check/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">أداة ٢ من ٣ · تحقق</p>
+      <h1>اعرف إيه اللي مستخبي جوه صورتك قبل ما تنشرها.</h1>
+      <p class="lede">
+        الصور بتحمل بيانات مش ظاهرة: موديل الكاميرا، تاريخ التصوير، وأحيانًا إحداثيات المكان بالظبط.
+        الأداة دي بتقراها على جهازك، وبتنبهك لو فيها حاجة تفضح مصدر أو مكان، وبتطلع لك نسخة نضيفة من غيرها.
+      </p>
+      <div class="tool-badges">
+        <span>بتشتغل في المتصفح</span>
+        <span>مفيش رفع للسيرفر</span>
+        <span>مفيش تسجيل</span>
+        <span>كود مفتوح</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-app">
+      <label class="drop" id="drop" for="file">
+        <strong>اختار صورة لفحصها</strong>
+        <p>JPG أو HEIC أو PNG أو WebP — القراءة كلها على جهازك</p>
+        <input id="file" type="file" accept="image/*" />
+      </label>
+
+      <div id="stage" hidden>
+        <div class="panes">
+          <div class="pane"><span class="pane-label">الصورة</span><img id="preview" alt="الصورة المفحوصة" /></div>
+          <div class="pane pane--result" style="background:var(--paper-2);overflow:auto;place-items:start">
+            <span class="pane-label">الملخص</span>
+            <div id="summary" style="padding:46px 18px 18px;width:100%;align-self:start"></div>
+          </div>
+        </div>
+        <div class="tool-bar">
+          <button class="btn btn--primary" id="clean" type="button" hidden>نزّل نسخة من غير بيانات</button>
+          <button class="btn btn--ghost" id="reset" type="button">صورة تانية</button>
+          <span class="status" id="status"></span>
+        </div>
+        <div id="table-wrap" hidden style="margin-top:18px">
+          <table class="meta-table"><tbody id="rows"></tbody></table>
+        </div>
+      </div>
+      <p class="hint">
+        ملاحظة: فيسبوك وإنستجرام وواتساب بيمسحوا معظم البيانات دي وقت الرفع. الخطر الحقيقي في الصورة الأصلية:
+        لما تبعتها على واتساب كـ«ملف»، أو تحطها في تقرير، أو ترفعها على موقع مش بيمسحها.
+      </p>
+    </div>
+
+    <div class="tool-info">
+      <div>
+        <h2>ليه ده مهم للصحفي؟</h2>
+        <p>
+          صورة من مصدر، أو صورة التقطها حد في مكان حساس، ممكن تحمل إحداثيات المكان والتاريخ وموديل الجهاز.
+          نشرها من غير فحص معناه إنك بتنشر عنوان المصدر من غير ما تقصد. والفحص هنا بيحصل على جهازك،
+          فالصورة نفسها مش بتسيب الجهاز.
+        </p>
+        <h2 style="margin-top:24px">البحث العكسي</h2>
+        <p>
+          الأداة مش بترفع صورتك على أي خدمة. لو عايز تدوّر عليها، الأزرار بتفتح محرك البحث العكسي في تاب جديد،
+          وانت اللي ترفع الصورة هناك — وده معناه إنك بتشاركها معاهم، فخد قرارك على أساس كده.
+        </p>
+        <div class="tool-bar" style="margin-top:14px">
+          <a class="btn btn--ghost" href="https://lens.google.com/upload" target="_blank" rel="noopener">Google Lens</a>
+          <a class="btn btn--ghost" href="https://www.bing.com/visualsearch" target="_blank" rel="noopener">Bing</a>
+          <a class="btn btn--ghost" href="https://yandex.com/images/" target="_blank" rel="noopener">Yandex</a>
+          <a class="btn btn--ghost" href="https://tineye.com/" target="_blank" rel="noopener">TinEye</a>
+        </div>
+      </div>
+      <div>
+        <h2>إيه اللي بنقراه؟</h2>
+        <ul>
+          <li>بيانات الكاميرا والعدسة، وتاريخ ووقت التصوير.</li>
+          <li>إحداثيات GPS لو موجودة، مع لينك للخريطة.</li>
+          <li>البرنامج اللي عدّل الصورة (Photoshop وغيره).</li>
+          <li>بيانات وصفية إضافية زي XMP ووصف الجهاز.</li>
+        </ul>
+        <h2 style="margin-top:24px">النسخة النضيفة</h2>
+        <p>
+          الزرار بيعيد بناء الصورة على Canvas وينزّلها JPEG من غير أي بيانات وصفية. ده بيحل مشكلة النشر،
+          بس خد بالك إنه بيعيد ضغط الصورة، فلو محتاج الجودة الأصلية استخدم أداة متخصصة على جهازك.
+        </p>
+      </div>
+    </div>
+
+    <p class="credit">
+      <strong>الأداة دي كود مفتوح.</strong> الكود متاح على
+      <a href="https://github.com/abdelhayelwan/abdelhay-art" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">github.com/abdelhayelwan/abdelhay-art</a>.
+      قراءة البيانات عبر <a href="https://github.com/MikeKovarik/exifr" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">exifr</a> (رخصة MIT).
+    </p>
+  </div>
+
+  <script>
+    const drop = document.getElementById('drop') as HTMLLabelElement;
+    const input = document.getElementById('file') as HTMLInputElement;
+    const app = document.querySelector('.tool-app') as HTMLElement;
+    const stage = document.getElementById('stage') as HTMLDivElement;
+    const preview = document.getElementById('preview') as HTMLImageElement;
+    const summary = document.getElementById('summary') as HTMLDivElement;
+    const rows = document.getElementById('rows') as HTMLTableSectionElement;
+    const tableWrap = document.getElementById('table-wrap') as HTMLDivElement;
+    const clean = document.getElementById('clean') as HTMLButtonElement;
+    const reset = document.getElementById('reset') as HTMLButtonElement;
+    const statusEl = document.getElementById('status') as HTMLElement;
+
+    const LABELS: Record<string, string> = {
+      Make: 'الشركة المصنّعة', Model: 'موديل الكاميرا', LensModel: 'العدسة', Software: 'البرنامج',
+      DateTimeOriginal: 'تاريخ التصوير', CreateDate: 'تاريخ الإنشاء', ModifyDate: 'آخر تعديل',
+      ImageWidth: 'العرض', ImageHeight: 'الطول', Orientation: 'اتجاه الصورة', Artist: 'الفنان',
+      Copyright: 'حقوق', FNumber: 'فتحة العدسة', ExposureTime: 'سرعة الغالق', ISO: 'ISO',
+      FocalLength: 'البعد البؤري', GPSLatitude: 'خط العرض', GPSLongitude: 'خط الطول',
+      latitude: 'خط العرض', longitude: 'خط الطول', ExifImageWidth: 'عرض الصورة', ExifImageHeight: 'طول الصورة',
+    };
+
+    const fmtDate = (value: unknown) => {
+      if (value instanceof Date) return value.toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' });
+      return String(value);
+    };
+
+    const chip = (text: string, danger = false) => {
+      const el = document.createElement('span');
+      el.className = `chip ${danger ? 'chip--limited' : 'chip--free'}`;
+      el.textContent = text;
+      el.style.marginInlineEnd = '6px';
+      el.style.marginBottom = '6px';
+      return el;
+    };
+
+    async function inspect(file: File) {
+      app.classList.add('has-result');
+      stage.hidden = false;
+      tableWrap.hidden = true;
+      clean.hidden = true;
+      rows.innerHTML = '';
+      summary.innerHTML = '';
+      preview.src = URL.createObjectURL(file);
+      statusEl.textContent = 'بنقرا البيانات…';
+
+      let data: Record<string, unknown> | undefined;
+      try {
+        const exifr = await import('exifr');
+        data = (await exifr.parse(file, { tiff: true, exif: true, gps: true, xmp: true, icc: false, mergeOutput: true })) as Record<string, unknown>;
+      } catch (error) {
+        console.error(error);
+      }
+
+      const entries = data ? Object.entries(data).filter(([, v]) => v !== undefined && v !== null && v !== '') : [];
+      const hasGps = !!(data && (data.latitude !== undefined || data.GPSLatitude !== undefined));
+      const hasDevice = !!(data && (data.Make || data.Model));
+      const hasSoftware = !!(data && data.Software);
+
+      summary.append(
+        chip(hasGps ? 'فيها إحداثيات مكان' : 'مفيش إحداثيات GPS', hasGps),
+        chip(hasDevice ? 'فيها بيانات جهاز' : 'مفيش بيانات جهاز', false),
+        chip(hasSoftware ? 'اتعدلت ببرنامج' : 'مفيش برنامج تعديل', hasSoftware)
+      );
+
+      const note = document.createElement('p');
+      note.style.cssText = 'font-size:13px;color:var(--muted);line-height:1.9;margin-top:6px';
+      note.textContent = hasGps
+        ? 'الإحداثيات دي بتحدد المكان اللي اتصورت فيه. لو الصورة من مصدر، نشرها كده بيكشف مكانه.'
+        : entries.length
+          ? 'مفيش إحداثيات، بس فيه بيانات تانية زي الجهاز أو التاريخ.'
+          : 'الصورة مفيهاش بيانات وصفية — إما اتمسحت قبل كده، أو الصيغة مش بتحتفظ بيها.';
+      summary.append(note);
+
+      if (hasGps && data) {
+        const lat = Number(data.latitude);
+        const lon = Number(data.longitude);
+        if (Number.isFinite(lat) && Number.isFinite(lon)) {
+          const link = document.createElement('a');
+          link.href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}`;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = `افتح المكان على الخريطة (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
+          link.style.cssText = 'display:inline-block;margin-top:10px;font-size:13px;border-bottom:1px solid var(--line-strong)';
+          summary.append(link);
+        }
+      }
+
+      for (const [key, value] of entries) {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.textContent = LABELS[key] ?? key;
+        const td = document.createElement('td');
+        td.textContent = fmtDate(value);
+        td.dir = 'auto';
+        tr.append(th, td);
+        rows.append(tr);
+      }
+      if (entries.length) tableWrap.hidden = false;
+
+      clean.hidden = false;
+      statusEl.textContent = entries.length ? `${entries.length} حقل بيانات` : 'مفيش بيانات وصفية';
+      input.value = '';
+    }
+
+    clean.addEventListener('click', async () => {
+      const file = (clean as HTMLButtonElement).dataset.file;
+      void file;
+      const src = preview.src;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0);
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'clean-image.jpg';
+          a.click();
+          URL.revokeObjectURL(url);
+        }, 'image/jpeg', 0.92);
+      };
+      img.src = src;
+    });
+
+    input.addEventListener('change', () => {
+      const file = input.files?.[0];
+      if (file) inspect(file);
+    });
+    ['dragenter', 'dragover'].forEach((type) =>
+      drop.addEventListener(type, (event) => { event.preventDefault(); drop.classList.add('is-over'); })
+    );
+    ['dragleave', 'drop'].forEach((type) =>
+      drop.addEventListener(type, (event) => { event.preventDefault(); drop.classList.remove('is-over'); })
+    );
+    drop.addEventListener('drop', (event) => {
+      const file = (event as DragEvent).dataTransfer?.files?.[0];
+      if (file) inspect(file);
+    });
+    reset.addEventListener('click', () => {
+      app.classList.remove('has-result');
+      stage.hidden = true;
+      preview.removeAttribute('src');
+      summary.innerHTML = '';
+      rows.innerHTML = '';
+      statusEl.textContent = '';
+      input.value = '';
+    });
+  </script>
+</Base>

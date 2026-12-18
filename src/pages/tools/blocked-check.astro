@@ -1,0 +1,127 @@
+---
+import Base from '../../layouts/Base.astro';
+const title = 'هل الموقع متحجب في مصر؟ — عبدالحي علوان';
+const description = 'أداة مجانية تسأل بيانات OONI المفتوحة وتقول لك هل الموقع متحجب في مصر، بعدد القياسات وتاريخها، مع مصادرها.';
+---
+<Base title={title} description={description} path="/tools/blocked-check/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">أداة ٣ من ٣ · إنترنت</p>
+      <h1>هل الموقع ده متحجب في مصر؟</h1>
+      <p class="lede">
+        تكتب اللينك، والأداة بتسأل بيانات OONI المفتوحة عن آخر القياسات المصرية للموقع ده،
+        وتقول لك النتيجة بعدد القياسات وتاريخها. مفيش تخمين، ومفيش رأي.
+      </p>
+      <div class="tool-badges">
+        <span>بيانات OONI المفتوحة</span>
+        <span>مفيش تسجيل</span>
+        <span>كود مفتوح</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-app">
+      <form id="form" style="display:flex;gap:10px;flex-wrap:wrap">
+        <input id="url" type="text" inputmode="url" placeholder="example.com" dir="ltr"
+          style="flex:1;min-width:240px;padding:14px 16px;border:1px solid var(--line-strong);border-radius:3px;background:var(--paper);font:inherit;font-size:15px" />
+        <button class="btn btn--primary" type="submit">افحص</button>
+      </form>
+      <div id="result" style="margin-top:18px"></div>
+      <p class="hint">
+        القياسات دي بيعملها متطوعون على شبكاتهم في مصر. يعني «متحجب» هنا معناه إن القياسات المسجلة بتقول كده،
+        ومش معناه اختبار مباشر من اتصالك انت. ولو الموقع شغال على شبكة ومتحجب على غيرها، ده بيظهر في النتيجة.
+      </p>
+    </div>
+
+    <div class="tool-info">
+      <div>
+        <h2>إيه هي بيانات OONI؟</h2>
+        <p>
+          مشروع OONI (Open Observatory of Network Interference) بيجمع قياسات من متطوعين بيفحصوا مواقع
+          من شبكاتهم، وبياناتهم مفتوحة ومتاحة للجميع. القياس بيقول هل الموقع رجع صح، ولا فشل، ولا اتحوّل لصفحة حجب.
+          الأداة دي بتقرا البيانات دي وبتلخصها للموقع اللي تكتبه.
+        </p>
+        <h2 style="margin-top:24px">إزاي تقرا النتيجة؟</h2>
+        <ul>
+          <li><b>تأكيد حجب:</b> قياسات مصنّفة إنها حجب مؤكد.</li>
+          <li><b>مؤشرات:</b> القياسات فشلت أو ظهرت صفحة حجب من غير تأكيد نهائي.</li>
+          <li><b>شغال:</b> فيه قياسات ناجحة على الأقل.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>حدود الأداة</h2>
+        <ul>
+          <li>البيانات متأخرة بطبيعتها: آخر قياس ممكن يكون من أيام.</li>
+          <li>مفيش قياسات لكل موقع — المواقع الصغيرة ممكن تطلع «مفيش بيانات».</li>
+          <li>الحجب ممكن يختلف من شبكة لشبكة، والنتيجة بتعرض الأرقام مش حكم نهائي.</li>
+          <li>لو محتاج إثبات لحجب دلوقتي، شغّل OONI Probe من جهازك على شبكتك.</li>
+        </ul>
+        <p style="margin-top:14px">
+          المصدر: <a href="https://explorer.ooni.org/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">OONI Explorer</a>
+          — البيانات بتتقرا من واجهة OONI العامة.
+        </p>
+      </div>
+    </div>
+
+    <p class="credit">
+      <strong>الأداة دي كود مفتوح.</strong> الكود متاح على
+      <a href="https://github.com/abdelhayelwan/abdelhay-art" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">github.com/abdelhayelwan/abdelhay-art</a>.
+    </p>
+  </div>
+
+  <script>
+    const form = document.getElementById('form') as HTMLFormElement;
+    const input = document.getElementById('url') as HTMLInputElement;
+    const result = document.getElementById('result') as HTMLDivElement;
+
+    const verdict = (c: { total: number; ok: number; confirmed: number; anomaly: number; failure: number }) => {
+      if (!c.total) return { label: 'مفيش قياسات كفاية', tone: 'neutral', text: 'مفيش قياسات مصرية مسجلة للموقع ده في آخر سنة. جرّب موقع أكبر أو ابحث في OONI Explorer.' };
+      const heavy = Math.max(3, Math.round(c.total * 0.02));
+      if (c.confirmed >= heavy) return { label: 'حجب مؤكد', tone: 'bad', text: `${c.confirmed} قياس مصنّف كحجب مؤكد من إجمالي ${c.total} — نسبة كبيرة مش حالة فردية.` };
+      if (c.ok === 0 && c.anomaly > 0) return { label: 'مؤشرات حجب قوية', tone: 'bad', text: `كل القياسات فشلت أو ظهر فيها مؤشرات حجب (${c.anomaly} قياس)، ومفيش ولا قياس ناجح.` };
+      if (c.confirmed > 0 || c.anomaly >= heavy) return { label: 'شغال في الغالب', tone: 'warn', text: `${c.ok} قياس ناجح مقابل ${c.anomaly} فيه مؤشرات حجب و${c.confirmed} حجب مؤكد. يعني حالات حجب موجودة بس مش هي الغالب، وبتختلف من شبكة لشبكة.` };
+      return { label: 'شغال', tone: 'ok', text: `${c.ok} قياس ناجح من ${c.total}، من غير حالات حجب مسجلة في آخر سنة.` };
+    };
+
+    const toneColor = (tone: string) => (tone === 'bad' ? 'var(--accent)' : tone === 'warn' ? '#B07A16' : tone === 'ok' ? '#1F6B3A' : 'var(--muted)');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const value = input.value.trim();
+      if (!value) return;
+      result.innerHTML = '<p class="status">بنفحص…</p>';
+      try {
+        const res = await fetch(`/api/blocked/?url=${encodeURIComponent(value)}`);
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          result.innerHTML = '<p class="status is-error">مش قادر أقرا بيانات OONI دلوقتي. جرّب تاني بعد شوية.</p>';
+          return;
+        }
+        const v = verdict(data.counts);
+        const rows = (data.measurements ?? [])
+          .map((m: Record<string, unknown>) => {
+            const when = typeof m.when === 'string' ? new Date(m.when).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+            const blocked = m.confirmed ? 'حجب مؤكد' : m.anomaly ? 'مؤشر حجب' : m.failure ? 'فشل' : 'ناجح';
+            return `<tr><th>${when}</th><td dir="auto">${blocked} · ${String(m.network ?? '')}</td></tr>`;
+          })
+          .join('');
+        result.innerHTML = `
+          <div style="border:1px solid var(--line);border-radius:3px;padding:clamp(16px,2vw,24px);background:var(--paper)">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <span class="chip" style="background:${toneColor(v.tone)};color:var(--paper);border-color:transparent">${v.label}</span>
+              <strong dir="ltr" style="font-size:15px">${data.domain}</strong>
+            </div>
+            <p style="margin-top:12px;color:var(--ink-soft);font-size:14.5px;line-height:1.9">${v.text}</p>
+            <p style="margin-top:8px;font-size:13px;color:var(--muted)">
+              ${data.counts.total} قياس في آخر سنة · ناجح ${data.counts.ok} · مؤشرات ${data.counts.anomaly} · مؤكد ${data.counts.confirmed} · فشل ${data.counts.failure}
+            </p>
+            ${rows ? `<table class="meta-table" style="margin-top:14px"><tbody>${rows}</tbody></table>` : ''}
+          </div>`;
+      } catch (error) {
+        console.error(error);
+        result.innerHTML = '<p class="status is-error">حصل خطأ في الاتصال. جرّب تاني.</p>';
+      }
+    });
+  </script>
+</Base>

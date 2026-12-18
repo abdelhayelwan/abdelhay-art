@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import { works } from '../../data/site';
+
+export function getStaticPaths() {
+  return works.map((work) => ({ params: { slug: work.slug }, props: { work } }));
+}
+
+const { work } = Astro.props;
+---
+<Base title={`${work.title} — عبدالحي علوان`} description={work.summary} path={`/work/${work.slug}/`} noindex={true}>
+  <section class="stub">
+    <div class="wrap">
+      <p class="eyebrow" style="justify-content:center">{work.client} · {work.year}</p>
+      <h1>{work.title}</h1>
+      <p>{work.summary}</p>
+      <p style="margin-top:14px;font-size:14px">الحالة الكاملة (الصور، الدور، والنتيجة) قيد البناء في المرحلة القادمة.</p>
+      <a class="btn btn--ghost" href="/work/">رجوع لكل الأعمال</a>
+    </div>
+  </section>
+</Base>

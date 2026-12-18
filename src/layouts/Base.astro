@@ -1,0 +1,114 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  noindex?: boolean;
+  ogImage?: string;
+}
+
+const { title, description, path = Astro.url.pathname, noindex = false, ogImage = '/og-default.jpg' } = Astro.props;
+const canonical = new URL(path, Astro.site);
+---
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#F7F3EA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:locale" content="ar_EG" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/Almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+  </head>
+  <body>
+    <a class="skip" href="#main">تجاوز إلى المحتوى</a>
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      // Scroll reveal
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Hero slider
+      const slider = document.querySelector<HTMLElement>('[data-hero-slider]');
+      if (slider) {
+        const slides = Array.from(slider.querySelectorAll('img'));
+        const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let index = 0;
+        let timer: number | null = null;
+        const go = (n: number) => {
+          index = (n + slides.length) % slides.length;
+          slides.forEach((s, k) => s.classList.toggle('is-active', k === index));
+          dots.forEach((d, k) => d.setAttribute('aria-current', String(k === index)));
+        };
+        const stop = () => {
+          if (timer !== null) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+        };
+        const start = () => {
+          if (reduce || slides.length < 2) return;
+          stop();
+          timer = window.setInterval(() => go(index + 1), 6000);
+        };
+        dots.forEach((dot, k) =>
+          dot.addEventListener('click', () => {
+            go(k);
+            start();
+          })
+        );
+        slider.addEventListener('mouseenter', stop);
+        slider.addEventListener('mouseleave', start);
+        document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+        start();
+      }
+
+      // Horizontal strip arrows (RTL aware)
+      document.querySelectorAll<HTMLElement>('[data-strip]').forEach((wrap) => {
+        const track = wrap.querySelector<HTMLElement>('[data-strip-track]');
+        if (!track) return;
+        const dir = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+        const step = () => Math.max(240, Math.round(track.clientWidth * 0.72));
+        wrap.querySelectorAll('[data-strip-next]').forEach((b) =>
+          b.addEventListener('click', () => track.scrollBy({ left: dir * step(), behavior: 'smooth' }))
+        );
+        wrap.querySelectorAll('[data-strip-prev]').forEach((b) =>
+          b.addEventListener('click', () => track.scrollBy({ left: -dir * step(), behavior: 'smooth' }))
+        );
+      });
+    </script>
+  </body>
+</html>

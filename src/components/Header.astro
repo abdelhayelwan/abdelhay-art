@@ -1,0 +1,22 @@
+---
+import { site, nav } from '../data/site';
+---
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="/" aria-label={`${site.name} — الصفحة الرئيسية`}>
+      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <rect width="64" height="64" rx="10" fill="#12100E"></rect>
+        <path d="M18 46 L32 18 L46 46" fill="none" stroke="#F7F3EA" stroke-width="5"></path>
+        <path d="M25 38 H39" fill="none" stroke="#C0422B" stroke-width="5"></path>
+      </svg>
+      <span>{site.name}<small>{site.role}</small></span>
+    </a>
+    <nav class="nav" aria-label="التنقل الرئيسي">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <a class="header-cta" href="/contact/">
+      اطلب شغل
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="15" height="15"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+    </a>
+  </div>
+</header>

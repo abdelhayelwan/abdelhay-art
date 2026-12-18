@@ -1,0 +1,210 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { site, heroSlides, works, otherWork, services, timeline } from '../data/site';
+
+const title = 'عبدالحي علوان — مدير فني ومدير إبداعي';
+const description = 'مدير فني ومدير إبداعي بخبرة تتجاوز 15 عامًا في التلفزيون والمنصات الرقمية، ومؤسس ورئيس تحرير منصة مدارات. هويات بصرية، إدارة فنية، موشن جرافيك، ومحتوى بالذكاء الاصطناعي.';
+---
+<Base title={title} description={description} path="/">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="hero-kicker">
+          <span>مدير فني · مدير إبداعي</span>
+          <span>مؤسس ورئيس تحرير مدارات</span>
+        </div>
+        <h1>أبني هوية بصرية <em>تُرى من أول ثانية</em>.</h1>
+        <p class="hero-lede">
+          خمسة عشر عامًا في التلفزيون والمنصات الرقمية. أعمل مع القنوات والشركات على الهوية البصرية،
+          الإدارة الفنية، الموشن جرافيك، ومحتوى يُنتج بالذكاء الاصطناعي — بمعايير تُطبَّق كل يوم، مش مرة واحدة.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="/work/">
+            شوف الأعمال
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+          </a>
+          <a class="btn btn--ghost" href="/contact/">اطلب شغل</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat"><b>+15</b><span>سنة في الميديا</span></div>
+          <div class="stat"><b>5</b><span>قنوات ومنصات</span></div>
+          <div class="stat"><b>2</b><span>تحقيق منشور باسمي</span></div>
+        </div>
+      </div>
+
+      <div class="hero-media" data-hero-slider>
+        {heroSlides.map((slide, i) => (
+          <Image
+            src={slide.src}
+            alt={slide.alt}
+            widths={[480, 720, 960]}
+            sizes="(max-width: 900px) 100vw, 42vw"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            class={i === 0 ? 'is-active' : ''}
+          />
+        ))}
+        <div class="hero-dots" role="tablist" aria-label="صور متغيرة">
+          {heroSlides.map((slide, i) => (
+            <button type="button" data-hero-dot aria-current={i === 0 ? 'true' : 'false'} aria-label={`صورة ${i + 1}: ${slide.alt}`}></button>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight" id="work">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">أعمال مختارة</p>
+          <h2 class="h2" style="margin-top:14px">أربع حالات، من التلفزيون إلى منصة بُنيت من الصفر.</h2>
+        </div>
+        <a class="sec-link" href="/work/">كل الأعمال</a>
+      </div>
+
+      <div class="work-grid">
+        {works.map((work, i) => (
+          <a class={`card card--${work.layout}`} href={`/work/${work.slug}/`} data-reveal style={`transition-delay:${i * 70}ms`}>
+            <div class={`card-media ${work.cover ? '' : 'card-media--type'}`}>
+              {work.cover ? (
+                <Image
+                  src={work.cover}
+                  alt={work.coverAlt}
+                  widths={[400, 640, 900]}
+                  sizes={work.layout === 'wide' ? '(max-width: 900px) 100vw, 58vw' : '(max-width: 900px) 100vw, 40vw'}
+                  loading="lazy"
+                />
+              ) : (
+                <>
+                  <span class="k">تحقيق باسمي · مدارات</span>
+                  <span class="big">2017 <i>←</i> 2026</span>
+                  <span class="note">بيانات قياس حقيقية · منهجية مكتوبة · مصادر يمكن تتبعها</span>
+                </>
+              )}
+            </div>
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">{work.title}</h3>
+                <p class="card-tags">{work.tags}</p>
+              </div>
+              <span class="card-meta">{work.year}</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="wrap" data-strip>
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">أعمال أخرى</p>
+          <h2 class="h2" style="margin-top:14px">موشن، ريلز، وإعلانات.</h2>
+        </div>
+        <div class="strip-nav">
+          <button type="button" data-strip-prev aria-label="السابق">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+          </button>
+          <button type="button" data-strip-next aria-label="التالي">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="strip" data-strip-track>
+        {otherWork.map((item) => (
+          <figure>
+            <div class="strip-media">
+              <Image src={item.src} alt={item.alt} widths={[320, 480, 640]} sizes="(max-width: 700px) 74vw, 30vw" loading="lazy" />
+            </div>
+            <figcaption>{item.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">خدمات للشركات</p>
+          <h2 class="h2" style="margin-top:14px">من الهوية إلى التنفيذ اليومي.</h2>
+        </div>
+        <a class="sec-link" href="/services/">تفاصيل الخدمات</a>
+      </div>
+      <div class="services-list">
+        {services.map((service, i) => (
+          <article class="service" data-reveal style={`transition-delay:${i * 50}ms`}>
+            <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{service.title}</h3>
+              <p>{service.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="services-cta" data-reveal>
+        <a class="btn btn--primary" href="/contact/">اطلب عرض للمشروع</a>
+        <p>أو ابعت على <a href={`mailto:${site.email}`} style="border-bottom:1px solid var(--line-strong)">{site.email}</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <p class="about-quote" data-reveal>التصميم مش زينة. التصميم هو الطريقة اللي الخبر أو الفكرة <span>بيوصل بيها للناس</span>.</p>
+      <div data-reveal>
+        <div class="about-text">
+          <p>
+            بدأت من الثري دي سنة 2009، ودخلت التلفزيون من باب الجرافيك والموشن، ووصلت لإدارة الفريق الإبداعي
+            في قناة الغد: هوية القناة على الشاشة، وعلى السوشيال، وفي التغطيات الكبيرة.
+          </p>
+          <p>
+            في 2026 أسّست «مدارات»، منصة إخبارية مستقلة، وأديرها رئيسًا للتحرير — من التصميم وغرفة التحرير
+            لحد خط الإنتاج والتحقق والنشر. يعني الشغل ماوقفش عند الصورة: بقى السؤال «إزاي الخبر يوصل صح».
+          </p>
+        </div>
+        <ul class="timeline">
+          {timeline.map((item) => (
+            <li><b>{item.role} — {item.org}</b><span>{item.years}</span></li>
+          ))}
+        </ul>
+        <div class="hero-actions" style="margin-top:30px">
+          <a class="btn btn--ghost" href="/about/">عنّي بالتفصيل</a>
+          <a class="btn btn--ghost" href="/cv/">السيرة الذاتية</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>تواصل</p>
+      <h2 data-reveal>عندك مشروع أو وظيفة؟ خلينا نتكلم.</h2>
+      <div class="contact-grid">
+        <div data-reveal>
+          <a class="contact-mail" href={`mailto:${site.email}`}>{site.email}</a>
+          <div class="contact-list">
+            <div>
+              <span>تليفون / واتساب</span>
+              <a href={`tel:${site.phoneHref}`} dir="ltr">{site.phoneDisplay}</a>
+            </div>
+            <div>
+              <span>المكان</span>
+              {site.location}
+            </div>
+          </div>
+        </div>
+        <div data-reveal>
+          <div class="socials">
+            {site.socials.map((social) => (
+              <a href={social.href} rel="me noopener" target="_blank">{social.label}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

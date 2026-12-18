@@ -1,0 +1,22 @@
+{
+  "name": "abdelhay-art",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@astrojs/vercel": "^12.0.2",
+    "@imgly/background-removal": "^1.7.0",
+    "astro": "^7.5.2",
+    "exifr": "^7.1.3"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

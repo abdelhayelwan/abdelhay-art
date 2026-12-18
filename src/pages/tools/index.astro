@@ -1,0 +1,57 @@
+---
+import Base from '../../layouts/Base.astro';
+const title = 'أدوات — عبدالحي علوان';
+const description = 'ثلاث أدوات مجانية للصحفيين وصناع المحتوى: فصل خلفية الصور، فحص بيانات الصورة، وفحص حجب المواقع — كلها بتشتغل في المتصفح.';
+const tools = [
+  {
+    n: '01',
+    href: '/tools/remove-background/',
+    title: 'فصل خلفية الصورة',
+    body: 'تختار صورة فتطلع PNG بخلفية شفافة. المعالجة كلها في المتصفح، والصورة مش بتطلع من جهازك.',
+    tag: 'صور',
+  },
+  {
+    n: '02',
+    href: '/tools/image-check/',
+    title: 'فحص بيانات الصورة',
+    body: 'قراءة EXIF والبيانات الوصفية محليًا، وتنبيه لو فيه إحداثيات أو بيانات كاميرا، مع روابط البحث العكسي.',
+    tag: 'تحقق',
+  },
+  {
+    n: '03',
+    href: '/tools/blocked-check/',
+    title: 'فحص حجب موقع',
+    body: 'تكتب لينك، والأداة تسأل بيانات OONI وتقول لك هل الموقع متحجب في مصر ولا لأ، بآخر القياسات.',
+    tag: 'إنترنت',
+  },
+];
+---
+<Base title={title} description={description} path="/tools/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">أدوات</p>
+      <h1>أدوات بتشتغل في المتصفح، ومحتاجة منك ولا حاجة.</h1>
+      <p class="lede">
+        تلات أدوات بنيتها لشغلي: واحدة للصور، وواحدة للتحقق، وواحدة للإنترنت.
+        مفيش تسجيل، مفيش تتبع، ومفيش رفع لصورك على أي سيرفر.
+      </p>
+    </div>
+  </section>
+  <div class="wrap">
+    <div class="work-grid" style="margin-top:8px">
+      {tools.map((tool) => (
+        <a class="card card--half" href={tool.href} data-reveal style="grid-column:span 4">
+          <div class="card-body" style="flex-direction:column;gap:10px;padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:3px;min-height:220px">
+            <span class="eyebrow" style="margin-bottom:4px">{tool.tag}</span>
+            <h2 class="card-title" style="font-size:clamp(19px,2vw,24px)">{tool.title}</h2>
+            <p style="color:var(--ink-soft);font-size:14.5px;line-height:1.8">{tool.body}</p>
+            <span class="sec-link" style="margin-top:auto">افتح الأداة</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="credit">
+      الأدوات بتشتغل بالكامل في المتصفح. مفيش حساب، ومفيش تحليلات، ومفيش أي طلب بيتبعت فيه محتوى من عندك.
+    </p>
+  </div>
+</Base>

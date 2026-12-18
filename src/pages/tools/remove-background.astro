@@ -1,0 +1,199 @@
+---
+import Base from '../../layouts/Base.astro';
+const title = 'فصل خلفية الصور في المتصفح — عبدالحي علوان';
+const description = 'أداة مجانية لفصل خلفية الصور: ترفع الصورة فتطلع PNG بخلفية شفافة. المعالجة بتحصل جوه متصفحك، والصورة مش بتترفع على أي سيرفر.';
+---
+<Base title={title} description={description} path="/tools/remove-background/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">أداة ١ من ٣ · صور</p>
+      <h1>فصل خلفية الصورة، من غير ما الصورة تسيب جهازك.</h1>
+      <p class="lede">
+        اختار صورة، وهتطلع لك PNG بخلفية شفافة. المعالجة كلها بتحصل جوه المتصفح:
+        الصورة مش بتترفع على سيرفر، ومش بتتخزن عندنا، ومفيش تسجيل ولا تتبع.
+      </p>
+      <div class="tool-badges">
+        <span>بتشتغل في المتصفح</span>
+        <span>مفيش رفع للسيرفر</span>
+        <span>مفيش تسجيل</span>
+        <span>مجانية</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-app">
+      <label class="drop" id="drop" for="file">
+        <strong>اختار صورة أو اسحبها هنا</strong>
+        <p>JPG أو PNG أو WebP — الصورة بتفضل على جهازك</p>
+        <input id="file" type="file" accept="image/*" />
+      </label>
+
+      <div id="stage" hidden>
+        <div class="panes">
+          <div class="pane"><span class="pane-label">قبل</span><img id="before" alt="الصورة الأصلية" /></div>
+          <div class="pane pane--result"><span class="pane-label">بعد</span><img id="after" alt="الصورة بعد فصل الخلفية" /></div>
+        </div>
+        <div class="tool-bar">
+          <a class="btn btn--primary" id="download" href="#" download="no-bg.png" hidden>
+            نزّل PNG
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+          </a>
+          <button class="btn btn--ghost" id="reset" type="button">صورة تانية</button>
+          <div class="progress" id="progress-wrap"><i id="progress"></i></div>
+          <span class="status" id="status"></span>
+        </div>
+      </div>
+
+      <p class="hint">
+        أول استخدام بينزّل موديل بحجم 44 ميجا مرة واحدة بس، وبعد كده بيتخزن في المتصفح.
+        بعد التحميل، الصورة بتتعالج على جهازك في ثواني — مفيش بيانات بتطلع من عندك.
+      </p>
+      <noscript><p class="hint">الأداة محتاجة JavaScript تشتغل، لأن كل المعالجة بتحصل في المتصفح.</p></noscript>
+    </div>
+
+    <div class="tool-info">
+      <div>
+        <h2>ليه المعالجة محلية؟</h2>
+        <p>
+          أي أداة فصل خلفية أونلاين بترفع صورتك على سيرفر حد تاني. لو الصورة فيها مصدر، أو وثيقة،
+          أو وش حد مش عايز صورته تلف في خدمات مجهولة، ده خطر حقيقي. هنا الصورة بتتحول لمصفوفة بكسلات
+          جوه الصفحة، والموديل بيشتغل على المعالج بتاعك، والملف الناتج بيتعمل في الذاكرة وينزل على جهازك.
+        </p>
+        <p style="margin-top:12px">
+          تحقّق بنفسك: افتح تبويب الشبكة (Network) في أدوات المتصفح وقت المعالجة — مش هتلاقي طلب واحد
+          فيه صورتك. الطلبات الوحيدة هي ملفات الأداة نفسها.
+        </p>
+      </div>
+      <div>
+        <h2>إزاي بتشتغل؟</h2>
+        <ol>
+          <li>تختار الصورة، فبتظهر جنب النتيجة فورًا.</li>
+          <li>الأداة بتنزّل موديل ISNet مرة واحدة، وتشغّله على المعالج (WASM) جوه المتصفح.</li>
+          <li>الموديل بيطلع ماسك للخلفية، والأداة بتركّبه على الصورة وتطلع PNG شفاف تقدر تنزّله.</li>
+        </ol>
+        <h2 style="margin-top:24px">امتى النتيجة تبقى كويسة؟</h2>
+        <p>
+          أحسن نتيجة مع الأشخاص والمنتجات والعناصر الواضحة اللي ليها حدود. الحواف المعقدة —
+          شعر متطاير، زجاج، شبك، انعكاسات — ممكن تحتاج تنقيح بسيط بعد كده في أي محرر صور.
+        </p>
+      </div>
+    </div>
+
+    <p class="credit">
+      <strong>الأداة دي كود مفتوح.</strong> الكود كله متاح على
+      <a href="https://github.com/abdelhayelwan/abdelhay-art" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">github.com/abdelhayelwan/abdelhay-art</a>
+      — تقدر تقرا اللي بيحصل بالظبط، أو تنسخها وتشغّلها عندك.<br />
+      محرك الفصل: <a href="https://github.com/imgly/background-removal-js" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">@imgly/background-removal</a>
+      (موديل ISNet، نسخة مضغوطة 8-bit) — رخصة AGPL-3.0، وبيشتغل عبر onnxruntime-web.
+      الأداة مجانية بالكامل ومفيش أي حدود على عدد الصور.
+    </p>
+  </div>
+
+  <script>
+    const drop = document.getElementById('drop') as HTMLLabelElement;
+    const input = document.getElementById('file') as HTMLInputElement;
+    const app = document.querySelector('.tool-app') as HTMLElement;
+    const stage = document.getElementById('stage') as HTMLDivElement;
+    const before = document.getElementById('before') as HTMLImageElement;
+    const after = document.getElementById('after') as HTMLImageElement;
+    const download = document.getElementById('download') as HTMLAnchorElement;
+    const reset = document.getElementById('reset') as HTMLButtonElement;
+    const bar = document.getElementById('progress') as HTMLElement;
+    const statusEl = document.getElementById('status') as HTMLElement;
+
+    let engine: Promise<typeof import('@imgly/background-removal')> | null = null;
+    let busy = false;
+
+    const setStatus = (text: string, isError = false) => {
+      statusEl.textContent = text;
+      statusEl.classList.toggle('is-error', isError);
+    };
+    const setProgress = (ratio: number) => {
+      bar.style.width = `${Math.max(0, Math.min(1, ratio)) * 100}%`;
+    };
+
+    const loadEngine = () => {
+      engine ??= import('@imgly/background-removal');
+      return engine;
+    };
+
+    async function handleFile(file: File) {
+      if (busy || !file || !file.type.startsWith('image/')) return;
+      busy = true;
+      app.classList.add('has-result');
+      stage.hidden = false;
+      download.hidden = true;
+      after.removeAttribute('src');
+      before.src = URL.createObjectURL(file);
+      setProgress(0);
+      setStatus('بنجهّز المحرك…');
+
+      try {
+        const { removeBackground } = await loadEngine();
+        const result = await removeBackground(file, {
+          publicPath: `${location.origin}/tools-assets/`,
+          model: 'isnet_quint8',
+          device: 'cpu',
+          progress: (key: string, current: number, total: number) => {
+            if (!total) return;
+            const ratio = current / total;
+            setProgress(ratio);
+            if (key.startsWith('fetch:')) {
+              setStatus(ratio < 1 ? `بننزّل الموديل… ${Math.round(ratio * 100)}%` : 'الموديل جاهز، بنعالج الصورة…');
+            } else if (key.startsWith('compute:')) {
+              setStatus('بنعالج الصورة…');
+            }
+          },
+        });
+        const url = URL.createObjectURL(result);
+        after.src = url;
+        download.href = url;
+        const base = (file.name || 'image').replace(/\.[^.]+$/, '');
+        download.download = `${base}-no-bg.png`;
+        download.hidden = false;
+        setProgress(1);
+        setStatus('خلصت. الصورة جاهزة للتنزيل.');
+      } catch (error) {
+        console.error(error);
+        setStatus('حصل خطأ في المعالجة. جرّب صورة أصغر أو متصفح تاني.', true);
+      } finally {
+        busy = false;
+        input.value = '';
+      }
+    }
+
+    input.addEventListener('change', () => {
+      const file = input.files?.[0];
+      if (file) handleFile(file);
+    });
+
+    ['dragenter', 'dragover'].forEach((type) =>
+      drop.addEventListener(type, (event) => {
+        event.preventDefault();
+        drop.classList.add('is-over');
+      })
+    );
+    ['dragleave', 'drop'].forEach((type) =>
+      drop.addEventListener(type, (event) => {
+        event.preventDefault();
+        drop.classList.remove('is-over');
+      })
+    );
+    drop.addEventListener('drop', (event) => {
+      const file = (event as DragEvent).dataTransfer?.files?.[0];
+      if (file) handleFile(file);
+    });
+
+    reset.addEventListener('click', () => {
+      app.classList.remove('has-result');
+      stage.hidden = true;
+      download.hidden = true;
+      before.removeAttribute('src');
+      after.removeAttribute('src');
+      setProgress(0);
+      setStatus('');
+      input.value = '';
+    });
+  </script>
+</Base>
