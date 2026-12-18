@@ -3,7 +3,9 @@ import Base from '../../layouts/Base.astro';
 import { works } from '../../data/site';
 
 export function getStaticPaths() {
-  return works.map((work) => ({ params: { slug: work.slug }, props: { work } }));
+  return works
+    .filter((work) => work.slug !== 'alghad-identity')
+    .map((work) => ({ params: { slug: work.slug }, props: { work } }));
 }
 
 const { work } = Astro.props;
