@@ -29,3 +29,6 @@ bgtest.mjs
 tooltest*.mjs
 
 .vercel
+
+# local screenshot helpers
+shot*.mjs
