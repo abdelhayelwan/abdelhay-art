@@ -63,7 +63,7 @@ const canonical = new URL(path, Astro.site);
       // Hero slider
       const slider = document.querySelector<HTMLElement>('[data-hero-slider]');
       if (slider) {
-        const slides = Array.from(slider.querySelectorAll('img'));
+        const slides = Array.from(slider.querySelectorAll<HTMLElement>('[data-hero-slide]'));
         const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
         const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         let index = 0;

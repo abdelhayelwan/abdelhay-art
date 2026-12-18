@@ -1,4 +1,3 @@
-import heroPortrait from '../assets/img/hero-portrait.webp';
 import alghadDubai from '../assets/img/alghad-dubai.webp';
 import alghadFashion from '../assets/img/alghad-fashion.webp';
 import alghadSchool from '../assets/img/alghad-school-supplies.webp';
@@ -39,10 +38,27 @@ export const nav = [
   { label: 'تواصل', href: '/contact/' },
 ];
 
-export const heroSlides = [
-  { src: heroPortrait, alt: 'عبدالحي علوان في مكتب العمل', width: 1440, height: 960 },
-  { src: alghadDubai, alt: 'باكدج إخباري من قناة الغد', width: 1000, height: 563 },
-  { src: abcHealth, alt: 'ريل من ABC News Egypt', width: 640, height: 1136 },
+export const heroCases = [
+  { slug: 'alghad-identity', name: 'هوية قناة الغد', src: alghadDubai, alt: 'باكدج إخباري من قناة الغد' },
+  { slug: 'abc-news-egypt', name: 'ABC News Egypt', src: abcHealth, alt: 'ريل من ABC News Egypt' },
+];
+
+export const investigations = [
+  {
+    title: 'ماذا بقي من قائمة ٢٠١٨؟ ٣٧ نطاقًا على الأقل ما زالت تعطي الإشارة نفسها',
+    href: 'https://madarat.site/news/ooni-2018-list-what-remains-2026',
+    year: '2026',
+  },
+  {
+    title: 'الفجوة الرقمية: سرعة الإنترنت الثابت تختلف من محافظة لأخرى',
+    href: 'https://madarat.site/news/digital-divide-fixed-internet-egypt',
+    year: '2026',
+  },
+  {
+    title: 'ما تُظهره قياسات OONI عن ٩٣ موقعًا إخباريًا ظهرت في قائمة الحجب عام ٢٠١٨',
+    href: 'https://madarat.site/news/ooni-93-2018-mx399rmj',
+    year: '2026',
+  },
 ];
 
 export const works = [
@@ -78,17 +94,6 @@ export const works = [
     cover: madaratHome,
     coverAlt: 'الصفحة الرئيسية لمنصة مدارات',
     layout: 'wide',
-  },
-  {
-    slug: 'ooni-investigation',
-    title: 'تحقيق حجب المواقع في مصر',
-    client: 'مدارات',
-    year: '2026',
-    tags: 'تحرير رقمي · بيانات · تحقق',
-    summary: 'بيانات قياس حقيقية من 2017 إلى 2026، ومنهجية مكتوبة، ومصادر يمكن تتبعها.',
-    cover: null,
-    coverAlt: '',
-    layout: 'tall',
   },
 ] as const;
 

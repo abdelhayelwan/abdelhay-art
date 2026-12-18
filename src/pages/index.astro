@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { site, heroSlides, works, otherWork, services, timeline } from '../data/site';
+import { site, heroCases, investigations, works, otherWork, services, timeline } from '../data/site';
 
 const title = 'عبدالحي علوان — مدير فني ومدير إبداعي';
 const description = 'مدير فني ومدير إبداعي بخبرة تتجاوز 15 عامًا في التلفزيون والمنصات الرقمية، ومؤسس ورئيس تحرير منصة مدارات. هويات بصرية، إدارة فنية، موشن جرافيك، ومحتوى بالذكاء الاصطناعي.';
@@ -29,24 +29,29 @@ const description = 'مدير فني ومدير إبداعي بخبرة تتجا
         <div class="hero-stats">
           <div class="stat"><b>+15</b><span>سنة في الميديا</span></div>
           <div class="stat"><b>5</b><span>قنوات ومنصات</span></div>
-          <div class="stat"><b>2</b><span>تحقيق منشور باسمي</span></div>
+          <div class="stat"><b>3</b><span>تحقيقات منشورة باسمي</span></div>
         </div>
       </div>
 
-      <div class="hero-media" data-hero-slider>
-        {heroSlides.map((slide, i) => (
-          <Image
-            src={slide.src}
-            alt={slide.alt}
-            widths={[480, 720, 960]}
-            sizes="(max-width: 900px) 100vw, 42vw"
-            loading={i === 0 ? 'eager' : 'lazy'}
-            class={i === 0 ? 'is-active' : ''}
-          />
+      <div class="hero-cases" data-hero-slider>
+        {heroCases.map((item, i) => (
+          <a class:list={['case-slide', { 'is-active': i === 0 }]} href={`/work/${item.slug}/`} data-hero-slide>
+            <div class="case-top">
+              <span class="case-label">دراسة حالة</span>
+              <span class="case-name">{item.name}</span>
+            </div>
+            <div class="case-media">
+              <Image src={item.src} alt={item.alt} widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 42vw" loading={i === 0 ? 'eager' : 'lazy'} />
+            </div>
+            <span class="case-cta">
+              افتح الحالة
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="16" height="16"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+            </span>
+          </a>
         ))}
-        <div class="hero-dots" role="tablist" aria-label="صور متغيرة">
-          {heroSlides.map((slide, i) => (
-            <button type="button" data-hero-dot aria-current={i === 0 ? 'true' : 'false'} aria-label={`صورة ${i + 1}: ${slide.alt}`}></button>
+        <div class="hero-dots" role="tablist" aria-label="حالات الدراسة">
+          {heroCases.map((item, i) => (
+            <button type="button" data-hero-dot aria-current={i === 0 ? 'true' : 'false'} aria-label={`حالة: ${item.name}`}></button>
           ))}
         </div>
       </div>
@@ -58,7 +63,7 @@ const description = 'مدير فني ومدير إبداعي بخبرة تتجا
       <div class="sec-head" data-reveal>
         <div>
           <p class="eyebrow">أعمال مختارة</p>
-          <h2 class="h2" style="margin-top:14px">أربع حالات، من التلفزيون إلى منصة بُنيت من الصفر.</h2>
+          <h2 class="h2" style="margin-top:14px">ثلاث حالات، وثلاثة تحقيقات باسمي.</h2>
         </div>
         <a class="sec-link" href="/work/">كل الأعمال</a>
       </div>
@@ -66,22 +71,14 @@ const description = 'مدير فني ومدير إبداعي بخبرة تتجا
       <div class="work-grid">
         {works.map((work, i) => (
           <a class={`card card--${work.layout}`} href={`/work/${work.slug}/`} data-reveal style={`transition-delay:${i * 70}ms`}>
-            <div class={`card-media ${work.cover ? '' : 'card-media--type'}`}>
-              {work.cover ? (
-                <Image
-                  src={work.cover}
-                  alt={work.coverAlt}
-                  widths={[400, 640, 900]}
-                  sizes={work.layout === 'wide' ? '(max-width: 900px) 100vw, 58vw' : '(max-width: 900px) 100vw, 40vw'}
-                  loading="lazy"
-                />
-              ) : (
-                <>
-                  <span class="k">تحقيق باسمي · مدارات</span>
-                  <span class="big">2017 <i>←</i> 2026</span>
-                  <span class="note">بيانات قياس حقيقية · منهجية مكتوبة · مصادر يمكن تتبعها</span>
-                </>
-              )}
+            <div class="card-media">
+              <Image
+                src={work.cover}
+                alt={work.coverAlt}
+                widths={[400, 640, 900]}
+                sizes={work.layout === 'wide' ? '(max-width: 900px) 100vw, 58vw' : '(max-width: 900px) 100vw, 40vw'}
+                loading="lazy"
+              />
             </div>
             <div class="card-body">
               <div>
@@ -92,6 +89,22 @@ const description = 'مدير فني ومدير إبداعي بخبرة تتجا
             </div>
           </a>
         ))}
+        <aside class="card card--tall investigations" data-reveal>
+          <div class="inv-head">
+            <span class="eyebrow" style="color:rgba(247,243,234,.6)">تحقيقات باسمي · مدارات</span>
+            <h3>ثلاثة تحقيقات منشورة، بمصادرها ومنهجيتها.</h3>
+          </div>
+          <ul class="inv-list">
+            {investigations.map((item) => (
+              <li>
+                <a href={item.href} target="_blank" rel="noopener">
+                  <span>{item.title}</span>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="15" height="15"><path d="M7 17 17 7M17 7H9m8 0v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </div>
   </section>
