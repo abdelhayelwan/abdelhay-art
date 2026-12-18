@@ -12,6 +12,7 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   build: { inlineStylesheets: 'auto' },
+  redirects: { '/writing/': '/journalism/' },
   integrations: [sitemap()],
   adapter: vercel(),
 });

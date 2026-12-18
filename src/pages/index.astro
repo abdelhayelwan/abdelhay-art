@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { site, heroCases, investigations, works, otherWork, services, timeline } from '../data/site';
+import { site, heroCases, investigations, works, otherWork, services, timeline, tracks } from '../data/site';
 
 const title = 'عبدالحي علوان — مدير فني ومدير إبداعي';
 const description = 'مدير فني ومدير إبداعي بخبرة تتجاوز 15 عامًا في التلفزيون والمنصات الرقمية، ومؤسس ورئيس تحرير منصة مدارات. هويات بصرية، إدارة فنية، موشن جرافيك، ومحتوى بالذكاء الاصطناعي.';
@@ -14,22 +14,37 @@ const description = 'مدير فني ومدير إبداعي بخبرة تتجا
           <span>مدير فني · مدير إبداعي</span>
           <span>مؤسس ورئيس تحرير مدارات</span>
         </div>
-        <h1>أبني هوية بصرية <em>تُرى من أول ثانية</em>.</h1>
+        <h1>مسارَان: <em>إعلام وتصميم</em> وصحافة.</h1>
         <p class="hero-lede">
-          خمسة عشر عامًا في التلفزيون والمنصات الرقمية. أعمل مع القنوات والشركات على الهوية البصرية،
-          الإدارة الفنية، الموشن جرافيك، ومحتوى يُنتج بالذكاء الاصطناعي — بمعايير تُطبَّق كل يوم، مش مرة واحدة.
+          خمسة عشر عامًا في التلفزيون والمنصات الرقمية. هويات بصرية وإدارة فنية وموشن وإنتاج بالـAI،
+          وتحقيقات ومقالات منشورة باسمي — كل مسار لوحده، بالتفاصيل والروابط.
         </p>
+
+        <div class="tracks">
+          {tracks.map((t) => (
+            <a class="track" href={t.href} data-reveal>
+              <span class="track-count">{t.count}</span>
+              <h2 class="track-name">
+                {t.label}
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="16" height="16"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+              </h2>
+              <p>{t.line}</p>
+              <span class="track-meta">{t.meta}</span>
+            </a>
+          ))}
+        </div>
+
         <div class="hero-actions">
-          <a class="btn btn--primary" href="/work/">
-            شوف الأعمال
+          <a class="btn btn--primary" href="/contact/">
+            اطلب شغل
             <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
           </a>
-          <a class="btn btn--ghost" href="/contact/">اطلب شغل</a>
+          <a class="btn btn--ghost" href="/cv/">السيرة الذاتية</a>
         </div>
         <div class="hero-stats">
           <div class="stat"><b>+15</b><span>سنة في الميديا</span></div>
           <div class="stat"><b>5</b><span>قنوات ومنصات</span></div>
-          <div class="stat"><b>6</b><span>تحقيقات منشورة باسمي</span></div>
+          <div class="stat"><b>12</b><span>مقالًا منشورًا</span></div>
         </div>
       </div>
 
@@ -63,9 +78,9 @@ const description = 'مدير فني ومدير إبداعي بخبرة تتجا
       <div class="sec-head" data-reveal>
         <div>
           <p class="eyebrow">أعمال مختارة</p>
-          <h2 class="h2" style="margin-top:14px">ثلاث حالات، وستة تحقيقات باسمي.</h2>
+          <h2 class="h2" style="margin-top:14px">ثلاث حالات من مسار التصميم.</h2>
         </div>
-        <a class="sec-link" href="/work/">كل الأعمال</a>
+        <a class="sec-link" href="/design/">كل الأعمال</a>
       </div>
 
       <div class="work-grid">
@@ -105,7 +120,7 @@ const description = 'مدير فني ومدير إبداعي بخبرة تتجا
             ))}
           </ul>
           <p class="inv-more">
-            وله <a href="https://abdelhay-mohamed-elwan.medium.com/" target="_blank" rel="noopener">ثلاث مقالات منشورة على Medium</a>.
+            وكل الكتابة في <a href="/journalism/">مسار الصحافة</a>.
           </p>
         </aside>
       </div>

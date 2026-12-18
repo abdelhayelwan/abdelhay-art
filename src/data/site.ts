@@ -30,9 +30,9 @@ export const site = {
 };
 
 export const nav = [
-  { label: 'الأعمال', href: '/work/' },
+  { label: 'إعلام وتصميم', href: '/design/' },
+  { label: 'صحافة', href: '/journalism/' },
   { label: 'أدوات', href: '/tools/' },
-  { label: 'كتابة', href: '/writing/' },
   { label: 'الخدمات', href: '/services/' },
   { label: 'عني', href: '/about/' },
   { label: 'السيرة', href: '/cv/' },
@@ -152,4 +152,128 @@ export const timeline = [
   { years: '2013 – 2020', role: 'مونتير أول ومساهم إبداعي', org: 'قناة المحور' },
   { years: '2011 – 2016', role: 'مصمم جرافيك وموشن جرافيك', org: 'تايم تشانلز' },
   { years: '2009 – 2011', role: 'محرك ثلاثي الأبعاد', org: 'فيوتشر 3D' },
+];
+
+export const tracks = [
+  {
+    id: 'design',
+    label: 'إعلام وتصميم',
+    href: '/design/',
+    line: 'هويات بصرية، إدارة فنية، موشن وريلز، وإنتاج بالذكاء الاصطناعي — للقنوات والشركات والمنصات.',
+    meta: 'الغد · ABC News Egypt · مدارات',
+    count: '١٢ عملًا',
+  },
+  {
+    id: 'journalism',
+    label: 'صحافة',
+    href: '/journalism/',
+    line: 'تحقيقات ومقالات منشورة باسمي، بمصادرها وروابطها الأصلية.',
+    meta: 'مدارات · Medium · LinkedIn',
+    count: '٦ تحقيقات · ١٢ مقالًا',
+  },
+];
+
+export type DesignItem = {
+  title: string;
+  caption: string;
+  cats: string[];
+  href?: string;
+  cta?: string;
+  img: any;
+  alt: string;
+};
+
+export const designFilters = ['الكل', 'هويات', 'إدارة فنية', 'موشن', 'ريلز', 'ذكاء اصطناعي'];
+
+export const designItems: DesignItem[] = [
+  {
+    title: 'هوية قناة الغد: من الشاشة إلى السوشيال',
+    caption: 'هوية بصرية كاملة، باكدجات إخبارية، وإدارة فنية يومية · 2020 – 2026',
+    cats: ['هويات', 'إدارة فنية'],
+    href: '/work/alghad-identity/',
+    cta: 'دراسة الحالة',
+    img: alghadDubai,
+    alt: 'باكدج إخباري من قناة الغد',
+  },
+  {
+    title: 'ABC News Egypt: هوية واحدة عبر كل قصة',
+    caption: 'بناء هوية منصة إخبارية رقمية وتطبيقها على الأخبار والشرح والرياضة · 2025',
+    cats: ['هويات', 'موشن'],
+    href: '/work/abc-news-egypt/',
+    cta: 'دراسة الحالة',
+    img: abcHealth,
+    alt: 'ريل من ABC News Egypt',
+  },
+  {
+    title: 'مدارات: منصة إخبارية بُنيت من الصفر',
+    caption: 'منتج رقمي: الهوية، التصميم، غرفة التحرير، وخط الإنتاج · 2026',
+    cats: ['هويات', 'إدارة فنية'],
+    href: '/work/madarat/',
+    cta: 'دراسة الحالة',
+    img: madaratHome,
+    alt: 'الصفحة الرئيسية لمنصة مدارات',
+  },
+  {
+    title: 'كايرو مطبخ — لوجو متحرك',
+    caption: 'لوجو متحرك وافتتاحية لقناة طبخ',
+    cats: ['موشن'],
+    img: cairoMatba5,
+    alt: 'لوجو قناة كايرو مطبخ المتحرك',
+  },
+  {
+    title: 'مورو — إعلان سوشيال',
+    caption: 'فكرة وإخراج فني وإعلان قصير لمورو آيس كريم',
+    cats: ['ريلز', 'إدارة فنية'],
+    img: moroSocial,
+    alt: 'إعلان سوشيال لمورو آيس كريم',
+  },
+  {
+    title: 'تيك توك — البحر الأحمر',
+    caption: 'فيديو قصير بمقاس رأسي وإيقاع موبايل',
+    cats: ['ريلز'],
+    img: tiktokRedSea,
+    alt: 'فيديو تيك توك عن البحر الأحمر',
+  },
+  {
+    title: 'تيك توك — فيتنام',
+    caption: 'سلسلة فيديوهات قصيرة',
+    cats: ['ريلز'],
+    img: tiktokVietnam,
+    alt: 'فيديو تيك توك عن فيتنام',
+  },
+  {
+    title: 'إنتاج بالذكاء الاصطناعي',
+    caption: 'خط إنتاج صور وفيديو بالـAI، مع توثيق طريقة العمل',
+    cats: ['ذكاء اصطناعي'],
+    img: youtubeAi,
+    alt: 'عمل إنتاج بالذكاء الاصطناعي',
+  },
+  {
+    title: 'الغد — ريل',
+    caption: 'ريل من إنتاج فريق الغد',
+    cats: ['ريلز', 'إدارة فنية'],
+    img: alghadFashion,
+    alt: 'ريل من قناة الغد',
+  },
+  {
+    title: 'الغد — تقرير إنساني',
+    caption: 'معالجة بصرية لتقرير إنساني',
+    cats: ['إدارة فنية'],
+    img: alghadSchool,
+    alt: 'تقرير إنساني من قناة الغد',
+  },
+  {
+    title: 'ABC — الكرة الذهبية',
+    caption: 'ريل رياضي بموشن جرافيك',
+    cats: ['ريلز', 'موشن'],
+    img: abcBallon,
+    alt: 'ريل رياضي من ABC News Egypt',
+  },
+  {
+    title: 'ABC — شرح توعوي',
+    caption: 'فيديو شرح بإنفوجرافيك متحرك',
+    cats: ['موشن', 'ذكاء اصطناعي'],
+    img: abcHeat,
+    alt: 'ريل شرح من ABC News Egypt',
+  },
 ];

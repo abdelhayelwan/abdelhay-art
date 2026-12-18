@@ -1,0 +1,63 @@
+---
+import Base from '../layouts/Base.astro';
+import { writing } from '../data/writing';
+
+const title = 'صحافة — عبدالحي علوان';
+const description = 'ستة تحقيقات على مدارات، وثلاثة مقالات على Medium، وأربعة على LinkedIn: حجب الإنترنت، الفجوة الرقمية، الإعلام المصري، والذكاء الاصطناعي في الإبداع.';
+const total = writing.reduce((n, g) => n + g.items.length, 0) - 1;
+const ar = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
+const filters = [{ id: 'all', label: 'الكل' }, ...writing.map((g) => ({ id: g.id, label: g.label }))];
+---
+<Base title={title} description={description} path="/journalism/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">المسار الثاني</p>
+      <h1>صحافة: تحقيقات ومقالات باسمي.</h1>
+      <p class="lede">
+        ستة تحقيقات على مدارات، وثلاثة مقالات على Medium، وأربعة على LinkedIn.
+        «من شمس الشرق» منشور بالعربية والإنجليزية، فالحساب {ar(total)} مقالًا في {ar(13)} لينكًا.
+      </p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="filters" role="group" aria-label="تصفية الكتابة">
+      {filters.map((f, i) => (
+        <button class="filter" type="button" data-filter data-value={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
+      ))}
+    </div>
+
+    {writing.map((group) => (
+      <section class="tool-group jgroup" id={group.id} data-group={group.id}>
+        <div class="tool-group-head">
+          <h2>{group.label} <span>{ar(group.items.length)}</span></h2>
+          <p>{group.intro}</p>
+        </div>
+        <ul class="writing-list">
+          {group.items.map((item) => (
+            <li>
+              <a href={item.href} target="_blank" rel="noopener">
+                <span class="w-title" dir={item.lang === 'en' ? 'ltr' : 'rtl'}>{item.title}</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="15" height="15"><path d="M7 17 17 7M17 7H9m8 0v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+              </a>
+              {item.note && <p class="w-note">{item.note}</p>}
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+    <p class="credit">كل اللينكات بتفتح على المنصة الأصلية في تاب جديد. التحقيقات منشورة على <a href="https://madarat.site/" target="_blank" rel="noopener">مدارات</a>.</p>
+  </div>
+
+  <script>
+    const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const groups = document.querySelectorAll<HTMLElement>('[data-group]');
+    btns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const v = btn.dataset.value!;
+        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        groups.forEach((g) => { g.hidden = !(v === 'all' || g.dataset.group === v); });
+      });
+    });
+  </script>
+</Base>
