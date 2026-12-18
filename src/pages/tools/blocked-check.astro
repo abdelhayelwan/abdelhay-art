@@ -80,8 +80,8 @@ const description = 'أداة مجانية تسأل بيانات OONI المفت
       const heavy = Math.max(3, Math.round(c.total * 0.02));
       if (c.confirmed >= heavy) return { label: 'حجب مؤكد', tone: 'bad', text: `${c.confirmed} قياس مصنّف كحجب مؤكد من إجمالي ${c.total} — نسبة كبيرة مش حالة فردية.` };
       if (c.ok === 0 && c.anomaly > 0) return { label: 'مؤشرات حجب قوية', tone: 'bad', text: `كل القياسات فشلت أو ظهر فيها مؤشرات حجب (${c.anomaly} قياس)، ومفيش ولا قياس ناجح.` };
-      if (c.confirmed > 0 || c.anomaly >= heavy) return { label: 'شغال في الغالب', tone: 'warn', text: `${c.ok} قياس ناجح مقابل ${c.anomaly} فيه مؤشرات حجب و${c.confirmed} حجب مؤكد. يعني حالات حجب موجودة بس مش هي الغالب، وبتختلف من شبكة لشبكة.` };
-      return { label: 'شغال', tone: 'ok', text: `${c.ok} قياس ناجح من ${c.total}، من غير حالات حجب مسجلة في آخر سنة.` };
+      if (c.confirmed > 0 || c.anomaly >= heavy) return { label: 'شغال في الغالب', tone: 'warn', text: `${c.ok} قياس ناجح مقابل ${c.anomaly} فيه مؤشرات حجب و${c.confirmed} حجب مؤكد في العينة الأخيرة. يعني حالات حجب موجودة بس مش هي الغالب، وبتختلف من شبكة لشبكة.` };
+      return { label: 'شغال', tone: 'ok', text: `${c.ok} قياس ناجح من ${c.total} في العينة الأخيرة، من غير حالات حجب مسجلة.` };
     };
 
     const toneColor = (tone: string) => (tone === 'bad' ? 'var(--accent)' : tone === 'warn' ? '#B07A16' : tone === 'ok' ? '#1F6B3A' : 'var(--muted)');
@@ -114,7 +114,7 @@ const description = 'أداة مجانية تسأل بيانات OONI المفت
             </div>
             <p style="margin-top:12px;color:var(--ink-soft);font-size:14.5px;line-height:1.9">${v.text}</p>
             <p style="margin-top:8px;font-size:13px;color:var(--muted)">
-              ${data.counts.total} قياس في آخر سنة · ناجح ${data.counts.ok} · مؤشرات ${data.counts.anomaly} · مؤكد ${data.counts.confirmed} · فشل ${data.counts.failure}
+              ${data.counts.total} قياس من آخر ${data.sample} قياس متاح · ناجح ${data.counts.ok} · مؤشرات ${data.counts.anomaly} · مؤكد ${data.counts.confirmed} · فشل ${data.counts.failure}
             </p>
             ${rows ? `<table class="meta-table" style="margin-top:14px"><tbody>${rows}</tbody></table>` : ''}
           </div>`;

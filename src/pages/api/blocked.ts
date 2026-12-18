@@ -25,22 +25,25 @@ export const GET: APIRoute = async ({ url }) => {
   const target = normalise(url.searchParams.get('url') ?? '');
   if (!target) return json({ error: 'invalid_url' }, 400);
 
-  const since = new Date(Date.now() - 1000 * 60 * 60 * 24 * 365).toISOString().slice(0, 10);
-  const until = new Date().toISOString().slice(0, 10);
-  const aggUrl = `https://api.ooni.io/api/v1/aggregation?domain=${encodeURIComponent(target.domain)}&probe_cc=EG&since=${since}&until=${until}`;
-  const listUrl = `https://api.ooni.io/api/v1/measurements?domain=${encodeURIComponent(target.domain)}&probe_cc=EG&limit=5`;
+  const listUrl = `https://api.ooni.io/api/v1/measurements?domain=${encodeURIComponent(target.domain)}&probe_cc=EG&limit=50&order=desc`;
 
   try {
-    const [aggRes, listRes] = await Promise.all([
-      fetch(aggUrl, { headers: { accept: 'application/json' } }),
-      fetch(listUrl, { headers: { accept: 'application/json' } }),
-    ]);
-    if (!aggRes.ok) return json({ error: 'ooni_unavailable', status: aggRes.status }, 502);
-    const agg = (await aggRes.json()) as { result?: Record<string, number> };
-    const list = listRes.ok ? ((await listRes.json()) as { results?: Array<Record<string, unknown>> }) : { results: [] };
-    const r = agg.result ?? {};
-    const measurements = (list.results ?? []).map((m) => ({
-      when: m.measurement_start_time ?? m.measurement_start_time,
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    const res = await fetch(listUrl, { headers: { accept: 'application/json' }, signal: controller.signal });
+    clearTimeout(timer);
+    if (!res.ok) return json({ error: 'ooni_unavailable', status: res.status }, 502);
+    const payload = (await res.json()) as { results?: Array<Record<string, unknown>> };
+    const results = payload.results ?? [];
+    const counts = { total: results.length, ok: 0, confirmed: 0, anomaly: 0, failure: 0 };
+    for (const m of results) {
+      if (m.confirmed) counts.confirmed += 1;
+      else if (m.anomaly) counts.anomaly += 1;
+      else if (m.failure) counts.failure += 1;
+      else counts.ok += 1;
+    }
+    const measurements = results.map((m) => ({
+      when: m.measurement_start_time ?? null,
       blocking: (m.scores as Record<string, number> | undefined)?.blocking_general ?? null,
       anomaly: m.anomaly ?? null,
       confirmed: m.confirmed ?? null,
@@ -48,20 +51,7 @@ export const GET: APIRoute = async ({ url }) => {
       network: m.probe_asn ?? null,
       report: m.report_id ?? null,
     }));
-    return json({
-      domain: target.domain,
-      country: 'EG',
-      window: { since, until },
-      counts: {
-        total: r.measurement_count ?? 0,
-        ok: r.ok_count ?? 0,
-        confirmed: r.confirmed_count ?? 0,
-        anomaly: r.anomaly_count ?? 0,
-        failure: r.failure_count ?? 0,
-      },
-      measurements,
-      source: 'OONI API',
-    });
+    return json({ domain: target.domain, country: 'EG', sample: results.length, counts, measurements, source: 'OONI API' });
   } catch (error) {
     return json({ error: 'fetch_failed', detail: String(error) }, 502);
   }

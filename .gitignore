@@ -27,3 +27,5 @@ pnpm-debug.log*
 shot.mjs
 bgtest.mjs
 tooltest*.mjs
+
+.vercel
