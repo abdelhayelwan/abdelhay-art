@@ -3,14 +3,18 @@ import { site, nav } from '../data/site';
 ---
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="/" aria-label={`${site.name} — الصفحة الرئيسية`}>
-      <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+    <div class="brand">
+      <a class="brand-mark-link" href="/" aria-label={`الرئيسية — ${site.name}`}>
+        <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
         <rect width="64" height="64" rx="10" fill="#12100E"></rect>
         <path d="M18 46 L32 18 L46 46" fill="none" stroke="#F7F3EA" stroke-width="5"></path>
         <path d="M25 38 H39" fill="none" stroke="#C0422B" stroke-width="5"></path>
       </svg>
-      <span>{site.name}<small>{site.role}</small></span>
-    </a>
+      </a>
+      <a class="brand-name" href="/">
+        <span>{site.name}<small>{site.role}</small></span>
+      </a>
+    </div>
     <nav class="nav" aria-label="التنقل الرئيسي">
       {nav.map((item) => <a href={item.href}>{item.label}</a>)}
     </nav>

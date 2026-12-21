@@ -45,14 +45,18 @@ const year = new Date().getFullYear();
     <a class="skip" href="#main">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/en/" aria-label={`${en.name} — home`}>
-          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+        <div class="brand">
+          <a class="brand-mark-link" href="/en/" aria-label={`Home — ${en.name}`}>
+            <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
             <rect width="64" height="64" rx="10" fill="#12100E"></rect>
             <path d="M18 46 L32 18 L46 46" fill="none" stroke="#F7F3EA" stroke-width="5"></path>
             <path d="M25 38 H39" fill="none" stroke="#C0422B" stroke-width="5"></path>
           </svg>
-          <span>{en.name}<small>{en.role}</small></span>
-        </a>
+          </a>
+          <a class="brand-name" href="/en/">
+            <span>{en.name}<small>{en.role}</small></span>
+          </a>
+        </div>
         <nav class="nav" aria-label="Main navigation">
           {navEn.map((item) => <a href={item.href}>{item.label}</a>)}
         </nav>
