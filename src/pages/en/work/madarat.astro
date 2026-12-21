@@ -144,6 +144,13 @@ const articles = [
         <p class="case-kicker">3 · The reel template</p>
         <h2>The type inside the reel, and how it moves</h2>
         <p class="case-body-p">What I built here is the template itself, end to end: the layout and layers, the headline lines, the two-line caption, and how each element enters, exits and holds. The caption sits in a black semi-transparent box and leaves to the right with a fade, the second line going first. The logo, footer and chevron are a fixed PNG layer whose position never changes, and one outro serves every reel on a transparent background.</p>
+        <figure class="reel-player">
+          <video controls playsinline preload="none" poster="/media/madarat-weather-poster.webp" width="720" height="1280">
+            <source src="/media/madarat-weather-web.mp4" type="video/mp4" />
+            <a href="/media/madarat-weather-web.mp4">Download the video</a>
+          </video>
+          <figcaption>A reel published on Madarat’s Instagram account, 14 December 2026</figcaption>
+        </figure>
         <ReelFrames
           frames={[
             { src: frameCaptionNew, title: 'Two-line caption', alt: 'Frame from the Anbar al-Mawt reel on Madarat: a two-line caption in a black semi-transparent box above the bottom bar', cap: 'Second 1.4: the caption sits in two lines in a black semi-transparent box, above the bottom bar.' },

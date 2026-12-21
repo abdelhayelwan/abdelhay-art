@@ -1,0 +1,14 @@
+import { chromium } from 'playwright-core';
+const [url, tag] = process.argv.slice(2);
+const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
+const ctx = await b.newContext({ viewport: { width: 390, height: 844 } });
+const p = await ctx.newPage();
+await p.goto(url, { waitUntil: 'load' });
+const fig = p.locator('.reel-player');
+await fig.scrollIntoViewIfNeeded();
+await p.evaluate(async () => { const v = document.querySelector('.reel-player video'); v.muted = true; await v.play(); v.currentTime = 21; });
+await p.waitForTimeout(2500);
+const st = await p.evaluate(() => { const v = document.querySelector('.reel-player video'); return { t: Math.round(v.currentTime * 10) / 10, paused: v.paused, dur: Math.round(v.duration * 10) / 10 }; });
+await fig.screenshot({ path: `/downloads/${tag}-390.png` });
+console.log(JSON.stringify(st));
+await b.close();
