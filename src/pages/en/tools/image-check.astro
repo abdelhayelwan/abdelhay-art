@@ -1,0 +1,254 @@
+---
+import BaseEn from '../../../layouts/BaseEn.astro';
+const title = 'Check image metadata (EXIF) — Abdelhay Elwan';
+const description = 'A free tool that reads an image\'s metadata locally: the camera, the date and GPS coordinates, with a risk warning and a clean copy with the data removed. The image is never uploaded to any server.';
+---
+<BaseEn title={title} description={description} path="/en/tools/image-check/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">Tool 2 of 3 · Verification</p>
+      <h1>Find out what is hidden inside your image before you publish it.</h1>
+      <p class="lede">
+        Images carry data you cannot see: the camera model, the date it was taken, and sometimes the exact
+        coordinates of the place. This tool reads that on your device, warns you when something exposes a source
+        or a location, and gives you a clean copy without it.
+      </p>
+      <div class="tool-badges">
+        <span>Runs in the browser</span>
+        <span>No upload</span>
+        <span>No sign-up</span>
+        <span>Open source</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-app">
+      <label class="drop" id="drop" for="file">
+        <strong>Choose an image to check</strong>
+        <p>JPG, HEIC, PNG or WebP — all the reading happens on your device</p>
+        <input id="file" type="file" accept="image/*" />
+      </label>
+
+      <div id="stage" hidden>
+        <div class="panes">
+          <div class="pane"><span class="pane-label">Image</span><img id="preview" alt="The image being checked" /></div>
+          <div class="pane pane--result" style="background:var(--paper-2);overflow:auto;place-items:start">
+            <span class="pane-label">Summary</span>
+            <div id="summary" style="padding:46px 18px 18px;width:100%;align-self:start"></div>
+          </div>
+        </div>
+        <div class="tool-bar">
+          <button class="btn btn--primary" id="clean" type="button" hidden>Download a copy without the data</button>
+          <button class="btn btn--ghost" id="reset" type="button">Another image</button>
+          <span class="status" id="status"></span>
+        </div>
+        <div id="table-wrap" hidden style="margin-top:18px">
+          <table class="meta-table"><tbody id="rows"></tbody></table>
+        </div>
+      </div>
+      <p class="hint">
+        Note: Facebook, Instagram and WhatsApp strip most of this data on upload. The real risk is the original
+        file: when you send it on WhatsApp as a "document", put it in a report, or upload it to a site that does
+        not strip it.
+      </p>
+    </div>
+
+    <div class="tool-info">
+      <div>
+        <h2>Why this matters for a journalist</h2>
+        <p>
+          An image from a source, or one taken by someone in a sensitive place, can carry the coordinates, the
+          date and the device model. Publishing it unchecked means publishing the source's address without
+          meaning to. The check here happens on your device, so the image itself never leaves it.
+        </p>
+        <h2 style="margin-top:24px">Reverse search</h2>
+        <p>
+          The tool does not upload your image to any service. If you want to search for it, the buttons open a
+          reverse image search in a new tab, and you upload the image there yourself — which means you are
+          sharing it with them, so make that decision on that basis.
+        </p>
+        <div class="tool-bar" style="margin-top:14px">
+          <a class="btn btn--ghost" href="https://lens.google.com/upload" target="_blank" rel="noopener">Google Lens</a>
+          <a class="btn btn--ghost" href="https://www.bing.com/visualsearch" target="_blank" rel="noopener">Bing</a>
+          <a class="btn btn--ghost" href="https://yandex.com/images/" target="_blank" rel="noopener">Yandex</a>
+          <a class="btn btn--ghost" href="https://tineye.com/" target="_blank" rel="noopener">TinEye</a>
+        </div>
+      </div>
+      <div>
+        <h2>What we read</h2>
+        <ul>
+          <li>Camera and lens data, and the date and time the image was taken.</li>
+          <li>GPS coordinates when present, with a link to the map.</li>
+          <li>The software that edited the image (Photoshop and others).</li>
+          <li>Further metadata such as XMP and the device description.</li>
+        </ul>
+        <h2 style="margin-top:24px">The clean copy</h2>
+        <p>
+          The button rebuilds the image on a Canvas and downloads it as a JPEG with no metadata at all. That
+          solves the publishing problem, but it re-compresses the image, so if you need the original quality use
+          a dedicated tool on your device.
+        </p>
+      </div>
+    </div>
+
+    <p class="credit">
+      <strong>This tool is open source.</strong> The code is on
+      <a href="https://github.com/abdelhayelwan/abdelhay-art" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">github.com/abdelhayelwan/abdelhay-art</a>.
+      Metadata is read with <a href="https://github.com/MikeKovarik/exifr" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">exifr</a> (MIT licence).
+    </p>
+  </div>
+
+  <script>
+    const drop = document.getElementById('drop') as HTMLLabelElement;
+    const input = document.getElementById('file') as HTMLInputElement;
+    const app = document.querySelector('.tool-app') as HTMLElement;
+    const stage = document.getElementById('stage') as HTMLDivElement;
+    const preview = document.getElementById('preview') as HTMLImageElement;
+    const summary = document.getElementById('summary') as HTMLDivElement;
+    const rows = document.getElementById('rows') as HTMLTableSectionElement;
+    const tableWrap = document.getElementById('table-wrap') as HTMLDivElement;
+    const clean = document.getElementById('clean') as HTMLButtonElement;
+    const reset = document.getElementById('reset') as HTMLButtonElement;
+    const statusEl = document.getElementById('status') as HTMLElement;
+
+    const LABELS: Record<string, string> = {
+      Make: 'Manufacturer', Model: 'Camera model', LensModel: 'Lens', Software: 'Software',
+      DateTimeOriginal: 'Date taken', CreateDate: 'Created', ModifyDate: 'Last modified',
+      ImageWidth: 'Width', ImageHeight: 'Height', Orientation: 'Orientation', Artist: 'Artist',
+      Copyright: 'Copyright', FNumber: 'Aperture', ExposureTime: 'Shutter speed', ISO: 'ISO',
+      FocalLength: 'Focal length', GPSLatitude: 'Latitude', GPSLongitude: 'Longitude',
+      latitude: 'Latitude', longitude: 'Longitude', ExifImageWidth: 'Image width', ExifImageHeight: 'Image height',
+    };
+
+    const fmtDate = (value: unknown) => {
+      if (value instanceof Date) return value.toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' });
+      return String(value);
+    };
+
+    const chip = (text: string, danger = false) => {
+      const el = document.createElement('span');
+      el.className = `chip ${danger ? 'chip--limited' : 'chip--free'}`;
+      el.textContent = text;
+      el.style.marginInlineEnd = '6px';
+      el.style.marginBottom = '6px';
+      return el;
+    };
+
+    async function inspect(file: File) {
+      app.classList.add('has-result');
+      stage.hidden = false;
+      tableWrap.hidden = true;
+      clean.hidden = true;
+      rows.innerHTML = '';
+      summary.innerHTML = '';
+      preview.src = URL.createObjectURL(file);
+      statusEl.textContent = 'Reading the data…';
+
+      let data: Record<string, unknown> | undefined;
+      try {
+        const exifr = await import('exifr');
+        data = (await exifr.parse(file, { tiff: true, exif: true, gps: true, xmp: true, icc: false, mergeOutput: true })) as Record<string, unknown>;
+      } catch (error) {
+        console.error(error);
+      }
+
+      const entries = data ? Object.entries(data).filter(([, v]) => v !== undefined && v !== null && v !== '') : [];
+      const hasGps = !!(data && (data.latitude !== undefined || data.GPSLatitude !== undefined));
+      const hasDevice = !!(data && (data.Make || data.Model));
+      const hasSoftware = !!(data && data.Software);
+
+      summary.append(
+        chip(hasGps ? 'Has location coordinates' : 'No GPS coordinates', hasGps),
+        chip(hasDevice ? 'Has device data' : 'No device data', false),
+        chip(hasSoftware ? 'Edited by software' : 'No editing software', hasSoftware)
+      );
+
+      const note = document.createElement('p');
+      note.style.cssText = 'font-size:13px;color:var(--muted);line-height:1.9;margin-top:6px';
+      note.textContent = hasGps
+        ? 'These coordinates pin the place the image was taken. If it came from a source, publishing it like this exposes where they are.'
+        : entries.length
+          ? 'No coordinates, but there is other data such as the device or the date.'
+          : 'The image carries no metadata — either it was stripped earlier, or the format does not keep it.';
+      summary.append(note);
+
+      if (hasGps && data) {
+        const lat = Number(data.latitude);
+        const lon = Number(data.longitude);
+        if (Number.isFinite(lat) && Number.isFinite(lon)) {
+          const link = document.createElement('a');
+          link.href = `https://www.openstreetmap.org/?mlat=${lat}&mlon=${lon}#map=15/${lat}/${lon}`;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          link.textContent = `Open the place on the map (${lat.toFixed(5)}, ${lon.toFixed(5)})`;
+          link.style.cssText = 'display:inline-block;margin-top:10px;font-size:13px;border-bottom:1px solid var(--line-strong)';
+          summary.append(link);
+        }
+      }
+
+      for (const [key, value] of entries) {
+        const tr = document.createElement('tr');
+        const th = document.createElement('th');
+        th.textContent = LABELS[key] ?? key;
+        const td = document.createElement('td');
+        td.textContent = fmtDate(value);
+        td.dir = 'auto';
+        tr.append(th, td);
+        rows.append(tr);
+      }
+      if (entries.length) tableWrap.hidden = false;
+
+      clean.hidden = false;
+      statusEl.textContent = entries.length ? `${entries.length} metadata fields` : 'No metadata';
+      input.value = '';
+    }
+
+    clean.addEventListener('click', async () => {
+      const src = preview.src;
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement('canvas');
+        canvas.width = img.naturalWidth;
+        canvas.height = img.naturalHeight;
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+        ctx.drawImage(img, 0, 0);
+        canvas.toBlob((blob) => {
+          if (!blob) return;
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = url;
+          a.download = 'clean-image.jpg';
+          a.click();
+          URL.revokeObjectURL(url);
+        }, 'image/jpeg', 0.92);
+      };
+      img.src = src;
+    });
+
+    input.addEventListener('change', () => {
+      const file = input.files?.[0];
+      if (file) inspect(file);
+    });
+    ['dragenter', 'dragover'].forEach((type) =>
+      drop.addEventListener(type, (event) => { event.preventDefault(); drop.classList.add('is-over'); })
+    );
+    ['dragleave', 'drop'].forEach((type) =>
+      drop.addEventListener(type, (event) => { event.preventDefault(); drop.classList.remove('is-over'); })
+    );
+    drop.addEventListener('drop', (event) => {
+      const file = (event as DragEvent).dataTransfer?.files?.[0];
+      if (file) inspect(file);
+    });
+    reset.addEventListener('click', () => {
+      app.classList.remove('has-result');
+      stage.hidden = true;
+      preview.removeAttribute('src');
+      summary.innerHTML = '';
+      rows.innerHTML = '';
+      statusEl.textContent = '';
+      input.value = '';
+    });
+  </script>
+</BaseEn>

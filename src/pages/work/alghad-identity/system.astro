@@ -1,0 +1,296 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import newsRed from '../../../assets/img/alghad-social/news-red.webp';
+import investigation from '../../../assets/img/alghad-social/investigation.webp';
+import program from '../../../assets/img/alghad-social/program.webp';
+import featureCoffee from '../../../assets/img/alghad-social/feature-coffee.webp';
+import reelMonir from '../../../assets/img/alghad-social/reel-monir.webp';
+import specHead from '../../../assets/img/alghad-social/spec-head.webp';
+import specBody from '../../../assets/img/alghad-social/spec-body.webp';
+import specNum from '../../../assets/img/alghad-social/spec-num.webp';
+
+const title = 'نظام هوية الغد: القياسات والقواعد — عبدالحي علوان';
+const description = 'قياسات مقيسة من كروت قناة الغد المنشورة: الشبكة والهوامش، موضع اللوجو، سلّم المقاسات، أكواد الألوان وتباينها، وقواعد التكرار.';
+
+const meta = [
+  ['المقاس الأساسي', '١٠٨٠ × ١٤٤٠ بكسل'],
+  ['عدد الملفات المقيسة', '٥ كروت + غلاف ريل'],
+  ['تاريخ القياس', 'ديسمبر ٢٠٢٦'],
+];
+
+const measurements = [
+  ['المقاس', '١٠٨٠ × ١٤٤٠ بكسل', '٣:٤', 'خمسة كروت منشورة، المقاس واحد في الخمسة'],
+  ['اللوجو: العرض', '١٧١ بكسل', '١٥٫٨٪ من العرض', 'اللوجو مقصوص من الكروت الخمسة، نفس الصندوق بالظبط'],
+  ['اللوجو: الارتفاع', '٦٠ بكسل', '٤٫٢٪ من الارتفاع', 'نفس المصدر'],
+  ['اللوجو: البُعد عن اليمين', '١٢٥ بكسل', '١١٫٦٪ من العرض', 'من حافة الكارت لآخر بكسل في اللوجو'],
+  ['اللوجو: البُعد عن تحت', '٦٨ بكسل', '٤٫٧٪ من الارتفاع', 'من آخر بكسل في اللوجو لآخر الكارت'],
+  ['الشريط السفلي', 'من ١٣١٢ إلى ١٣٧١', 'ارتفاعه ٦٠ بكسل', 'نفس صف اللوجو: أيقونات السوشيال على الشمال'],
+  ['العنوان الرئيسي (عاجل)', 'ارتفاع الحبر ١٤٦ بكسل', '١٠٫١٪ من الارتفاع', 'كارتا «عاجل» — القياس على الحبر الأبيض نفسه'],
+  ['مسافة سطور المتن', '١٠٠ بكسل بين بداية كل سطر', '٦٫٩٪ من الارتفاع', 'ثلاثة سطور متتالية في الكارت الأول'],
+  ['ارتفاع حبر سطر المتن', '٦٩ – ٧٢ بكسل', '٤٫٨٪ – ٥٪', 'نفس السطور الثلاثة'],
+  ['أوسع سطر متن مقيس', '٨٨١ بكسل', '٨١٫٦٪ من العرض', 'الكارت الثاني: من ٩٦ إلى ٩٧٧'],
+  ['أضيق هامش جانبي مقيس', '٩٦ بكسل', '٨٫٩٪ من العرض', 'الكارت الثاني — الهامش بيتغيّر مع طول السطر، والحد الأدنى ثابت'],
+];
+
+const colors = [
+  { hex: '#B61402', name: 'أحمر الخبر العاجل', use: 'خلفية «عاجل» والكروت العاجلة', contrast: '٦٫٨ : ١', note: 'نفس القيمة بالظبط في كارت «عاجل» الأول والتاني — مش تقدير.' },
+  { hex: '#060D1C', name: 'كحلي غامق', use: 'قاعدة الكروت الغامقة وخلفية النصوص', contrast: '١٩٫٤ : ١', note: 'مقيس من الجزء الغامق في كارت التحقيق.' },
+  { hex: '#FFFFFF', name: 'أبيض', use: 'العنوان والمتن واللوجو', contrast: '—', note: 'القيمة اللي كل حاجة بتتقاس عليها.' },
+];
+
+const rules = [
+  { t: 'اللوجو مش بيتحرك', b: 'نفس الصندوق (٧٨٤، ١٣١٢) ونفس المقاس ١٧١×٦٠ في الملفات الخمسة كلها. ده أكتر رقم متكرر في النظام.' },
+  { t: 'الشريط السفلي بيقفل الكارت', b: 'أيقونات السوشيال و@alghadtv على الشمال، واللوجو على اليمين، في نفس الصف (١٣١٢–١٣٧١).' },
+  { t: 'العنوان في النص', b: '«عاجل» بيتوسّط أفقيًا: مركزه ٥٣١ مقابل مركز الكارت ٥٤٠ — فرق ٩ بكسل، يعني محاذاة مقصودة مش صدفة.' },
+  { t: 'المتن على إيقاع ١٠٠', b: 'السطور بتبدأ كل ١٠٠ بكسل. ده اللي بيخلّي كروت مختلفة الطول شكلها من نفس العيلة.' },
+  { t: 'لون لكل نوع خبر', b: 'أحمر للعاجل، كحلي للتحقيقات والملفات. اللون بيقول نوع الخبر قبل ما تقرا الكلمة.' },
+];
+
+const docs = [
+  'ملف الخط نفسه: مش متاح. القياسات فوق من الحبر المرسوم في التصاميم، مش من ملف الخط، فمقاساتها بالبكسل مش بالنقطة.',
+  'الأبجدية الكاملة: محتاجة ملف الخط علشان تتعرض. اللي في الصفحة دي حروف مقصوصة من تصاميم منشورة.',
+  'المقاس الأصلي لأغلفة الريل: الغلاف اللي وصلنا ٣٦٠×٦٤٠ (٩:١٦)، والأصل على الأغلب أكبر — غير موثّق.',
+  'اسم مصمم الخط أو بيت الخطوط: غير مذكور بطلب من عبدالحي.',
+];
+---
+
+<Base title={title} description={description} path="/work/alghad-identity/system/" enPath="/en/work/alghad-identity/system/">
+  <article class="case">
+    <header class="case-head">
+      <div class="wrap">
+        <p class="eyebrow">هوية الغد · النظام</p>
+        <h1 class="case-title">النظام: اللي مبيتغيّرش في كل كارت</h1>
+        <p class="case-lede">
+          كل رقم في الصفحة دي مقيس من ملف منشور فعلًا، ومكتوب جنبه الملف اللي اتقاس منه.
+          اللي مش ظاهر في التصميم مكتوب إنه غير موثّق، ومفيش رقم واحد هنا مستنتج أو تقريبي.
+        </p>
+        <dl class="case-meta">
+          {meta.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <section class="case-sec">
+        <p class="case-kicker">الشبكة</p>
+        <h2>المقاس والهوامش، مرسومة على الكارت نفسه</h2>
+        <p class="sys-p">
+          الخطوط دي مش رسم توضيحي من عندي: هي مواضع مقيسة بالبكسل على الكارت، مرسومة بمقياس ١:١ فوق الصورة.
+          الكارت تحت من كروت «عاجل» المنشورة على حساب الغد.
+        </p>
+
+        <figure class="sys-fig">
+          <div class="sys-canvas">
+            <Image src={newsRed} alt="كارت خبر عاجل من قناة الغد، وعليه شبكة القياسات" widths={[540, 810, 1080]} sizes="(max-width: 900px) 100vw, 760px" loading="eager" />
+            <svg class="sys-svg" viewBox="0 0 1080 1440" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="96" y="0" width="881" height="1440" class="g-col" />
+              <line x1="96" y1="0" x2="96" y2="1440" class="g-line" />
+              <line x1="977" y1="0" x2="977" y2="1440" class="g-line" />
+              <rect x="784" y="1312" width="171" height="60" class="g-logo" />
+              <line x1="0" y1="1312" x2="1080" y2="1312" class="g-line g-line--accent" />
+              <line x1="0" y1="1371" x2="1080" y2="1371" class="g-line g-line--accent" />
+              <rect x="334" y="701" width="396" height="145" class="g-head" />
+              <line x1="0" y1="901" x2="1080" y2="901" class="g-line g-line--dash" />
+              <line x1="0" y1="1001" x2="1080" y2="1001" class="g-line g-line--dash" />
+              <line x1="0" y1="1101" x2="1080" y2="1101" class="g-line g-line--dash" />
+            </svg>
+          </div>
+          <figcaption>
+            الأخضر: أوسع سطر متن مقيس — ٨٨١ بكسل عرضًا، بهامش ٩٦ بكسل عن حافة و١٠٣ عن الحافة التانية. البرتقالي: صندوق اللوجو ١٧١×٦٠ وشريط السفلي.
+            الأبيض المتقطّع: بدايات سطور المتن، كل ١٠٠ بكسل.
+            <span class="fig-credit">الكارت من حساب @alghadtv على إنستجرام، حقوقه لقناة الغد. القياس على الملف الأصلي ١٠٨٠×١٤٤٠.</span>
+          </figcaption>
+        </figure>
+
+        <div class="sys-table-wrap">
+          <table class="sys-table">
+            <thead>
+              <tr><th>القياس</th><th>القيمة</th><th>النسبة</th><th>مقيس من إيه</th></tr>
+            </thead>
+            <tbody>
+              {measurements.map(([a, b, c, d]) => (
+                <tr><td>{a}</td><td class="num">{b}</td><td class="num">{c}</td><td class="src">{d}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">التكرار</p>
+        <h2>خمس قواعد بتتكرر في كل ملف</h2>
+        <div class="sys-rules">
+          {rules.map((r, i) => (
+            <div class="sys-rule">
+              <span class="sys-n">{['١', '٢', '٣', '٤', '٥'][i]}</span>
+              <div>
+                <h3>{r.t}</h3>
+                <p>{r.b}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">اللون</p>
+        <h2>أكواد الألوان وتباينها</h2>
+        <p class="sys-p">
+          الأكواد دي مسحوبة من البكسل نفسه في الملفات، والتباين محسوب عليها بمعادلة WCAG
+          (نسبة التباين مع الأبيض). مفيش كود هنا جاي من دليل هوية أو من الذاكرة.
+        </p>
+        <div class="sys-swatches">
+          {colors.map((c) => (
+            <div class="sys-swatch">
+              <span class="chip" style={`background:${c.hex}`} />
+              <div class="sw-body">
+                <code class="sw-hex">{c.hex}</code>
+                <strong>{c.name}</strong>
+                <span class="sw-use">{c.use}</span>
+                <span class="sw-cr">التباين مع الأبيض: {c.contrast}</span>
+                <span class="sw-note">{c.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">التايبوغرافيا</p>
+        <h2>خط مخصص للقناة، وحروفه من التصميم المنشور</h2>
+        <p class="sys-p">
+          هوية الغد مبنية على خط مخصص للقناة، وده الخط اللي ظاهر في الكروت والأغلفة المنشورة.
+        </p>
+        <dl class="sys-meta">
+          <div><dt>الدور</dt><dd>كلّفت تنفيذ خط مخصص للقناة وأشرفت عليه مع بيت خطوط خارجي</dd></div>
+          <div><dt>مصمم الخط</dt><dd>بيت خطوط خارجي — التنفيذ متكلّف والإشراف لعبدالحي</dd></div>
+        </dl>
+
+        <div class="sys-specimen">
+          <figure class="sp-row">
+            <div class="sp-crop"><Image src={specHead} alt="كلمة عاجل بحروف خط هوية الغد" widths={[435, 870]} sizes="(max-width: 900px) 100vw, 560px" /></div>
+            <figcaption><span class="sp-label">العنوان</span> ارتفاع الحبر ١٤٦ بكسل على مقاس ١٠٨٠×١٤٤٠</figcaption>
+          </figure>
+          <figure class="sp-row">
+            <div class="sp-crop"><Image src={specBody} alt="ثلاثة سطور متن من كارت الغد" widths={[850, 1200]} sizes="(max-width: 900px) 100vw, 700px" /></div>
+            <figcaption><span class="sp-label">المتن</span> ارتفاع الحبر ٦٩–٧٢ بكسل · مسافة السطور ١٠٠ بكسل</figcaption>
+          </figure>
+          <figure class="sp-row">
+            <div class="sp-crop"><Image src={specNum} alt="أرقام لاتينية في كارت الغد" widths={[595, 900]} sizes="(max-width: 900px) 100vw, 560px" /></div>
+            <figcaption><span class="sp-label">الأرقام</span> الأرقام لاتينية في التصميم المنشور، والوحدة والكلمة جنبها</figcaption>
+          </figure>
+        </div>
+
+        <p class="sys-note">
+          الأبجدية الكاملة (الحروف كلها والأرقام في صف واحد) محتاجة ملف الخط نفسه علشان تتعرض صح،
+          والملف مش متاح. اللي فوق حروف مقصوصة من تصاميم منشورة، مش نموذج حروف كامل.
+        </p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">معرض</p>
+        <h2>نماذج من الشغل المنشور</h2>
+        <p class="sys-p">نفس الملفات اللي اتقاس عليها النظام، من غير تعديل.</p>
+        <div class="sys-gallery">
+          <figure>
+            <Image src={newsRed} alt="كارت خبر عاجل من قناة الغد" widths={[360, 540]} sizes="(max-width: 700px) 45vw, 240px" loading="lazy" />
+            <figcaption>كارت عاجل · ١٠٨٠×١٤٤٠</figcaption>
+          </figure>
+          <figure>
+            <Image src={investigation} alt="كارت تحقيق من قناة الغد" widths={[360, 540]} sizes="(max-width: 700px) 45vw, 240px" loading="lazy" />
+            <figcaption>كارت تحقيق · كحلي</figcaption>
+          </figure>
+          <figure>
+            <Image src={featureCoffee} alt="كارت موضوع ناعم من قناة الغد" widths={[360, 540]} sizes="(max-width: 700px) 45vw, 240px" loading="lazy" />
+            <figcaption>كارت موضوع ناعم</figcaption>
+          </figure>
+          <figure>
+            <Image src={program} alt="كارت برنامج من قناة الغد" widths={[360, 540]} sizes="(max-width: 700px) 45vw, 240px" loading="lazy" />
+            <figcaption>كارت برنامج · بموعد</figcaption>
+          </figure>
+          <figure class="tall">
+            <Image src={reelMonir} alt="غلاف ريل من قناة الغد" widths={[360, 540]} sizes="(max-width: 700px) 45vw, 240px" loading="lazy" />
+            <figcaption>غلاف ريل · ٩:١٦</figcaption>
+          </figure>
+        </div>
+        <p class="sys-note">كل المواد من حساب @alghadtv على إنستجرام، والحقوق لقناة الغد.</p>
+      </section>
+
+      <section class="case-sec case-sec--last">
+        <p class="case-kicker">الحدود</p>
+        <h2>إيه اللي مش موثّق</h2>
+        <ul class="sys-docs">
+          {docs.map((d) => <li>{d}</li>)}
+        </ul>
+        <p class="sys-note">
+          أي رقم مش موجود في الجدول فوق، يبقى مش مقيس. مش هتلاقي في الصفحة دي «حوالي» ولا «تقريبًا».
+        </p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .sys-p { color: var(--ink-soft); line-height: 1.9; max-width: 66ch; margin: 14px 0 22px; }
+  .sys-fig { margin: 26px 0 34px; }
+  .sys-canvas { position: relative; max-width: 620px; margin-inline: auto; background: #0b0b0c; }
+  .sys-canvas :global(img) { display: block; width: 100%; height: auto; }
+  .sys-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sys-svg .g-col { fill: rgba(64, 196, 140, .10); }
+  .sys-svg .g-line { stroke: rgba(64, 196, 140, .95); stroke-width: 3; }
+  .sys-svg .g-line--accent { stroke: rgba(255, 138, 76, .95); stroke-width: 3; }
+  .sys-svg .g-line--dash { stroke: rgba(255, 255, 255, .8); stroke-width: 2; stroke-dasharray: 14 12; }
+  .sys-svg .g-logo { fill: none; stroke: rgba(255, 138, 76, .95); stroke-width: 3; }
+  .sys-svg .g-head { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 2; stroke-dasharray: 10 10; }
+
+  .sys-table-wrap { overflow-x: auto; margin-top: 8px; }
+  .sys-table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px; }
+  .sys-table th, .sys-table td { text-align: start; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .sys-table th { font-size: 12px; font-weight: 700; color: var(--muted); border-bottom-color: var(--line-strong); }
+  .sys-table .num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .sys-table .src { color: var(--muted); font-size: 13.5px; }
+
+  .sys-rules { display: grid; gap: 18px; margin-top: 22px; }
+  .sys-rule { display: flex; gap: 16px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .sys-rule:last-child { border-bottom: 0; }
+  .sys-n { flex: 0 0 30px; height: 30px; border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .sys-rule h3 { font-family: var(--display); font-size: 17.5px; margin-bottom: 5px; }
+  .sys-rule p { color: var(--ink-soft); line-height: 1.8; font-size: 15px; }
+
+  .sys-swatches { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 22px; }
+  .sys-swatch { border: 1px solid var(--line); padding: 14px; display: flex; gap: 14px; align-items: flex-start; background: #fff; }
+  .sys-swatch .chip { flex: 0 0 54px; height: 54px; border: 1px solid var(--line); }
+  .sw-body { display: grid; gap: 3px; }
+  .sw-hex { font-size: 13px; letter-spacing: .04em; font-weight: 700; direction: ltr; }
+  .sw-body strong { font-size: 14.5px; }
+  .sw-use, .sw-cr, .sw-note { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .sys-meta { display: grid; gap: 12px; margin: 20px 0 8px; }
+  .sys-meta div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .sys-meta dt { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .sys-meta dd { font-size: 15px; line-height: 1.7; }
+  .sys-meta .pending { color: var(--muted); font-style: italic; }
+
+  .sys-specimen { display: grid; gap: 22px; margin: 26px 0 14px; }
+  .sp-row { display: grid; gap: 8px; }
+  .sp-row figcaption { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .sp-label { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .sp-crop { position: relative; overflow: hidden; background: #12100e; }
+  .sp-crop :global(img) { display: block; width: 100%; height: auto; }
+  .sp-row { margin: 0; }
+  .sp-crop { border: 1px solid var(--line); }
+  .sp-measure { font-size: 13px; color: var(--muted); }
+
+  .sys-note { font-size: 13.5px; color: var(--muted); line-height: 1.85; max-width: 66ch; margin-top: 18px; }
+  .sys-docs { display: grid; gap: 12px; margin: 18px 0 0; padding-inline-start: 20px; }
+  .sys-docs li { color: var(--ink-soft); line-height: 1.85; font-size: 15px; }
+
+  .sys-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 22px; align-items: start; }
+  .sys-gallery figure { margin: 0; }
+  .sys-gallery :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .sys-gallery figcaption { font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+</style>

@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+
+type Frame = { src: any; alt: string; cap: string; title?: string };
+
+const {
+  frames = [] as Frame[],
+  rules = [] as string[],
+  note = '',
+} = Astro.props as { frames?: Frame[]; rules?: string[]; note?: string };
+
+const emptyCount = Math.max(rules.length, 1);
+---
+{frames.length > 0 ? (
+  <div class="reel-frames">
+    {frames.map((f) => (
+      <figure class="reel-frame">
+        <div class="reel-shot">
+          <Image src={f.src} alt={f.alt} widths={[240, 360, 480]} sizes="(max-width: 820px) 46vw, 24vw" loading="lazy" />
+        </div>
+        <figcaption>
+          {f.title && <span class="reel-rule-name">{f.title}</span>}
+          {f.cap}
+        </figcaption>
+      </figure>
+    ))}
+  </div>
+) : (
+  <div class="reel-frames">
+    {rules.slice(0, emptyCount).map((r, i) => (
+      <figure class="reel-frame">
+        <div class="reel-shot reel-shot--empty">
+          <span class="reel-slot-num">{String(i + 1).padStart(2, '0')}</span>
+          <span class="reel-slot-label">{r}</span>
+        </div>
+      </figure>
+    ))}
+  </div>
+)}
+{note && <p class="reel-empty-note">{note}</p>}

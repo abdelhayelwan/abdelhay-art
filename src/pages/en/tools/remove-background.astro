@@ -1,0 +1,200 @@
+---
+import BaseEn from '../../../layouts/BaseEn.astro';
+const title = 'Remove an image background in the browser — Abdelhay Elwan';
+const description = 'A free tool for removing an image background: upload the picture and get a PNG with a transparent background. The work happens inside your browser, and the image is never uploaded to a server.';
+---
+<BaseEn title={title} description={description} path="/en/tools/remove-background/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">Tool 1 of 3 · Images</p>
+      <h1>Remove an image background without the image leaving your device.</h1>
+      <p class="lede">
+        Pick an image and you get a PNG with a transparent background. All the work happens inside the browser:
+        the image is not uploaded to a server, not stored anywhere, and there is no sign-up and no tracking.
+      </p>
+      <div class="tool-badges">
+        <span>Runs in the browser</span>
+        <span>No upload</span>
+        <span>No sign-up</span>
+        <span>Free</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-app">
+      <label class="drop" id="drop" for="file">
+        <strong>Choose an image or drop it here</strong>
+        <p>JPG, PNG or WebP — the image stays on your device</p>
+        <input id="file" type="file" accept="image/*" />
+      </label>
+
+      <div id="stage" hidden>
+        <div class="panes">
+          <div class="pane"><span class="pane-label">Before</span><img id="before" alt="The original image" /></div>
+          <div class="pane pane--result"><span class="pane-label">After</span><img id="after" alt="The image after background removal" /></div>
+        </div>
+        <div class="tool-bar">
+          <a class="btn btn--primary" id="download" href="#" download="no-bg.png" hidden>
+            Download the PNG
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+          </a>
+          <button class="btn btn--ghost" id="reset" type="button">Another image</button>
+          <div class="progress" id="progress-wrap"><i id="progress"></i></div>
+          <span class="status" id="status"></span>
+        </div>
+      </div>
+
+      <p class="hint">
+        The first use downloads a 44 MB model once, and after that the browser keeps it. Once it is there, an
+        image is processed on your device in seconds, and no data leaves it.
+      </p>
+      <noscript><p class="hint">The tool needs JavaScript, because all the processing happens in the browser.</p></noscript>
+    </div>
+
+    <div class="tool-info">
+      <div>
+        <h2>Why the processing is local</h2>
+        <p>
+          Every online background remover uploads your image to someone else's server. If the image holds a
+          source, a document, or a face whose owner does not want it circulating through unknown services, that
+          is a real risk. Here the image becomes a pixel array inside the page, the model runs on your own
+          processor, and the result is built in memory and saved to your device.
+        </p>
+        <p style="margin-top:12px">
+          Check it yourself: open the Network tab in the browser tools while it runs. There is no request
+          carrying your image. The only requests are for the tool's own files.
+        </p>
+      </div>
+      <div>
+        <h2>How it works</h2>
+        <ol>
+          <li>You choose the image and it appears beside the result straight away.</li>
+          <li>The tool downloads the ISNet model once and runs it on the processor (WASM) inside the browser.</li>
+          <li>The model produces a mask, the tool applies it to the image, and you download a transparent PNG.</li>
+        </ol>
+        <h2 style="margin-top:24px">When the result is good</h2>
+        <p>
+          Best on people, products and clear objects with defined edges. Complex edges — flyaway hair, glass,
+          mesh, reflections — may need a light clean-up afterwards in any image editor.
+        </p>
+      </div>
+    </div>
+
+    <p class="credit">
+      <strong>This tool is open source.</strong> All the code is on
+      <a href="https://github.com/abdelhayelwan/abdelhay-art" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">github.com/abdelhayelwan/abdelhay-art</a>
+      — you can read exactly what happens, or copy it and run it yourself.<br />
+      Removal engine: <a href="https://github.com/imgly/background-removal-js" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">@imgly/background-removal</a>
+      (ISNet model, compressed 8-bit) — AGPL-3.0, running through onnxruntime-web.
+      The tool is completely free, with no limit on the number of images.
+    </p>
+  </div>
+
+  <script>
+    const drop = document.getElementById('drop') as HTMLLabelElement;
+    const input = document.getElementById('file') as HTMLInputElement;
+    const app = document.querySelector('.tool-app') as HTMLElement;
+    const stage = document.getElementById('stage') as HTMLDivElement;
+    const before = document.getElementById('before') as HTMLImageElement;
+    const after = document.getElementById('after') as HTMLImageElement;
+    const download = document.getElementById('download') as HTMLAnchorElement;
+    const reset = document.getElementById('reset') as HTMLButtonElement;
+    const bar = document.getElementById('progress') as HTMLElement;
+    const statusEl = document.getElementById('status') as HTMLElement;
+
+    let engine: Promise<typeof import('@imgly/background-removal')> | null = null;
+    let busy = false;
+
+    const setStatus = (text: string, isError = false) => {
+      statusEl.textContent = text;
+      statusEl.classList.toggle('is-error', isError);
+    };
+    const setProgress = (ratio: number) => {
+      bar.style.width = `${Math.max(0, Math.min(1, ratio)) * 100}%`;
+    };
+
+    const loadEngine = () => {
+      engine ??= import('@imgly/background-removal');
+      return engine;
+    };
+
+    async function handleFile(file: File) {
+      if (busy || !file || !file.type.startsWith('image/')) return;
+      busy = true;
+      app.classList.add('has-result');
+      stage.hidden = false;
+      download.hidden = true;
+      after.removeAttribute('src');
+      before.src = URL.createObjectURL(file);
+      setProgress(0);
+      setStatus('Preparing the engine…');
+
+      try {
+        const { removeBackground } = await loadEngine();
+        const result = await removeBackground(file, {
+          publicPath: `${location.origin}/tools-assets/`,
+          model: 'isnet_quint8',
+          device: 'cpu',
+          progress: (key: string, current: number, total: number) => {
+            if (!total) return;
+            const ratio = current / total;
+            setProgress(ratio);
+            if (key.startsWith('fetch:')) {
+              setStatus(ratio < 1 ? `Downloading the model… ${Math.round(ratio * 100)}%` : 'Model ready, processing the image…');
+            } else if (key.startsWith('compute:')) {
+              setStatus('Processing the image…');
+            }
+          },
+        });
+        const url = URL.createObjectURL(result);
+        after.src = url;
+        download.href = url;
+        const base = (file.name || 'image').replace(/\.[^.]+$/, '');
+        download.download = `${base}-no-bg.png`;
+        download.hidden = false;
+        setProgress(1);
+        setStatus('Done. The image is ready to download.');
+      } catch (error) {
+        console.error(error);
+        setStatus('Something went wrong. Try a smaller image or another browser.', true);
+      } finally {
+        busy = false;
+        input.value = '';
+      }
+    }
+
+    input.addEventListener('change', () => {
+      const file = input.files?.[0];
+      if (file) handleFile(file);
+    });
+
+    ['dragenter', 'dragover'].forEach((type) =>
+      drop.addEventListener(type, (event) => {
+        event.preventDefault();
+        drop.classList.add('is-over');
+      })
+    );
+    ['dragleave', 'drop'].forEach((type) =>
+      drop.addEventListener(type, (event) => {
+        event.preventDefault();
+        drop.classList.remove('is-over');
+      })
+    );
+    drop.addEventListener('drop', (event) => {
+      const file = (event as DragEvent).dataTransfer?.files?.[0];
+      if (file) handleFile(file);
+    });
+
+    reset.addEventListener('click', () => {
+      app.classList.remove('has-result');
+      stage.hidden = true;
+      download.hidden = true;
+      before.removeAttribute('src');
+      after.removeAttribute('src');
+      setProgress(0);
+      setStatus('');
+      input.value = '';
+    });
+  </script>
+</BaseEn>

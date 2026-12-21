@@ -1,7 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
+import ReelFrames from '../../components/ReelFrames.astro';
 import card01 from '../../assets/img/alghad/card-01.webp';
+import logoFull from '../../assets/img/alghad/logo-fullcolor.png';
+import logoWhite from '../../assets/img/alghad/logo-white.png';
+import logoNavy from '../../assets/img/alghad/logo-navy.png';
 import card02 from '../../assets/img/alghad/card-02.webp';
 import card08 from '../../assets/img/alghad/card-08.webp';
 import card11 from '../../assets/img/alghad/card-11.webp';
@@ -14,6 +18,12 @@ import card24 from '../../assets/img/alghad/card-24.webp';
 import pkgDubai from '../../assets/img/alghad-dubai.webp';
 import pkgSchool from '../../assets/img/alghad-school-supplies.webp';
 import reelFashion from '../../assets/img/alghad-fashion.webp';
+import reelNewsCard from '../../assets/img/alghad/reel-rule-news-card.webp';
+import reelUrgent from '../../assets/img/alghad/reel-rule-urgent.webp';
+import reelTrending from '../../assets/img/alghad/reel-rule-trending.webp';
+import reelNumber from '../../assets/img/alghad/reel-rule-number.webp';
+import reelCreditCctv from '../../assets/img/alghad/reel-rule-credit-cctv.webp';
+import reelCreditReuters from '../../assets/img/alghad/reel-rule-credit-reuters.webp';
 
 const title = 'هوية الغد: من الشاشة إلى السوشيال — عبدالحي علوان';
 const description = 'دراسة حالة: كيف اتحوّلت هوية قناة الغد الإخبارية إلى نظام كروت وباكدجات وريلز على السوشيال ميديا، ٢٠٢٠–٢٠٢٦.';
@@ -28,7 +38,7 @@ const meta = [
 const system = [
   {
     t: 'اللوجو في مكانه',
-    b: '«الغد» أعلى اليمين في كل كارت، بنفس المقاس والمسافة من الحافة. أول حاجة العين بتلاقيها، وآخر حاجة بتتغير.',
+    b: 'اللوجو في صندوق ثابت في كل ملف: نفس المقاس ونفس المسافة من الحافة. أول حاجة العين بتلاقيها، وآخر حاجة بتتغير.',
   },
   {
     t: 'شريط سفلي واحد',
@@ -107,7 +117,7 @@ const videos = [
   },
 ];
 ---
-<Base title={title} description={description} path="/work/alghad-identity/">
+<Base title={title} description={description} path="/work/alghad-identity/" enPath="/work/alghad-identity/">
   <article class="case">
     <header class="case-head">
       <div class="wrap">
@@ -156,7 +166,7 @@ const videos = [
       </section>
 
       <section class="case-sec">
-        <p class="case-kicker">اللي اتعمل</p>
+        <p class="case-kicker">١ · الهوية من الصفر</p>
         <h2>ستة عناصر ثابتة، والباقي بيتغير</h2>
         <p class="case-body-p">
           النظام اتبنى على ستة قرارات بس. أي كارت جديد بيتحط في القالب ده، ووقت التصميم بيروح على المحتوى:
@@ -250,6 +260,40 @@ const videos = [
       </section>
 
       <section class="case-sec">
+        <p class="case-kicker">٢ · الغلاف</p>
+        <h2>الغلاف بيطلع من نفس النظام</h2>
+        <p class="case-body-p">قالب الغلاف مستقل عن كارت الخبر، وبيتولد من نفس الهوية: اللوجو، ولون القسم، والخطوط، وشيب القسم. مش تصميم يدوي لكل ريل.</p>
+        <p class="case-note">مفيش فريمات للغلاف في المواد اللي عندي للغد، فالفقرة دي بالنص من غير فريم.</p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">٣ · تمبلت الريل</p>
+        <h2>النص جوه الريل وحركته، مش الغلاف بس</h2>
+        <p class="case-body-p">التمبلت مش غلاف؛ ده اللي بيتحرك جوه الفيديو. سطور العنوان بلون القسم، التفريغ في سطرين، وكل عنصر ليه مكان ثابت ودخول وخروج محدد — فالحلقة الجديدة بتتظبط في دقايق، مش في ساعات. واللوجو والفوتر والشيب طبقة PNG ثابتة مكانها، والأوترو واحد لكل الريلز على خلفية شفافة.</p>
+        <ReelFrames
+          frames={[
+            { src: reelNewsCard, title: 'كارت الخبر', alt: 'فريم من ريل قناة الغد: لوجو فوق شمال، بادج تاريخ فوق يمين، مراسلة في بوكس مدوّر، شيفرون ذهبي، وعنوان في سطرين', cap: 'اللوجو فوق شمال، وبادج التاريخ أو المكان فوق يمين، والمراسل في بوكس مدوّر، وشيفرون ذهبي، والعنوان في سطرين.' },
+            { src: reelUrgent, title: '«عاجل»', alt: 'فريم من ريل قناة الغد: كارت أحمر بشيفرون كبير وكلمة عاجل وعنوان من تلات سطور', cap: 'نفس الكارت في أحمر، بشيفرون أكبر، والعنوان تحته على طول.' },
+            { src: reelTrending, title: '«متداول»', alt: 'فريم من ريل قناة الغد: شيفرون ذهبي وكلمة متداول على الفوتاج وعنوان سطرين تحتها', cap: 'شيفرون ذهبي والكلمة على الفوتاج، والعنوان سطرين تحتهم.' },
+            { src: reelNumber, title: 'الرقم الكبير', alt: 'فريم من ريل قناة الغد: رقم 80 بنفسجي في نص الفريم ومكتوب قبله البالغ وبعده عاما', cap: 'الرقم في نص الفريم بلون القسم، وقبله وبعده كلمة بتكمّل المعنى («البالغ» / «عاما»).' },
+            { src: reelCreditCctv, title: 'سطر الكريدت', alt: 'فريم من ريل قناة الغد: سطر المصدر تحت العنوان بلون ذهبي', cap: 'المصدر تحت العنوان في سطر لوحده، بلون القسم. هنا ذهبي (CCTV).' },
+            { src: reelCreditReuters, title: 'سطر الكريدت', alt: 'فريم من ريل قناة الغد: سطر المصدر Reuters تحت العنوان بلون بنفسجي', cap: 'ونفس السطر في قسم تاني بياخد لونه. هنا بنفسجي (Reuters).' },
+          ]}
+          note="الفريمات من ريلز قناة الغد على فيسبوك، ٢٠ و٢١ ديسمبر ٢٠٢٦ (القراءة: ٢١ ديسمبر ٢٠٢٦). مقصوصة على الفريم بس، من غير أي تعديل على التصميم."
+        />
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">٤ · الاقتباس والمنشور جوه الريل</p>
+        <h2>الاقتباس والمنشور ليهم تمبلت وحركة، مش لصق</h2>
+        <p class="case-body-p">الاقتباس ليه شكله وحركته: بيدخل بمحاذاة معينة وبيقف مدة تكفي للقراءة. ونفس الحكاية لمنشور فيسبوك أو X: بيتحط جوه الريل ببرواز ثابت، ويتحرك زي باقي العناصر.</p>
+        <ReelFrames
+          rules={['كارت الاقتباس', 'حركة كارت الاقتباس', 'منشور فيسبوك أو X جوه الريل', 'حركة المنشور']}
+          note="نفس الحكاية: الفريمات من الفيديو نفسه، والبلوك جاهز لحد ما توصل."
+        />
+      </section>
+
+      <section class="case-sec">
         <p class="case-kicker">النتيجة</p>
         <h2>إيه اللي فضل بعد الشغل</h2>
         <div class="case-body">
@@ -269,7 +313,41 @@ const videos = [
         </div>
       </section>
 
-      <section class="case-sec case-sec--last">
+      <section class="case-sec">
+        <p class="case-kicker">النظام</p>
+        <h2>القياسات اللي الملف ده اتبنى عليها</h2>
+        <p style="color:var(--ink-soft);line-height:1.9;max-width:62ch;margin:12px 0 18px">
+          صفحة منفصلة فيها الشبكة والهوامش مرسومة على الكارت نفسه، وموضع اللوجو بالبكسل،
+          وأكواد الألوان وتباينها، ومقاسات الخط — كل رقم مقيس من ملف منشور ومكتوب جنبه الملف.
+        </p>
+        <p><a class="btn btn--ghost" href="/work/alghad-identity/system/">صفحة النظام والقياسات</a></p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">اللوجو</p>
+        <h2>نسخ اللوجو التلاتة</h2>
+        <p class="case-body-p">
+          اللوجو بيتسلّم بمنظومة مش بملف واحد: نسخة كاملة اللون، ونسختين بلون واحد للحالات اللي مش مسموح
+          فيها بالتدرّج — على خلفية غامقة، وفي الطباعة.
+        </p>
+        <div class="logo-set">
+          <figure class="logo-tile logo-tile--dark">
+            <Image src={logoFull} alt="نسخة اللوجو كاملة اللون: كلمة الغد بالأبيض والعلامة بتدرّج أزرق" widths={[381]} loading="lazy" />
+            <figcaption><b>كامل اللون</b><span>الأصل</span></figcaption>
+          </figure>
+          <figure class="logo-tile logo-tile--dark">
+            <Image src={logoWhite} alt="نسخة اللوجو مونو أبيض" widths={[200]} loading="lazy" />
+            <figcaption><b>مونو أبيض</b><span>المعتمدة على المواد</span></figcaption>
+          </figure>
+          <figure class="logo-tile logo-tile--light">
+            <Image src={logoNavy} alt="نسخة اللوجو مونو كحلي" widths={[200]} loading="lazy" />
+            <figcaption><b>مونو كحلي</b><span>للطباعة</span></figcaption>
+          </figure>
+        </div>
+        <p class="case-note">القناة اعتمدت الأبيض على المواد، والكحلي للطباعة.</p>
+      </section>
+
+      <section class="case-sec">
         <p class="case-kicker">ملاحظة عن المواد</p>
         <div class="case-body">
           <p>
@@ -281,6 +359,40 @@ const videos = [
             الكروت، الباكدجات، والريلز.
           </p>
         </div>
+      <section class="case-sec">
+        <p class="case-kicker">المنهج</p>
+        <h2>الشكل مبني على قياس، واللون بيتحسب قبل ما يتختار</h2>
+        <div class="method">
+          <div class="method-item">
+            <h3>البناء الهندسي</h3>
+            <p>
+              الشبكة والهوامش والمقاسات مقيسة على الملفات المنشورة ومرسومة على الغلاف نفسه، مش تقديرات بالعين.
+              القياسات كلها منشورة في صفحة النظام: موضع اللوجو بالبكسل، سلّم العناوين، والهوامش الجانبية.
+            </p>
+            <p class="case-note"><a href="/work/alghad-identity/system/">صفحة النظام: الشبكة والقياسات</a></p>
+          </div>
+          <div class="method-item">
+            <h3>الألوان</h3>
+            <p>
+              ألوان الأقسام اتختارت على نظرية الألوان وعلى كالار ويل، وكل لون اتفحص تباينه مع الخلفية قبل الاعتماد.
+              الأكواد ونِسَب التباين منشورة في صفحة النظام، واللي مش مقيس مش مكتوب.
+            </p>
+            <p class="case-note"><a href="/work/alghad-identity/system/">أكواد الألوان والتباين</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec case-sec--last">
+        <p class="case-kicker">٥ · التسليم</p>
+        <h2>اللي بيتسلّم نظام شغّال على بريمير، مش تصاميم</h2>
+        <p class="case-body-p">التمبلت بيتبني على أفتر إفكتس ويتحوّل موجارت (MOGRT) بيفتح على بريمير. أي حد في الفريق بيسحب التمبلت، بيغيّر النص والصورة بس، وبيطلّع الحلقة بنفس الشكل ونفس الحركة.</p>
+        <ul class="case-list">
+          <li>البناء: After Effects</li>
+          <li>التسليم: MOGRT على Premiere</li>
+          <li>اللي الفريق بيغيّره: النص والصورة</li>
+          <li>اللي مش بيتغيّر: الشكل والحركة والمقاس</li>
+        </ul>
+      </section>
         <div class="case-nav">
           <a class="btn btn--ghost" href="/design/">كل الأعمال</a>
           <a class="btn btn--primary" href="/contact/">اطلب شغل</a>
@@ -289,3 +401,17 @@ const videos = [
     </div>
   </article>
 </Base>
+
+<style>
+  .logo-set { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 22px 0 10px; }
+  .logo-tile { margin: 0; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+  .logo-tile--dark { background: #121A33; }
+  .logo-tile--light { background: #F7F3EA; }
+  .logo-tile :global(img) { display: block; width: auto; max-width: 74%; height: 62px; object-fit: contain; margin: 34px auto 30px; }
+  .logo-tile figcaption { padding: 11px 14px 13px; border-top: 1px solid rgba(0,0,0,.08); display: flex; flex-direction: column; gap: 3px; font-size: 13px; line-height: 1.5; }
+  .logo-tile--dark figcaption { border-top-color: rgba(255,255,255,.14); color: #EDEAE2; }
+  .logo-tile figcaption b { font-weight: 600; }
+  .logo-tile figcaption span { color: var(--muted); font-size: 12.5px; }
+  .logo-tile--dark figcaption span { color: #A9B1C9; }
+  @media (max-width: 700px) { .logo-set { grid-template-columns: 1fr; } }
+</style>

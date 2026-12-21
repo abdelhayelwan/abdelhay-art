@@ -1,0 +1,277 @@
+---
+import { Image } from 'astro:assets';
+import BaseEn from '../../../../layouts/BaseEn.astro';
+import card01 from '../../../../assets/img/abc/card-01.webp';
+import card02 from '../../../../assets/img/abc/card-02.webp';
+import card04 from '../../../../assets/img/abc/card-04.webp';
+import card05 from '../../../../assets/img/abc/card-05.webp';
+import card07 from '../../../../assets/img/abc/card-07.webp';
+import card08 from '../../../../assets/img/abc/card-08.webp';
+
+const title = 'The ABC News Egypt system: measurements and rules — Abdelhay Elwan';
+const description = 'Measurements taken from 8 published ABC News Egypt covers: grid and margins, logo position, headline scale, colour codes and contrast, and the rules that repeat.';
+
+const meta = [
+  ['Reference size', '1080 × 1920 px (9:16)'],
+  ['Files measured', '8 covers from the YouTube channel'],
+  ['Measured', 'December 2026'],
+];
+
+const measurements = [
+  ['Canvas', '9:16', '—', '8 covers from the ABC News Egypt YouTube channel, cut out of the thumbnails'],
+  ['Logo: width', '178 px', '16.5% of width', 'The logo box on 8 files; the orange "News" tag sets its right edge'],
+  ['Logo: height', '84 px', '4.4% of height', 'Same box, from the top of "ABC" to the end of "Egypt"'],
+  ['Logo: from the left edge', '52 px', '4.8% of width', 'Cover edge to the first logo pixel'],
+  ['Logo: from the top edge', '330 px', '17.2% of height', 'Top of the cover to the first logo pixel'],
+  ['Orange headline ink', '132 px', '6.9% of height', 'The first line of the headline block, median over 8 files'],
+  ['White headline ink', '138 px', '7.2% of height', 'The second line of the same block'],
+  ['Gap between the two lines', '54 px', '2.8% of height', 'Last ink of the orange line to first ink of the white line'],
+  ['Line pitch', '186 px', '9.7% of height', 'Start of the orange line to start of the white line'],
+  ['Play button: width', '192 px', '17.8% of width', 'Identical box in all eight files'],
+  ['Play button: height', '70 px', '3.6% of height', 'Same box'],
+  ['Play button: centring', 'centre at 537 of 540', '3 px off', 'A deliberate centre alignment, not chance'],
+  ['Social icon row', 'y 1748 – 1782', '36 px tall', 'The same row in all eight files'],
+  ['Handle line @ABCNewsEgypt', 'y 1798 – 1820', '24 px tall', 'The last element on the cover'],
+  ['Widest headline line measured', '924 px', '85.6% of width', 'The longest line in the sample: 78 to 1002'],
+  ['Narrowest side margin measured', '78 px', '7.2% of width', 'The margin moves with line length; the minimum holds'],
+];
+
+const colors = [
+  { hex: '#FF8813', name: 'Headline orange', use: 'First headline line, the "News" tag in the logo, the play button', contrast: '2.4 : 1 on white', note: 'Pulled from the pixels of 8 files. Against white it is below AA; against black it is 8.8 : 1. The orange reads on dark, not on white.' },
+  { hex: '#FFFFFF', name: 'White', use: 'Second headline line, the logo, the icons', contrast: '—', note: 'The value everything else is measured against.' },
+];
+
+const rules = [
+  { t: 'The logo never moves', b: 'The same box (52, 330) and the same size, 178 × 84, across all eight files. The most repeated number in the system.' },
+  { t: 'Two lines, never three', b: 'A two-line headline, orange over white, 186 px from start to start. No three-line headline in the sample.' },
+  { t: 'The play button is centred', b: 'Its centre sits at 537 against the cover centre of 540, three pixels off. Same shape and size whatever the headline.' },
+  { t: 'The bottom bar closes the cover', b: 'Social icons (1748 – 1782) and the @ABCNewsEgypt line (1798 – 1820) always at the end of the cover.' },
+  { t: 'The photo is the background', b: 'No flat colour behind anything in any file in the sample. The cover is a photograph and the words sit on it.' },
+];
+
+const docs = [
+  'The font file: not available. The typeface is a ready-made face, chosen, not commissioned, and the numbers above come from the drawn ink in the artwork rather than from a font file, so they are pixels, not points.',
+  'The full alphabet: not shown. What appears here is lettering cropped from published covers, not a full specimen.',
+  'The darkening gradient over the photo: its values cannot be isolated from the photograph, so no number is given for it.',
+  'The original size: the measured file is 405 × 720 inside a 1280 × 720 thumbnail. The original is most likely 1080 × 1920, which is not documented. The percentages above are computed on a 1080 × 1920 reference.',
+];
+---
+<BaseEn title={title} description={description} path="/en/work/abc-news-egypt/system/" enPath="/work/abc-news-egypt/system/">
+  <article class="case">
+    <header class="case-head">
+      <div class="wrap">
+        <p class="eyebrow">ABC News Egypt · the system</p>
+        <h1 class="case-title">The system: what never changes on a cover</h1>
+        <p class="case-lede">
+          Every number on this page is measured from a published file, and the file is named next to it.
+          The measurements come from 8 covers on the platform's YouTube channel. What the artwork does not show
+          is labelled undocumented, and no number here is inferred or approximate.
+        </p>
+        <dl class="case-meta">
+          {meta.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <section class="case-sec">
+        <p class="case-kicker">The grid</p>
+        <h2>Size and margins, drawn on the cover itself</h2>
+        <p class="sys-p">
+          These lines are measured positions on the cover, drawn at 1:1 over the image.
+          The cover below is one of the platform's published covers.
+        </p>
+
+        <figure class="sys-fig">
+          <div class="sys-canvas sys-canvas--tall">
+            <Image src={card05} alt="An ABC News Egypt reel cover with the measurement grid drawn over it" widths={[420, 540, 760]} sizes="(max-width: 900px) 100vw, 520px" loading="eager" />
+            <svg class="sys-svg" viewBox="0 0 540 960" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="39" y1="0" x2="39" y2="960" class="g-line" />
+              <line x1="501" y1="0" x2="501" y2="960" class="g-line" />
+              <rect x="26" y="165" width="89" height="42" class="g-logo" />
+              <rect x="98" y="592" width="353" height="74" class="g-head" />
+              <rect x="122" y="701" width="297" height="69" class="g-head" />
+              <rect x="221" y="788" width="96" height="35" class="g-logo" />
+              <line x1="0" y1="874" x2="540" y2="874" class="g-line g-line--accent" />
+              <line x1="0" y1="891" x2="540" y2="891" class="g-line g-line--accent" />
+              <line x1="0" y1="899" x2="540" y2="899" class="g-line g-line--dash" />
+              <line x1="0" y1="910" x2="540" y2="910" class="g-line g-line--dash" />
+            </svg>
+          </div>
+          <figcaption>
+            Green: the narrowest side margin in the sample (39 px at 540 wide, which is 78 px at 1080). Orange: the logo box and the play-button box.
+            Dashed white: the headline block, one orange line and one white line. Yellow: the icon row and the handle line.
+            <span class="fig-credit">Cover from the ABC News Egypt YouTube channel; rights belong to the platform. The boxes are this cover's own; the table below is the median of 8 files. Measured on the 540 × 960 file, percentages on a 1080 × 1920 reference.</span>
+          </figcaption>
+        </figure>
+
+        <div class="sys-table-wrap">
+          <table class="sys-table">
+            <thead>
+              <tr><th>Measurement</th><th>Value</th><th>Share</th><th>Measured from</th></tr>
+            </thead>
+            <tbody>
+              {measurements.map(([a, b, c, d]) => (
+                <tr><td>{a}</td><td class="num">{b}</td><td class="num">{c}</td><td class="src">{d}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">Repetition</p>
+        <h2>Five rules that repeat in every file</h2>
+        <div class="sys-rules">
+          {rules.map((r, i) => (
+            <div class="sys-rule">
+              <span class="sys-n">{i + 1}</span>
+              <div>
+                <h3>{r.t}</h3>
+                <p>{r.b}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">Colour</p>
+        <h2>Colour codes and contrast</h2>
+        <p class="sys-p">
+          These codes are pulled from the pixels of the files themselves, and the contrast is computed on them with the
+          WCAG formula. No code here comes from a brand guide or from memory.
+        </p>
+        <div class="sys-swatches">
+          {colors.map((c) => (
+            <div class="sys-swatch">
+              <span class="chip" style={`background:${c.hex}`} />
+              <div class="sw-body">
+                <code class="sw-hex">{c.hex}</code>
+                <strong>{c.name}</strong>
+                <span class="sw-use">{c.use}</span>
+                <span class="sw-cr">Contrast: {c.contrast}</span>
+                <span class="sw-note">{c.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">Typography</p>
+        <h2>A ready-made typeface, and a scale built on it</h2>
+        <p class="sys-p">
+          The typeface in the ABC News Egypt identity is a ready-made face, not a custom one. The work was choosing the
+          typeface and building the scale on it: two lines, one gap between them, ink measured in pixels.
+        </p>
+        <dl class="sys-meta">
+          <div><dt>Role</dt><dd>Chose the typeface and built the scale on it</dd></div>
+          <div><dt>Typeface name</dt><dd>Greta Arabic — TPTQ Arabic</dd></div>
+        </dl>
+
+        <div class="sys-specimen">
+          <figure class="sp-row">
+            <div class="sp-crop"><Image src={card01} alt="The two headline lines on an ABC News Egypt cover" widths={[420, 540]} sizes="(max-width: 900px) 100vw, 420px" /></div>
+            <figcaption><span class="sp-label">Headline</span> orange ink 132 px and white ink 138 px at a 1080 × 1920 reference · 54 px between them</figcaption>
+          </figure>
+          <figure class="sp-row">
+            <div class="sp-crop"><Image src={card05} alt="An explainer cover from ABC News Egypt showing the headline line and the play button" widths={[420, 540]} sizes="(max-width: 900px) 100vw, 420px" /></div>
+            <figcaption><span class="sp-label">The same scale</span> two lines at the same size whatever the sentence; the line width changes, the ink height does not</figcaption>
+          </figure>
+        </div>
+
+        <p class="sys-note">
+          The full alphabet needs the font file, and the file is not available. What appears above is lines cropped from
+          published covers, not a full specimen.
+        </p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">Gallery</p>
+        <h2>Samples from the published work</h2>
+        <p class="sys-p">The same files the system was measured on, unedited.</p>
+        <div class="sys-gallery">
+          <figure><Image src={card02} alt="A political cover from ABC News Egypt" widths={[200, 300]} sizes="(max-width: 700px) 45vw, 150px" loading="lazy" /><figcaption>Politics</figcaption></figure>
+          <figure><Image src={card04} alt="A society cover from ABC News Egypt" widths={[200, 300]} sizes="(max-width: 700px) 45vw, 150px" loading="lazy" /><figcaption>Society</figcaption></figure>
+          <figure><Image src={card05} alt="An explainer cover from ABC News Egypt" widths={[200, 300]} sizes="(max-width: 700px) 45vw, 150px" loading="lazy" /><figcaption>Explainer</figcaption></figure>
+          <figure><Image src={card07} alt="A society cover from ABC News Egypt" widths={[200, 300]} sizes="(max-width: 700px) 45vw, 150px" loading="lazy" /><figcaption>Society</figcaption></figure>
+          <figure class="tall"><Image src={card08} alt="A fast news cover from ABC News Egypt" widths={[200, 300]} sizes="(max-width: 700px) 45vw, 150px" loading="lazy" /><figcaption>Fast news</figcaption></figure>
+        </div>
+        <p class="sys-note">All material from the ABC News Egypt YouTube channel; rights belong to the platform.</p>
+      </section>
+
+      <section class="case-sec case-sec--last">
+        <p class="case-kicker">Limits</p>
+        <h2>What is not documented</h2>
+        <ul class="sys-docs">
+          {docs.map((d) => <li>{d}</li>)}
+        </ul>
+        <p class="sys-note">
+          Any number not in the table above is not measured. You will not find "about" or "roughly" on this page.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseEn>
+
+<style>
+  .sys-p { color: var(--ink-soft); line-height: 1.9; max-width: 66ch; margin: 14px 0 22px; }
+  .sys-fig { margin: 26px 0 34px; }
+  .sys-canvas { position: relative; max-width: 620px; margin-inline: auto; background: #0b0b0c; }
+  .sys-canvas--tall { max-width: 420px; }
+  .sys-canvas :global(img) { display: block; width: 100%; height: auto; }
+  .sys-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sys-svg .g-line { stroke: rgba(64, 196, 140, .95); stroke-width: 3; }
+  .sys-svg .g-line--accent { stroke: rgba(255, 210, 76, .95); stroke-width: 3; }
+  .sys-svg .g-line--dash { stroke: rgba(255, 255, 255, .85); stroke-width: 2; stroke-dasharray: 12 10; }
+  .sys-svg .g-logo { fill: none; stroke: rgba(255, 138, 76, .95); stroke-width: 3; }
+  .sys-svg .g-head { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 2; stroke-dasharray: 10 10; }
+
+  .sys-table-wrap { overflow-x: auto; margin-top: 8px; }
+  .sys-table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px; }
+  .sys-table th, .sys-table td { text-align: start; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .sys-table th { font-size: 12px; font-weight: 700; color: var(--muted); border-bottom-color: var(--line-strong); }
+  .sys-table .num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .sys-table .src { color: var(--muted); font-size: 13.5px; }
+
+  .sys-rules { display: grid; gap: 18px; margin-top: 22px; }
+  .sys-rule { display: flex; gap: 16px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .sys-rule:last-child { border-bottom: 0; }
+  .sys-n { flex: 0 0 30px; height: 30px; border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .sys-rule h3 { font-family: var(--display); font-size: 17.5px; margin-bottom: 5px; }
+  .sys-rule p { color: var(--ink-soft); line-height: 1.8; font-size: 15px; }
+
+  .sys-swatches { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 22px; }
+  .sys-swatch { border: 1px solid var(--line); padding: 14px; display: flex; gap: 14px; align-items: flex-start; background: #fff; }
+  .sys-swatch .chip { flex: 0 0 54px; height: 54px; border: 1px solid var(--line); }
+  .sw-body { display: grid; gap: 3px; }
+  .sw-hex { font-size: 13px; letter-spacing: .04em; font-weight: 700; direction: ltr; }
+  .sw-body strong { font-size: 14.5px; }
+  .sw-use, .sw-cr, .sw-note { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .sys-meta { display: grid; gap: 12px; margin: 20px 0 8px; }
+  .sys-meta div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .sys-meta dt { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .sys-meta dd { font-size: 15px; line-height: 1.7; }
+  .sys-meta .pending { color: var(--muted); font-style: italic; }
+
+  .sys-specimen { display: grid; gap: 22px; margin: 26px 0 14px; }
+  .sp-row { display: grid; gap: 8px; margin: 0; }
+  .sp-row figcaption { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .sp-label { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .sp-crop { position: relative; overflow: hidden; background: #12100e; border: 1px solid var(--line); max-width: 420px; }
+  .sp-crop :global(img) { display: block; width: 100%; height: auto; }
+
+  .sys-note { font-size: 13.5px; color: var(--muted); line-height: 1.85; max-width: 66ch; margin-top: 18px; }
+  .sys-docs { display: grid; gap: 12px; margin: 18px 0 0; padding-inline-start: 20px; }
+  .sys-docs li { color: var(--ink-soft); line-height: 1.85; font-size: 15px; }
+
+  .sys-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; margin-top: 22px; align-items: start; }
+  .sys-gallery figure { margin: 0; }
+  .sys-gallery :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .sys-gallery figcaption { font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+</style>

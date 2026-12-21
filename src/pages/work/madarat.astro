@@ -1,0 +1,322 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ReelFrames from '../../components/ReelFrames.astro';
+import homeTop from '../../assets/img/madarat/home-top.webp';
+import homeStrip from '../../assets/img/madarat/home-strip.webp';
+import homeGrid from '../../assets/img/madarat/home-grid.webp';
+import articleTop from '../../assets/img/madarat/article-top.webp';
+import coverMunir from '../../assets/img/madarat/reel-cover-munir.jpg';
+import frameQuote from '../../assets/img/madarat/reel-frame-quote-tamer.webp';
+import framePost from '../../assets/img/madarat/reel-frame-post-anbar.webp';
+import frameCover from '../../assets/img/madarat/reel-frame-cover-anbar.webp';
+import frameCaptionNew from '../../assets/img/madarat/reel-frame-caption-anbar.webp';
+import framePostCard from '../../assets/img/madarat/reel-frame-postcard-anbar.webp';
+import ColourCheck from '../../components/ColourCheck.astro';
+import coverTamer from '../../assets/img/madarat/reel-cover-tamer.jpg';
+// import socialReels from '../../assets/img/madarat/social-reels.webp';
+// import socialTelegram from '../../assets/img/madarat/social-telegram.webp';
+
+const title = 'مدارات: منصة إخبارية بُنيت من الصفر — عبدالحي علوان';
+const description = 'دراسة حالة: بناء منصة مدارات الإخبارية — التصميم، غرفة التحرير، خط النشر، والظهور في البحث.';
+
+const meta = [
+  ['الدور', 'المؤسس ورئيس التحرير'],
+  ['المنصة', 'مدارات — madarat.site'],
+  ['الفترة', 'من نوفمبر ٢٠٢٦'],
+  ['المخرجات', 'تصميم المنصة · غرفة تحرير · خط نشر · أرشفة'],
+];
+
+const built = [
+  {
+    t: 'المنصة نفسها',
+    b: 'موقع إخباري عربي كامل: أقسام، صفحة رئيسية بتتغير كل ساعة، صفحة مقال، وبحث. التصميم مبني على شبكة هادئة تقرا منها طويل.',
+  },
+  {
+    t: 'خط النشر',
+    b: 'كل مادة بتدخل ومعاها مصدرها: وكالة، أو موقع رسمي، أو بيان. الترجمة بتتنشر مع ذكر المصدر الأصلي في أول سطر.',
+  },
+  {
+    t: 'غرفة التحرير',
+    b: 'قواعد التحرير مكتوبة: إيه اللي يتنشر، وإيه اللي محتاج تأكيد تاني، وإزاي يتكتب العنوان قبل ما يتفتح المحرر.',
+  },
+  {
+    t: 'الأرشفة والظهور في البحث',
+    b: 'كل مادة ليها عنوان ثابت ووصف وصورة، والخرائط بتتولّد تلقائيًا، فالمواد بتتلاقى في البحث بعد النشر مش بعده بأسبوع.',
+  },
+  {
+    t: 'الهوية البصرية',
+    b: 'بالِت ألوان لكل قسم، وشكل ثابت للكارت والمقال، وقالب الغلاف اللي بيطلع منه غلاف كل ريل، وخط واحد بيشتغل على العناوين والمتن. نفس اللون اللي بيتنشر بيه الخبر هو اللي بيلوّن خلفية صورته.',
+  },
+];
+
+const articles = [
+  { href: 'https://madarat.site/news/article-mxfyni4n', t: 'مادة منشورة على مدارات' },
+  { href: 'https://madarat.site/news/eisenkot-government-gaza-questions-2026-12-12', t: 'أسئلة على حكومة آيزنكوت' },
+  { href: 'https://madarat.site/news/ooni-2018-list-what-remains-2026', t: 'قائمة OONI ٢٠١٨: إيه اللي فاضل منها' },
+  { href: 'https://madarat.site/news/ooni-93-2018-mx399rmj', t: 'قياسات OONI والحجب في مصر' },
+  { href: 'https://madarat.site/news/digital-divide-fixed-internet-egypt', t: 'الفجوة الرقمية والإنترنت الثابت' },
+  { href: 'https://madarat.site/news/instinct-mxnfx1r3', t: 'ستة تحققات منشورة على مدارات' },
+];
+---
+<Base title={title} description={description} path="/work/madarat/" enPath="/en/work/madarat/">
+  <article class="case">
+    <header class="case-head">
+      <div class="wrap">
+        <p class="eyebrow">دراسة حالة · مدارات · ٢٠٢٦</p>
+        <h1 class="case-title">مدارات: منصة إخبارية بُنيت من الصفر</h1>
+        <p class="case-lede">
+          مش تصميم موقع، ده منتج إخباري كامل: قرارات التحرير، شكل المادة، خط النشر، والأرشفة.
+          من فكرة على ورق لمنصة منشورة فيها آلاف المواد، وشغّالة كل يوم.
+        </p>
+        <dl class="case-meta">
+          {meta.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="case-hero case-hero--wide">
+        <Image src={homeTop} alt="الصفحة الرئيسية لمنصة مدارات: عنوان رئيسي وكروت أخبار" widths={[720, 1080, 1200]} sizes="(max-width: 900px) 100vw, 1000px" loading="eager" />
+        <figcaption>
+          الصفحة الرئيسية: عنوان رئيسي واحد، وقائمة مواد على اليمين، وكروت أقسام تحته.
+          <span class="fig-credit">لقطة من madarat.site في ٢١ ديسمبر ٢٠٢٦. حقوق المحتوى لمدارات.</span>
+        </figcaption>
+      </figure>
+
+      <section class="case-sec">
+        <p class="case-kicker">المشكلة</p>
+        <h2>منصة جديدة، ومفيش وقت للتعلم بالطريقة البطيئة</h2>
+        <div class="case-body">
+          <p>
+            المنصة الجديدة بتبدأ من غير أي رصيد: مفيش جمهور، مفيش أرشيف، ومفيش عادة عند القارئ إنه يفتح الموقع كل يوم.
+            وعشان تكسب العادة دي، لازم تطلع كل يوم مواد كفاية، ومتنوعة، ومظبوطة.
+          </p>
+          <p>
+            المشكلة مش في كتابة الخبر الواحد، المشكلة في النظام اللي بيخلي خبر واحد ينزل عشر مرات في اليوم
+            بنفس الشكل ونفس الدقة، من غير ما حد يراجع كل حرف.
+          </p>
+          <p class="case-pull">
+            السؤال اللي بنيت عليه المنصة: إيه أقل عدد من القواعد اللي تخلي أي مادة — خبر عاجل، ترجمة، تحليل —
+            تطلع بنفس المستوى، وتتحط في نفس المكان، وتتلاقى في البحث؟
+          </p>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">١ · الهوية من الصفر</p>
+        <h2>خمس حاجات، كل واحدة بتخدم التانية</h2>
+        <div class="case-split">
+          <figure class="case-fig">
+            <Image src={articleTop} alt="صفحة مقال على مدارات: عنوان، وصف، صورة، ومتن" widths={[520, 760, 1080]} sizes="(max-width: 900px) 100vw, 520px" loading="lazy" />
+            <figcaption>
+              صفحة المقال: عنوان كبير، وصف قصير، صورة بمصدرها، ومتن بعرض قراءة مريح.
+              <span class="fig-credit">لقطة من madarat.site.</span>
+            </figcaption>
+          </figure>
+          <ol class="case-list">
+            {built.map((s) => (
+              <li><h3>{s.t}</h3><p>{s.b}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">٢ · الغلاف</p>
+        <h2>الغلاف قالب مستقل، مش تصميم لكل ريل</h2>
+        <p class="case-body-p">الغلاف بيطلع من نفس النظام: قالب واحد بيتولد منه غلاف كل ريل. سطر أول أبيض، سطر تاني بلون القسم، التاريخ بلون القسم، وشيب القسم، فالغلاف بيفضل من عيلة واحدة مهما كان الخبر.</p>
+        <ReelFrames
+          frames={[
+            { src: frameCover, title: 'قالب الغلاف', alt: 'كوفر ريل عنبر الموت على مدارات: «حفظ الشكوى» أبيض و«ضد عنبر الموت» في بوكس ذهبي والتاريخ ذهبي وشيب «فن»', cap: 'سطر أول أبيض، سطر تاني في بوكس بلون القسم، التاريخ بلون القسم، وشيب «فن» فوق.' },
+          ]}
+          note="الفريم من ماستر ٢١ ديسمبر ٢٠٢٦، ١٠٨٠×١٩٢٠، ومن غير أي تعديل عليه."
+        />
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">٣ · تمبلت الريل</p>
+        <h2>النص جوه الريل وحركته، مش الغلاف بس</h2>
+        <p class="case-body-p">اللي بنيته هنا هو القالب نفسه من أوله لآخره: اللاي أوت واللايرز، سطور العنوان، سطرين التفريغ، وكيف كل عنصر بيدخل ويخرج ويقف فين. التفريغ جوه بوكس أسود نص شفاف وبيطلع من اليمين بفيد، والسطر التاني بيخرج الأول. واللوجو والفوتر والشيب طبقة PNG ثابتة مكانها ما بيتغيرش، والأوترو واحد لكل الريلز على خلفية شفافة.</p>
+        <ReelFrames
+          frames={[
+            { src: frameCaptionNew, title: 'سطرين التفريغ', alt: 'فريم من ريل عنبر الموت على مدارات: سطرين تفريغ جوه بوكس أسود نص شفاف فوق الشريط السفلي', cap: 'ثانية 1.4: التفريغ في سطرين جوه بوكس أسود نص شفاف، فوق الشريط السفلي.' },
+          ]}
+          note="الفريم من ماستر ريل عنبر الموت (ماستر ٢١ ديسمبر ٢٠٢٦)، ١٠٨٠×١٩٢٠، ومن غير أي تعديل عليه."
+        />
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">٤ · الاقتباس والمنشور جوه الريل</p>
+        <h2>الاقتباس والمنشور ليهم تمبلت وحركة، مش لصق</h2>
+        <p class="case-body-p">كارت الاقتباس وتمبلت المنشور (إنستجرام أو فيسبوك أو X) جزء من نفس القالب: كل واحد ليه شكله وحركته ومكانه، والمنشور بيتحط جوه الريل مش برّا الفيديو.</p>
+        <ReelFrames
+          frames={[
+            { src: frameQuote, title: 'كارت الاقتباس', alt: 'فريم من ريل تامر حسني على مدارات: كارت اقتباس بإطار ذهبي وأيقونة فيسبوك واسم وصورة دايرة', cap: 'ثانية ٢٠: إطار ذهبي، أيقونة فيسبوك، الاقتباس، الاسم، والصورة الدايرة.' },
+            { src: framePostCard, title: 'كارت المنشور', alt: 'فريم من ريل عنبر الموت على مدارات: كارت منشور إنستجرام بإطار ذهبي واسم الحساب والنص', cap: 'ثانية 35.5: كارت المنشور بإطار ذهبي، أيقونة إنستجرام، اسم الحساب، والنص.' },
+            { src: framePost, title: 'منشور فيسبوك أو X', alt: 'فريم من ريل عنبر الموت، نسخة ٢٨ نوفمبر: منشور فيسبوك كامل جوه الريل والتفريغ تحته', cap: 'منشور فيسبوك كامل جوه الريل. الفريم ده من نسخة ٢٨ نوفمبر من الريل (ثانية 40.6)، مش من الماستر الجديد.' },
+          ]}
+          note="الكوفر والتفريغ وكارت المنشور من الماستر الجديد (٢١ ديسمبر ٢٠٢٦). فريم منشور فيسبوك من نسخة أقدم، ومكتوب عليه في السطر."
+        />
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">المنصة في الشغل</p>
+        <h2>الشكل اللي بيتكرر كل يوم</h2>
+        <p class="case-body-p">
+          الصفحة الرئيسية مش مجرد قائمة: عنوان رئيسي واحد بياخد المساحة، وعمود مواد على اليمين،
+          وكروت أقسام تحته. القارئ بيلاقي اللي بيهمّه في نظرة واحدة، من غير ما يقرا كل حاجة.
+        </p>
+        <div class="ext-list">
+          <div class="ext-row">
+            <div class="ext-text">
+              <p class="ext-label">الصفحة الرئيسية · العنوان الرئيسي</p>
+              <p>عنوان واحد كبير في النص، وبعده وصف قصير في سطرين، وبعده بيانات النشر. القرار هنا: مفيش أكتر من عنوان رئيسي واحد.</p>
+            </div>
+            <figure class="ext-fig">
+              <Image src={homeStrip} alt="شريط الصفحة الرئيسية في مدارات: العنوان الرئيسي والمواد الجانبية" widths={[520, 900, 1200]} sizes="(max-width: 900px) 100vw, 56vw" loading="lazy" />
+            </figure>
+          </div>
+          <div class="ext-row">
+            <div class="ext-text">
+              <p class="ext-label">الأقسام · كروت متساوية</p>
+              <p>كل مادة ليها نفس شكل الكارت: قسم فوق، عنوان، وصف سطرين، وتاريخ. اللي بيتغير هو القسم واللون، مش الشكل.</p>
+            </div>
+            <figure class="ext-fig">
+              <Image src={homeGrid} alt="شبكة كروت المواد في مدارات" widths={[520, 900, 1200]} sizes="(max-width: 900px) 100vw, 56vw" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">الكتابة</p>
+        <h2>مواد منشورة باسمي على المنصة</h2>
+        <p class="case-body-p">
+          المنصة مش بس إدارة: مواد كتبتها ونشرتها بنفسي، وكل واحدة فيها مصدرها مكتوب في أول سطر.
+        </p>
+        <ul class="case-list case-list--links">
+          {articles.map((a) => (
+            <li><h3><a href={a.href} target="_blank" rel="noopener">{a.t}</a></h3></li>
+          ))}
+        </ul>
+        <p class="case-note">الروابط بتفتح المادة على madarat.site.</p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">التوزيع</p>
+        <h2>المادة بتخرج من الموقع لجمهور تاني</h2>
+        <p class="case-body-p">
+          المنصة مش موقع بس. كل مادة بتتنشر على تليجرام وفيسبوك وإنستجرام وX، وكل قناة ليها شكلها:
+          لينك ومقدمة على تليجرام، وريل على السوشيال بيدخل قالب الريل اللي بنيته. نفس الخبر، وتغليف مختلف لكل جمهور.
+        </p>
+        <p class="case-body-p">
+          القنوات: تليجرام، فيسبوك، إنستجرام، وX — كلها مربوطة من فوتر الموقع، وكل مادة بتتوزّع عليها.
+        </p>
+        <div class="cover-row">
+          <figure>
+            <Image src={coverMunir} alt="غلاف ريل «في دايرة الرحلة — وداعًا محمد منير»" widths={[170, 340]} sizes="170px" loading="lazy" />
+            <figcaption>محمد منير<br /><span>إنستجرام — ١٫٢٠٠ مشاهدة<br />نُشر ٢١ ديسمبر ٢٠٢٦</span></figcaption>
+          </figure>
+          <figure>
+            <Image src={coverTamer} alt="غلاف ريل «دموع آدم في الكويت» مع تامر" widths={[170, 340]} sizes="170px" loading="lazy" />
+            <figcaption>تامر<br /><span>إنستجرام — ٧٫٥٩٧ مشاهدة<br />نُشر ١٩ ديسمبر ٢٠٢٦</span></figcaption>
+          </figure>
+        </div>
+        <p class="case-note" style="margin-top:10px">الغلافين مخرجات من قالب الغلاف اللي في نظام الهوية، مش تصميم يدوي لكل غلاف؛ والمشاهدات مقروءة من حساب المنصة على إنستجرام في ٢١ ديسمبر ٢٠٢٦.</p>
+        <p class="ext-label" style="margin-top:26px">أعلى ريل على فيسبوك — ريل بهاء سلطان</p>
+        <p class="dist-nums"><b>٣٦٣ ألف</b> مشاهدة</p>
+        <p class="case-note">
+          قراءة ٢١ ديسمبر ٢٠٢٦، من سكرين شوت تاب الريلز على صفحة المنصة على فيسبوك.
+          الرقم ده اللي نقدر نربطه بريل بعينه؛ أرقام الريلز التانية على فيسبوك مش منشورة هنا
+          لحد ما يتحدد كل رقم لمين.
+        </p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">النتيجة</p>
+        <h2>إيه اللي بقى موجود</h2>
+        <div class="case-body">
+          <p>
+            المنصة منشورة وشغّالة، وفيها آلاف المواد (العدّاد على الصفحة الرئيسية كان ٦٠٧٥ مادة في ٢١ ديسمبر ٢٠٢٦).
+            والأهم إن الشكل بقى ثابت: أي مادة جديدة بتطلع وهي عارفة مكانها في الصفحة، والبحث بيلاقيها.
+          </p>
+          <p>
+            اللي اتعلمته من الشغل ده إني أبني النظام قبل المحتوى: لو القواعد اتكتبت الأول، الفريق بيكبر من غير ما
+            الشكل يتفكك، والمحتوى بيفضل هو اللي بيتغير.
+          </p>
+        </div>
+      <section class="case-sec">
+        <p class="case-kicker">المنهج</p>
+        <h2>الشكل مبني على قياس، واللون بيتحسب قبل ما يتختار</h2>
+        <div class="method">
+          <div class="method-item">
+            <h3>البناء الهندسي</h3>
+            <p>
+              الهوية مش رسم حر: شبكة وهوامش ومقاسات ونسب، وكل عنصر ليه خانة. الشبكة بتتحدد الأول،
+              وبعدها الكارت والغلاف والريل بيتبنوا عليها — عشان أي حد يضيف مادة جديدة يطلع نفس الشكل.
+            </p>
+          </div>
+          <div class="method-item">
+            <h3>الألوان</h3>
+            <p>
+              الألوان بتتختار على نظرية الألوان وعلى كالار ويل، وبعدها بتتفحص: تباين مع الخلفية،
+              ومسافة بين ألوان الأقسام تحت محاكاة عمى الألوان. الفحص ده هو اللي غيّر لونين في لوحة الأقسام —
+              «عاجل» و«فن» — والأكواد القديمة والجديدة في الجدول تحت.
+            </p>
+            <ColourCheck />
+            <p class="case-note">
+              الأرقام محسوبة هنا: محاكاة Machado 2009 بشدة ١٫٠ للديوتيرانوپيا والپروتانوپيا،
+              والمسافة بين لوني «عاجل» و«فن» بـ CIE76 وCIEDE2000. قبل التعديل كان اللونين بيتلاقوا
+              تحت الديوتيرانوپيا (<bdi dir="ltr">ΔE76 7.6</bdi>)، وبعد التعديل بقوا <bdi dir="ltr">20.2</bdi>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec case-sec--last">
+        <p class="case-kicker">٥ · التسليم</p>
+        <h2>اللي بيتسلّم نظام شغّال على بريمير، مش تصاميم</h2>
+        <p class="case-body-p">القالب بيتبني على أفتر إفكتس ويتحوّل موجارت (MOGRT) بيفتح على بريمير، فأي حد في الفريق بيغيّر النص والصورة ويطلّع الريل بنفس الشكل ونفس الحركة.</p>
+        <ul class="case-list">
+          <li>البناء: After Effects</li>
+          <li>التسليم: MOGRT على Premiere</li>
+          <li>اللي الفريق بيغيّره: النص والصورة</li>
+          <li>اللي مش بيتغيّر: الشكل والحركة والمقاس والأوترو</li>
+        </ul>
+      </section>
+        <div class="case-nav">
+          <a class="btn btn--ghost" href="/design/">كل الأعمال</a>
+          <a class="btn btn--primary" href="https://madarat.site/" target="_blank" rel="noopener">افتح مدارات</a>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .case-hero--wide { max-width: 100%; }
+  .case-list--links { gap: 10px; }
+  .case-list--links h3 { font-size: 16px; }
+  .case-list--links a { text-decoration: underline; text-underline-offset: 3px; }
+
+  .dist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 26px; }
+  .dist-card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 4px; background: var(--paper); }
+  .dist-name { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+  .dist-card strong { font-size: 30px; line-height: 1.1; font-weight: 600; }
+  .dist-unit { font-size: 13px; color: var(--ink-soft); }
+  @media (max-width: 700px) { .dist-grid { grid-template-columns: 1fr; } }
+
+  .dist-nums { font-size: 20px; line-height: 1.7; letter-spacing: .01em; margin: 8px 0 0; }
+  .dist-table th, .dist-table td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .dist-table td:last-child { font-weight: 600; }
+
+  .cover-row { display: flex; gap: 16px; align-items: flex-start; margin: 22px 0 6px; }
+  .cover-row figure { margin: 0; width: 170px; }
+  .cover-row figure :global(img) { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+  .cover-row figcaption { font-size: 13px; line-height: 1.6; margin-top: 8px; color: var(--ink-soft); }
+  .cover-row figcaption span { color: var(--muted); font-size: 12.5px; }
+  @media (max-width: 520px) { .cover-row figure { width: 45%; } }
+</style>

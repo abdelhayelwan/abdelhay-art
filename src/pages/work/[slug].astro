@@ -4,7 +4,7 @@ import { works } from '../../data/site';
 
 export function getStaticPaths() {
   return works
-    .filter((work) => work.slug !== 'alghad-identity')
+    .filter((work) => work.slug !== 'alghad-identity' && work.slug !== 'abc-news-egypt' && work.slug !== 'madarat')
     .map((work) => ({ params: { slug: work.slug }, props: { work } }));
 }
 

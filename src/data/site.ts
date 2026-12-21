@@ -1,10 +1,12 @@
-import alghadDubai from '../assets/img/alghad-dubai.webp';
+import alghadHeroBoard from '../assets/img/alghad-social/hero-board.webp';
 import alghadFashion from '../assets/img/alghad-fashion.webp';
 import alghadSchool from '../assets/img/alghad-school-supplies.webp';
 import abcBallon from '../assets/img/abc-ballon-dor.webp';
 import abcHeat from '../assets/img/abc-heat-explainer.webp';
 import abcHealth from '../assets/img/abc-healthcare.webp';
+import abcBoard from '../assets/img/abc/abc-board.webp';
 import madaratHome from '../assets/img/madarat-home.webp';
+import madaratBoard from '../assets/img/madarat/madarat-board.webp';
 import cairoMatba5 from '../assets/img/cairo-matba5.webp';
 import moroSocial from '../assets/img/moro-social.webp';
 import youtubeAi from '../assets/img/youtube-ai-content.webp';
@@ -40,8 +42,8 @@ export const nav = [
 ];
 
 export const heroCases = [
-  { slug: 'alghad-identity', name: 'هوية قناة الغد', src: alghadDubai, alt: 'باكدج إخباري من قناة الغد' },
-  { slug: 'abc-news-egypt', name: 'ABC News Egypt', src: abcHealth, alt: 'ريل من ABC News Egypt' },
+  { slug: 'alghad-identity', name: 'هوية قناة الغد', src: alghadHeroBoard, alt: 'أربع كروت منشورة من قناة الغد: عاجل، تحقيق، موضوع، وغلاف ريل، تحت لوجو الغد وشريط ألوان الأقسام' },
+  { slug: 'abc-news-egypt', name: 'ABC News Egypt', src: abcBoard, alt: 'لوحة من هوية ABC News Egypt: اللوجو على أسود، شريط ألوان برتقالي وأبيض، وأربع أغلفة ريل منشورة' },
 ];
 
 export const investigations = [
@@ -79,8 +81,8 @@ export const works = [
     year: '2020 – 2026',
     tags: 'هوية بصرية · إدارة فنية · سوشيال',
     summary: 'كيف تنتقل هوية قناة إخبارية من الشاشة إلى السوشيال ميديا من غير أن تفقد شخصيتها.',
-    cover: alghadDubai,
-    coverAlt: 'باكدج إخباري من قناة الغد',
+    cover: alghadHeroBoard,
+    coverAlt: 'أربع كروت منشورة من قناة الغد: عاجل، تحقيق، موضوع، وغلاف ريل، تحت لوجو الغد وشريط ألوان الأقسام',
     layout: 'wide',
   },
   {
@@ -90,8 +92,8 @@ export const works = [
     year: '2025',
     tags: 'هوية بصرية · موشن · سوشيال',
     summary: 'بناء الهوية البصرية لمنصة إخبارية رقمية، وتطبيقها على الأخبار الرياضية والشرح والتحقيقات.',
-    cover: abcHealth,
-    coverAlt: 'ريل تحقيقي من ABC News Egypt',
+    cover: abcBoard,
+    coverAlt: 'لوحة من هوية ABC News Egypt: اللوجو على أسود، شريط ألوان برتقالي وأبيض، وأربع أغلفة ريل منشورة',
     layout: 'tall',
   },
   {
@@ -101,8 +103,8 @@ export const works = [
     year: '2026',
     tags: 'منتج رقمي · تصميم · تحرير',
     summary: 'من فكرة إلى منصة منشورة: التصميم، غرفة التحرير، خط الإنتاج، والظهور في البحث.',
-    cover: madaratHome,
-    coverAlt: 'الصفحة الرئيسية لمنصة مدارات',
+    cover: madaratBoard,
+    coverAlt: 'لوحة من هوية مدارات: اللوجو، شريط ألوان المنصة، وأربع شاشات من الموقع المنشور',
     layout: 'wide',
   },
 ] as const;
@@ -192,8 +194,8 @@ export const designItems: DesignItem[] = [
     cats: ['هويات', 'إدارة فنية'],
     href: '/work/alghad-identity/',
     cta: 'دراسة الحالة',
-    img: alghadDubai,
-    alt: 'باكدج إخباري من قناة الغد',
+    img: alghadHeroBoard,
+    alt: 'أربع كروت منشورة من قناة الغد: عاجل، تحقيق، موضوع، وغلاف ريل، تحت لوجو الغد وشريط ألوان الأقسام',
   },
   {
     title: 'ABC News Egypt: هوية واحدة عبر كل قصة',
@@ -201,8 +203,8 @@ export const designItems: DesignItem[] = [
     cats: ['هويات', 'موشن'],
     href: '/work/abc-news-egypt/',
     cta: 'دراسة الحالة',
-    img: abcHealth,
-    alt: 'ريل من ABC News Egypt',
+    img: abcBoard,
+    alt: 'لوحة من هوية ABC News Egypt: اللوجو على أسود، شريط ألوان برتقالي وأبيض، وأربع أغلفة ريل منشورة',
   },
   {
     title: 'مدارات: منصة إخبارية بُنيت من الصفر',
@@ -210,8 +212,8 @@ export const designItems: DesignItem[] = [
     cats: ['هويات', 'إدارة فنية'],
     href: '/work/madarat/',
     cta: 'دراسة الحالة',
-    img: madaratHome,
-    alt: 'الصفحة الرئيسية لمنصة مدارات',
+    img: madaratBoard,
+    alt: 'لوحة من هوية مدارات: اللوجو، شريط ألوان المنصة، وأربع شاشات من الموقع المنشور',
   },
   {
     title: 'كايرو مطبخ — لوجو متحرك',

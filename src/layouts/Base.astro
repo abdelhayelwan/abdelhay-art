@@ -9,11 +9,13 @@ interface Props {
   description: string;
   path?: string;
   noindex?: boolean;
+  enPath?: string;
   ogImage?: string;
 }
 
-const { title, description, path = Astro.url.pathname, noindex = false, ogImage = '/og-default.jpg' } = Astro.props;
+const { title, description, path = Astro.url.pathname, noindex = false, ogImage = '/og-default.jpg', enPath } = Astro.props;
 const canonical = new URL(path, Astro.site);
+const enHref = enPath ? new URL(enPath.startsWith('/en/') ? enPath : `/en${enPath}`, Astro.site) : null;
 ---
 <!doctype html>
 <html lang="ar" dir="rtl">
@@ -23,6 +25,9 @@ const canonical = new URL(path, Astro.site);
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="ar" href={canonical} />
+    {enHref && <link rel="alternate" hreflang="en" href={enHref} />}
+    <link rel="alternate" hreflang="x-default" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#F7F3EA" />

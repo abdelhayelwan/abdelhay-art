@@ -1,12 +1,79 @@
 ---
 import Base from '../layouts/Base.astro';
+import { timeline, site } from '../data/site';
+
+const title = 'السيرة الذاتية — عبدالحي علوان';
+const description = 'السيرة الذاتية: مدير فني ومدير إبداعي بخبرة تتجاوز 15 عامًا، مؤسس ورئيس تحرير منصة مدارات.';
+const skills = [
+  { group: 'الإدارة والإخراج', items: 'الإدارة الفنية · الإخراج الإبداعي · قيادة فريق من 10 · استراتيجية المحتوى' },
+  { group: 'التصميم والموشن', items: 'Photoshop · Illustrator · After Effects · Premiere Pro · Figma' },
+  { group: 'ثلاثي الأبعاد', items: 'Maya · ZBrush' },
+  { group: 'الذكاء الاصطناعي', items: 'توليد فيديو · أفاتار وصوت · هندسة أوامر · أتمتة خطوط الإنتاج' },
+  { group: 'اللغات', items: 'العربية (لغة أم) · الإنجليزية (مستوى مهني)' },
+];
 ---
-<Base title="السيرة الذاتية — عبدالحي علوان" description="السيرة الذاتية الكاملة قابلة للطباعة والتحميل." path="/cv/" noindex={true}>
-  <section class="stub">
+<Base title={title} description={description} path="/cv/" enPath="/cv/">
+  <section class="tool-hero">
     <div class="wrap">
-      <h1>السيرة الذاتية</h1>
-      <p>الصفحة قيد البناء في المرحلة القادمة.</p>
-      <a class="btn btn--ghost" href="/">رجوع للرئيسية</a>
+      <p class="eyebrow">السيرة الذاتية</p>
+      <h1>عبدالحي محمد علوان</h1>
+      <p class="lede">
+        مدير فني ومدير إبداعي · مؤسس ورئيس تحرير منصة مدارات · الجيزة، مصر.
+      </p>
+      <div class="hero-actions" style="margin-top:26px">
+        <a class="btn btn--primary" href="/Abdelhay_Elwan_CV_English.pdf" download>تحميل السيرة (PDF إنجليزي)</a>
+        <a class="btn btn--ghost" href="/contact/">تواصل</a>
+      </div>
     </div>
   </section>
+
+  <div class="wrap">
+    <section class="section section--tight">
+      <div class="sec-head">
+        <h2 class="h2">الخبرة</h2>
+      </div>
+      <ul class="timeline">
+        {timeline.map((item) => (
+          <li>
+            <span>{item.years}</span>
+            <div><b>{item.role}</b> — {item.org}</div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section section--tight">
+      <div class="sec-head">
+        <h2 class="h2">المهارات</h2>
+      </div>
+      <table class="meta-table">
+        <tbody>
+          {skills.map((row) => (
+            <tr>
+              <th>{row.group}</th>
+              <td>{row.items}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section section--tight">
+      <div class="sec-head">
+        <h2 class="h2">روابط</h2>
+      </div>
+      <table class="meta-table">
+        <tbody>
+          <tr><th>الإيميل</th><td><a href="mailto:contact@abdelhay.art">contact@abdelhay.art</a></td></tr>
+          <tr><th>التليفون</th><td><a href="tel:+201000330670"><bdi dir="ltr">0100 33 06 70</bdi></a></td></tr>
+          {site.socials.map((social) => (
+            <tr>
+              <th>{social.label}</th>
+              <td><a href={social.href} target="_blank" rel="noopener">{social.handle}</a></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </div>
 </Base>

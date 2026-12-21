@@ -1,0 +1,278 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import ReelFrames from '../../components/ReelFrames.astro';
+import card01 from '../../assets/img/abc/card-01.webp';
+import card02 from '../../assets/img/abc/card-02.webp';
+import card03 from '../../assets/img/abc/card-03.webp';
+import card04 from '../../assets/img/abc/card-04.webp';
+import card05 from '../../assets/img/abc/card-05.webp';
+import card06 from '../../assets/img/abc/card-06.webp';
+import card07 from '../../assets/img/abc/card-07.webp';
+import card08 from '../../assets/img/abc/card-08.webp';
+import reelHealth from '../../assets/img/abc-healthcare.webp';
+import reelHeat from '../../assets/img/abc-heat-explainer.webp';
+import reelBallon from '../../assets/img/abc-ballon-dor.webp';
+
+const title = 'ABC News Egypt: هوية واحدة عبر كل قصة — عبدالحي علوان';
+const description = 'دراسة حالة: بناء الهوية البصرية لمنصة ABC News Egypt الرقمية وتطبيقها على أغلفة الريل والكروت والأخبار اليومية.';
+
+const meta = [
+  ['الدور', 'بناء الهوية البصرية للمنصة وتطبيقها على السوشيال'],
+  ['الخط', 'Greta Arabic — TPTQ Arabic'],
+  ['المكان', 'ABC News Egypt'],
+  ['الفترة', '٢٠٢٥'],
+  ['المخرجات', 'هوية المنصة · أغلفة ريل · كروت أخبار · موشن'],
+];
+
+const system = [
+  {
+    t: 'اللوجو في ركن واحد',
+    b: 'اللوجو فوق على الشمال في كل ملف، ونفس الصندوق بالظبط: ١٧٨ × ٨٤ بكسل على مقاس ١٠٨٠×١٩٢٠. العين بتعرف إن الغلاف ده من ABC قبل ما تقرا الكلمة.',
+  },
+  {
+    t: 'سطرين بس للعنوان',
+    b: 'سطر برتقالي فوق وسطر أبيض تحته. السطر البرتقالي بيحمّل الفكرة، والأبيض بيحمّل التفصيل. الحجم واحد في الملفين، اللي بيتغير هو الكلام.',
+  },
+  {
+    t: 'البرتقالي هو الإشارة',
+    b: 'لون واحد بيفصل العنوان عن الصورة: #FF8813. مش بيتغير بين خبر وخبر، وبيتقفل في زرار التشغيل تحت العنوان.',
+  },
+  {
+    t: 'زرار التشغيل في النص',
+    b: 'الصندوق البرتقالي ١٩٢ × ٧٠ بكسل، متمركز: مركزه ٥٣٧ مقابل مركز الغلاف ٥٤٠. الشكل نفسه في الملفات اللي قِستها كلها.',
+  },
+  {
+    t: 'الصورة هي الخلفية',
+    b: 'مفيش خلفية سادة. الصورة بتاخد الغلاف كله، وفوقها تدرّج غامق بسيط بيخلّي الكلام مقروء. ده اللي بيخلّي كل غلاف مختلف وكلهم عيلة واحدة.',
+  },
+  {
+    t: 'شريط الحساب تحت',
+    b: 'صف أيقونات السوشيال و@ABCNewsEgypt في آخر الغلاف. الشريط ده بيثبّت المصدر وبيمنع الغلاف إنه يبان مقطوع من سياقه.',
+  },
+];
+
+const grid = [
+  { img: card02, cat: 'سياسة', cap: 'لحظة وصول رئيس الوزراء العراقي إلى جرف الصخر' },
+  { img: card03, cat: 'سياسة', cap: 'أقدم من ناس مصدقين المشهد — تعليق' },
+  { img: card04, cat: 'مجتمع', cap: 'مشاجرة داخل قاعة المحكمة' },
+  { img: card05, cat: 'شرح', cap: 'ديلي تحت النقل التكاملي الطائر' },
+  { img: card06, cat: 'مجتمع', cap: 'ابنك مش مسؤول عن سعادتك' },
+  { img: card07, cat: 'مجتمع', cap: 'الجواز شراكة مش خدمة من طرف واحد' },
+  { img: card08, cat: 'مجتمع', cap: 'لحظات مرعبة — طفل فوق القطار' },
+  { img: card01, cat: 'صحة', cap: 'معاملة الراجل والست طبيبًا في مصر' },
+];
+
+const reels = [
+  { img: reelHealth, cap: 'ريل صحي · ٩:١٦' },
+  { img: reelHeat, cap: 'ريل شرح · ٩:١٦' },
+  { img: reelBallon, cap: 'ريل رياضي · ٩:١٦' },
+];
+---
+<Base title={title} description={description} path="/work/abc-news-egypt/" enPath="/en/work/abc-news-egypt/">
+  <article class="case">
+    <header class="case-head">
+      <div class="wrap">
+        <p class="eyebrow">دراسة حالة · ABC News Egypt · ٢٠٢٥</p>
+        <h1 class="case-title">ABC News Egypt: هوية واحدة عبر كل قصة</h1>
+        <p class="case-lede">
+          منصة إخبارية رقمية بتعمل كل يوم أغلفة ريل وكروت أخبار على أكتر من قناة.
+          الشغل هنا كان بناء الهوية البصرية للمنصة، وبعدها تطبيقها على محتوى مختلف كل يوم:
+          سياسة، مجتمع، رياضة، شرح، وصحة.
+        </p>
+        <dl class="case-meta">
+          {meta.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="case-hero case-hero--tall">
+        <Image src={card01} alt="غلاف ريل من ABC News Egypt عن معاملة الأطباء، بعنوان برتقالي وأبيض على صورة" widths={[420, 540, 760]} sizes="(max-width: 900px) 100vw, 420px" loading="eager" />
+        <figcaption>
+          غلاف ريل: اللوجو فوق على الشمال، سطر عنوان برتقالي وسطر أبيض، زرار تشغيل في النص، وشريط الحساب تحت.
+          <span class="fig-credit">الغلاف من قناة ABC News Egypt على يوتيوب، والحقوق للمنصة.</span>
+        </figcaption>
+      </figure>
+
+      <section class="case-sec">
+        <p class="case-kicker">المشكلة</p>
+        <h2>منصة رقمية بتتنافس في تمريرة واحدة</h2>
+        <div class="case-body">
+          <p>
+            المنصة مش قناة بتفتح على شاشة، المنصة بتفتح على موبايل في نص تمريرة.
+            الجمهور مش بيعرف اسم المصدر قبل ما يشوف الغلاف، والغلاف هو اللي بيقرر إذا كان هيقف ولا هيكمّل.
+          </p>
+          <p>
+            وكل يوم فيه عشرات الأخبار، وكلها من فريق مش واحد. لو كل غلاف اتصمم على ذوق اللي بيعمله،
+            الجمهور مش هيتعرف على المنصة من أول نظرة، وهيبقى كل خبر بيبدأ من الصفر.
+          </p>
+          <p class="case-pull">
+            السؤال كان: إيه أقل عدد من القرارات الثابتة اللي تخلي الغلاف يتعرف على إنه «ABC» من غير ما تقرا الكلام،
+            وتسيب مساحة للخبر نفسه يبان؟
+          </p>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">١ · الهوية من الصفر</p>
+        <h2>ستة قرارات، والباقي بيتغير</h2>
+        <p class="case-body-p">
+          الهوية اتبنت على قرارات قليلة ومحددة. أي غلاف جديد بيبدأ منها، ووقت التصميم بيروح على الصورة والجملة.
+        </p>
+        <div class="case-split">
+          <figure class="case-fig">
+            <Image src={card07} alt="غلاف ريل عن الجواز شراكة، يوضّح اللوجو والعنوان وزرار التشغيل والشريط السفلي" widths={[400, 520, 760]} sizes="(max-width: 900px) 100vw, 400px" loading="lazy" />
+            <figcaption>
+              نفس العناصر في كل مرة: اللوجو في الركن، سطرين عنوان، برتقالي واحد، وشريط الحساب تحت.
+              <span class="fig-credit">من قناة ABC News Egypt على يوتيوب.</span>
+            </figcaption>
+          </figure>
+          <ol class="case-list">
+            {system.map((s) => (
+              <li><h3>{s.t}</h3><p>{s.b}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">النظام في الشغل</p>
+        <h2>نفس القالب على كل موضوع</h2>
+        <p class="case-body-p">
+          أغلفة من مواضيع مختلفة تمامًا، وكلها من نفس العيلة. اللي بيتغير: الصورة، والجملة، وطول السطر.
+        </p>
+        <div class="case-grid case-grid--tall">
+          {grid.map((g) => (
+            <figure class="case-card">
+              <Image src={g.img} alt={g.cap} widths={[240, 360, 540]} sizes="(max-width: 700px) 45vw, 22vw" loading="lazy" />
+              <figcaption>
+                <span class="gc-cat">{g.cat}</span>
+                <span class="gc-cap">{g.cap}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="case-credit">
+          كل الأغلفة دي من قناة ABC News Egypt على يوتيوب، منشورة زي ما هي. الحقوق للمنصة.
+        </p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">الامتداد</p>
+        <h2>نفس الهوية على الريل الطويل</h2>
+        <p class="case-body-p">
+          الغلاف هو أول لقطة، والريل نفسه بيكمّل بنفس الترتيب: اللوجو فوق، العنوان في النص، والشريط تحت.
+        </p>
+        <div class="ext-list">
+          {reels.map((r) => (
+            <div class="ext-row ext-row--tall">
+              <figure class="ext-fig">
+                <Image src={r.img} alt={r.cap} widths={[300, 460, 640]} sizes="(max-width: 900px) 100vw, 34vw" loading="lazy" />
+              </figure>
+              <div class="ext-text">
+                <p class="ext-label">{r.cap}</p>
+                <p class="fig-credit">من حسابات المنصة المنشورة.</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">٢ · الغلاف</p>
+        <h2>الغلاف جزء من النظام</h2>
+        <p class="case-body-p">الغلاف مش تصميم منفصل: بيطلع من نفس قالب الهوية، بنفس الخطوط والألوان والشيب، وبيتكرر على كل ريل.</p>
+        <p class="case-note">مفيش فريمات غلاف في المواد المتاحة، فالفقرة دي بالنص من غير فريم.</p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">٣ · تمبلت الريل</p>
+        <h2>النص جوه الريل وحركته، مش الغلاف بس</h2>
+        <p class="case-body-p">القالب بيكمّل جوه الفيديو: السطر الأول من العنوان بلون المنصة، التاني أبيض، التفريغ في سطرين، وكل عنصر داخل بمكانه ووقته. نفس الترتيب في كل حلقة، والمحتوى هو اللي بيتغير. واللوجو والشيب طبقة ثابتة، والأوترو واحد لكل الريلز.</p>
+        <ReelFrames
+          rules={['سطور العنوان ودخولها', 'مكان النص الثابت', 'سطرين التفريغ', 'خروج النص']}
+          note="الفريمات لسه ما وصلتش. البلوك جاهز بنفس اللاي أوت، وبيتقفل بفريمات من الريل نفسه — مش موك أب ولا إعادة تركيب."
+        />
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">٤ · الاقتباس والمنشور جوه الريل</p>
+        <h2>الاقتباس والمنشور ليهم تمبلت وحركة، مش لصق</h2>
+        <p class="case-body-p">الاقتباس بياخد كارت ثابت بحجم وحركة، ومنشور فيسبوك أو X بيتحط جوه الريل ببرواز وشكل ثابت — مش سكرين شوت ملزوق.</p>
+        <ReelFrames
+          rules={['كارت الاقتباس', 'حركة كارت الاقتباس', 'منشور فيسبوك أو X جوه الريل', 'حركة المنشور']}
+          note="نفس الحكاية: الفريمات من الفيديو نفسه، والبلوك جاهز لحد ما توصل."
+        />
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">النظام</p>
+        <h2>القياسات اللي الشغل ده اتبنى عليها</h2>
+        <p style="color:var(--ink-soft);line-height:1.9;max-width:62ch;margin:12px 0 18px">
+          صفحة منفصلة فيها الشبكة والهوامش مرسومة على الغلاف نفسه، وموضع اللوجو بالبكسل،
+          وأكواد الألوان وتباينها، وسلّم العناوين — كل رقم مقيس من ملف منشور ومكتوب جنبه الملف.
+        </p>
+        <p><a class="btn btn--ghost" href="/work/abc-news-egypt/system/">صفحة النظام والقياسات</a></p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">ملاحظة عن المواد</p>
+        <div class="case-body">
+          <p>
+            كل الصور هنا من أغلفة المنشورة على قناة ABC News Egypt على يوتيوب. القياسات في صفحة النظام
+            مأخوذة من ٨ أغلفة من القناة، مش من ملفات التصميم الأصلية.
+          </p>
+          <p class="case-disclaimer">
+            الهوية البصرية للمنصة من شغلي. المواد المنشورة حقوقها للمنصة، ومنشورة هنا كنماذج من التطبيق.
+          </p>
+        </div>
+      <section class="case-sec">
+        <p class="case-kicker">المنهج</p>
+        <h2>الشكل مبني على قياس، واللون بيتحسب قبل ما يتختار</h2>
+        <div class="method">
+          <div class="method-item">
+            <h3>البناء الهندسي</h3>
+            <p>
+              الشبكة والهوامش والمقاسات مقيسة على الملفات المنشورة ومرسومة على الغلاف نفسه، مش تقديرات بالعين.
+              القياسات كلها منشورة في صفحة النظام: موضع اللوجو بالبكسل، سلّم العناوين، والهوامش الجانبية.
+            </p>
+            <p class="case-note"><a href="/work/abc-news-egypt/system/">صفحة النظام: الشبكة والقياسات</a></p>
+          </div>
+          <div class="method-item">
+            <h3>الألوان</h3>
+            <p>
+              ألوان الأقسام اتختارت على نظرية الألوان وعلى كالار ويل، وكل لون اتفحص تباينه مع الخلفية قبل الاعتماد.
+              الأكواد ونِسَب التباين منشورة في صفحة النظام، واللي مش مقيس مش مكتوب.
+            </p>
+            <p class="case-note"><a href="/work/abc-news-egypt/system/">أكواد الألوان والتباين</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec case-sec--last">
+        <p class="case-kicker">٥ · التسليم</p>
+        <h2>اللي بيتسلّم نظام شغّال على بريمير، مش تصاميم</h2>
+        <p class="case-body-p">التمبلت بيتبني على أفتر إفكتس ويتحوّل موجارت (MOGRT) على بريمير، فالفريق بيطلّع الحلقات اليومية من غير ما حد يفتح أفتر إفكتس.</p>
+        <ul class="case-list">
+          <li>البناء: After Effects</li>
+          <li>التسليم: MOGRT على Premiere</li>
+          <li>اللي الفريق بيغيّره: النص والصورة</li>
+          <li>اللي مش بيتغيّر: الشكل والحركة والمقاس</li>
+        </ul>
+      </section>
+        <div class="case-nav">
+          <a class="btn btn--ghost" href="/design/">كل الأعمال</a>
+          <a class="btn btn--primary" href="/contact/">اطلب شغل</a>
+        </div>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .case-hero--tall :global(img) { max-width: 420px; margin-inline: auto; }
+  .case-grid--tall { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+</style>

@@ -1,0 +1,129 @@
+---
+import BaseEn from '../../../layouts/BaseEn.astro';
+const title = 'Is this site blocked in Egypt? — Abdelhay Elwan';
+const description = 'A free tool that asks the open OONI data whether a site is blocked in Egypt, with the number of measurements, their dates, and their source.';
+---
+<BaseEn title={title} description={description} path="/en/tools/blocked-check/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">Tool 3 of 3 · The internet</p>
+      <h1>Is this site blocked in Egypt?</h1>
+      <p class="lede">
+        You type the link, and the tool asks the open OONI data for the latest Egyptian measurements of that
+        site, then gives you the result with the number of measurements and their dates. No guessing, no opinion.
+      </p>
+      <div class="tool-badges">
+        <span>Open OONI data</span>
+        <span>No sign-up</span>
+        <span>Open source</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-app">
+      <form id="form" style="display:flex;gap:10px;flex-wrap:wrap">
+        <input id="url" type="text" inputmode="url" placeholder="example.com" dir="ltr"
+          style="flex:1;min-width:240px;padding:14px 16px;border:1px solid var(--line-strong);border-radius:3px;background:var(--paper);font:inherit;font-size:15px" />
+        <button class="btn btn--primary" type="submit">Check</button>
+      </form>
+      <div id="result" style="margin-top:18px"></div>
+      <p class="hint">
+        These measurements are made by volunteers on their own networks in Egypt. So "blocked" here means the
+        recorded measurements say so; it is not a live test from your own connection. And if a site works on one
+        network and is blocked on another, the result shows that.
+      </p>
+    </div>
+
+    <div class="tool-info">
+      <div>
+        <h2>What is OONI data?</h2>
+        <p>
+          The OONI project (Open Observatory of Network Interference) collects measurements from volunteers who
+          test sites from their own networks, and its data is open and available to everyone. A measurement says
+          whether the site answered correctly, failed, or was redirected to a block page. This tool reads that
+          data and summarises it for the site you enter.
+        </p>
+        <h2 style="margin-top:24px">How to read the result</h2>
+        <ul>
+          <li><b>Confirmed blocking:</b> measurements classified as confirmed blocking.</li>
+          <li><b>Anomalies:</b> measurements that failed or showed a block page without a final confirmation.</li>
+          <li><b>Working:</b> at least some successful measurements.</li>
+        </ul>
+      </div>
+      <div>
+        <h2>What the tool cannot do</h2>
+        <ul>
+          <li>The data is late by nature: the latest measurement may be days old.</li>
+          <li>Not every site has measurements; a small site may come back "no data".</li>
+          <li>Blocking can differ from one network to another, and the result shows the numbers, not a final verdict.</li>
+          <li>If you need proof of blocking right now, run OONI Probe from your own device on your own network.</li>
+        </ul>
+        <p style="margin-top:14px">
+          Source: <a href="https://explorer.ooni.org/" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">OONI Explorer</a>
+          — the data is read from the public OONI API.
+        </p>
+      </div>
+    </div>
+
+    <p class="credit">
+      <strong>This tool is open source.</strong> The code is on
+      <a href="https://github.com/abdelhayelwan/abdelhay-art" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">github.com/abdelhayelwan/abdelhay-art</a>.
+    </p>
+  </div>
+
+  <script>
+    const form = document.getElementById('form') as HTMLFormElement;
+    const input = document.getElementById('url') as HTMLInputElement;
+    const result = document.getElementById('result') as HTMLDivElement;
+
+    const verdict = (c: { total: number; ok: number; confirmed: number; anomaly: number; failure: number }) => {
+      if (!c.total) return { label: 'Not enough measurements', tone: 'neutral', text: 'There are no recorded Egyptian measurements for this site in the last year. Try a larger site, or search OONI Explorer.' };
+      const heavy = Math.max(3, Math.round(c.total * 0.02));
+      if (c.confirmed >= heavy) return { label: 'Confirmed blocking', tone: 'bad', text: `${c.confirmed} measurements classified as confirmed blocking out of ${c.total} — a large share, not an isolated case.` };
+      if (c.ok === 0 && c.anomaly > 0) return { label: 'Strong signs of blocking', tone: 'bad', text: `Every measurement failed or showed blocking signs (${c.anomaly} measurements), with no successful one.` };
+      if (c.confirmed > 0 || c.anomaly >= heavy) return { label: 'Mostly working', tone: 'warn', text: `${c.ok} successful measurements against ${c.anomaly} with blocking signs and ${c.confirmed} confirmed blocks in the latest sample. Blocking exists but is not the majority, and it differs from network to network.` };
+      return { label: 'Working', tone: 'ok', text: `${c.ok} successful measurements out of ${c.total} in the latest sample, with no recorded blocking.` };
+    };
+
+    const toneColor = (tone: string) => (tone === 'bad' ? 'var(--accent)' : tone === 'warn' ? '#B07A16' : tone === 'ok' ? '#1F6B3A' : 'var(--muted)');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const value = input.value.trim();
+      if (!value) return;
+      result.innerHTML = '<p class="status">Checking…</p>';
+      try {
+        const res = await fetch(`/api/blocked/?url=${encodeURIComponent(value)}`);
+        const data = await res.json();
+        if (!res.ok || data.error) {
+          result.innerHTML = '<p class="status is-error">Cannot read the OONI data right now. Try again in a moment.</p>';
+          return;
+        }
+        const v = verdict(data.counts);
+        const rows = (data.measurements ?? [])
+          .map((m: Record<string, unknown>) => {
+            const when = typeof m.when === 'string' ? new Date(m.when).toLocaleString('en-GB', { dateStyle: 'medium', timeStyle: 'short' }) : '—';
+            const blocked = m.confirmed ? 'Confirmed block' : m.anomaly ? 'Blocking sign' : m.failure ? 'Failure' : 'Success';
+            return `<tr><th>${when}</th><td dir="auto">${blocked} · ${String(m.network ?? '')}</td></tr>`;
+          })
+          .join('');
+        result.innerHTML = `
+          <div style="border:1px solid var(--line);border-radius:3px;padding:clamp(16px,2vw,24px);background:var(--paper)">
+            <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+              <span class="chip" style="background:${toneColor(v.tone)};color:var(--paper);border-color:transparent">${v.label}</span>
+              <strong dir="ltr" style="font-size:15px">${data.domain}</strong>
+            </div>
+            <p style="margin-top:12px;color:var(--ink-soft);font-size:14.5px;line-height:1.9">${v.text}</p>
+            <p style="margin-top:8px;font-size:13px;color:var(--muted)">
+              ${data.counts.total} measurements from the last ${data.sample} available · success ${data.counts.ok} · anomalies ${data.counts.anomaly} · confirmed ${data.counts.confirmed} · failure ${data.counts.failure}
+            </p>
+            ${rows ? `<table class="meta-table" style="margin-top:14px"><tbody>${rows}</tbody></table>` : ''}
+          </div>`;
+      } catch (error) {
+        console.error(error);
+        result.innerHTML = '<p class="status is-error">A connection error. Try again.</p>';
+      }
+    });
+  </script>
+</BaseEn>

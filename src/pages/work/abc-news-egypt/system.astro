@@ -1,0 +1,279 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../../layouts/Base.astro';
+import card01 from '../../../assets/img/abc/card-01.webp';
+import card02 from '../../../assets/img/abc/card-02.webp';
+import card03 from '../../../assets/img/abc/card-03.webp';
+import card04 from '../../../assets/img/abc/card-04.webp';
+import card05 from '../../../assets/img/abc/card-05.webp';
+import card06 from '../../../assets/img/abc/card-06.webp';
+import card07 from '../../../assets/img/abc/card-07.webp';
+import card08 from '../../../assets/img/abc/card-08.webp';
+
+const title = 'نظام ABC News Egypt: القياسات والقواعد — عبدالحي علوان';
+const description = 'قياسات مقيسة من ٨ أغلفة منشورة لـ ABC News Egypt: الشبكة والهوامش، موضع اللوجو، سلّم العناوين، أكواد الألوان وتباينها، وقواعد التكرار.';
+
+const meta = [
+  ['المقاس المرجعي', '١٠٨٠ × ١٩٢٠ بكسل (٩:١٦)'],
+  ['عدد الملفات المقيسة', '٨ أغلفة من قناة يوتيوب'],
+  ['تاريخ القياس', 'ديسمبر ٢٠٢٦'],
+];
+
+const measurements = [
+  ['المقاس', '٩:١٦', '—', '٨ أغلفة من قناة ABC News Egypt على يوتيوب، مقصوصة من الثامبنيل'],
+  ['اللوجو: العرض', '١٧٨ بكسل', '١٦٫٥٪ من العرض', 'صندوق اللوجو مقيس على ٨ ملفات؛ الحد الأيمن بيقفله وسم «News» البرتقالي'],
+  ['اللوجو: الارتفاع', '٨٤ بكسل', '٤٫٤٪ من الارتفاع', 'نفس الصندوق، من أعلى «ABC» لآخر «Egypt»'],
+  ['اللوجو: البُعد عن الشمال', '٥٢ بكسل', '٤٫٨٪ من العرض', 'من حافة الغلاف لأول بكسل في اللوجو'],
+  ['اللوجو: البُعد عن فوق', '٣٣٠ بكسل', '١٧٫٢٪ من الارتفاع', 'من أعلى الغلاف لأول بكسل في اللوجو'],
+  ['حبر سطر العنوان البرتقالي', '١٣٢ بكسل', '٦٫٩٪ من الارتفاع', 'السطر الأول في بلوك العنوان، متوسط على ٨ ملفات'],
+  ['حبر سطر العنوان الأبيض', '١٣٨ بكسل', '٧٫٢٪ من الارتفاع', 'السطر التاني في نفس البلوك'],
+  ['المسافة بين السطرين', '٥٤ بكسل', '٢٫٨٪ من الارتفاع', 'من آخر حبر السطر البرتقالي لأول حبر السطر الأبيض'],
+  ['مسافة السطرين (بداية لبداية)', '١٨٦ بكسل', '٩٫٧٪ من الارتفاع', 'من بداية السطر البرتقالي لبداية السطر الأبيض'],
+  ['زرار التشغيل: العرض', '١٩٢ بكسل', '١٧٫٨٪ من العرض', 'نفس الصندوق في الملفات الثمانية كلها'],
+  ['زرار التشغيل: الارتفاع', '٧٠ بكسل', '٣٫٦٪ من الارتفاع', 'نفس الصندوق'],
+  ['زرار التشغيل: التمركز', 'مركزه ٥٣٧ من ٥٤٠', 'فرق ٣ بكسل', 'محاذاة مقصودة في النص، مش صدفة'],
+  ['صف أيقونات السوشيال', 'من ١٧٤٨ إلى ١٧٨٢', 'ارتفاع ٣٦ بكسل', 'نفس الصف في الملفات الثمانية كلها'],
+  ['سطر الحساب @ABCNewsEgypt', 'من ١٧٩٨ إلى ١٨٢٠', 'ارتفاع ٢٤ بكسل', 'آخر عنصر في الغلاف'],
+  ['أوسع سطر عنوان مقيس', '٩٢٤ بكسل', '٨٥٫٦٪ من العرض', 'أطول سطر في العيّنة: من ٧٨ إلى ١٠٠٢'],
+  ['أضيق هامش جانبي مقيس', '٧٨ بكسل', '٧٫٢٪ من العرض', 'الهامش بيتغيّر مع طول السطر، والحد الأدنى ثابت'],
+];
+
+const colors = [
+  { hex: '#FF8813', name: 'برتقالي العنوان', use: 'السطر الأول من العنوان، ووسم «News» في اللوجو، وزرار التشغيل', contrast: '٢٫٤ : ١ مع الأبيض', note: 'القيمة مسحوبة من البكسل في ٨ ملفات. مع الأبيض التباين أقل من حد AA، ومع الأسود ٨٫٨ : ١ — البرتقالي بيتقري على الغامق مش على الأبيض.' },
+  { hex: '#FFFFFF', name: 'أبيض', use: 'السطر التاني من العنوان، واللوجو، والأيقونات', contrast: '—', note: 'القيمة اللي كل حاجة بتتقاس عليها.' },
+];
+
+const rules = [
+  { t: 'اللوجو مش بيتحرك', b: 'نفس الصندوق (٥٢، ٣٣٠) ونفس المقاس ١٧٨×٨٤ في الملفات الثمانية. ده أكتر رقم ثابت في النظام.' },
+  { t: 'سطرين مش أكتر', b: 'عنوان من سطرين: برتقالي فوق وأبيض تحت، بمسافة ١٨٦ بكسل من بداية لبداية. مفيش عنوان من تلات سطور في العيّنة.' },
+  { t: 'زرار التشغيل في النص', b: 'مركزه ٥٣٧ مقابل ٥٤٠ للغلاف — فرق ٣ بكسلات. الشكل والمقاس ثابتين مهما كان العنوان.' },
+  { t: 'الشريط تحت بيقفل الغلاف', b: 'أيقونات السوشيال (١٧٤٨–١٧٨٢) وسطر @ABCNewsEgypt (١٧٩٨–١٨٢٠) في آخر الغلاف دائمًا.' },
+  { t: 'الصورة هي الخلفية', b: 'مفيش خلفية سادة في أي ملف من العيّنة. الغلاف كله صورة، والكلام فوقها.' },
+];
+
+const docs = [
+  'ملف الخط: مش متاح. الخط جاهز ومختار، مش مخصص، والقياسات فوق من الحبر المرسوم في التصميم مش من ملف الخط — فمقاساتها بالبكسل مش بالنقطة.',
+  'الأبجدية الكاملة: مش معروضة. اللي في الصفحة حروف مقصوصة من أغلفة منشورة، مش نموذج حروف كامل.',
+  'تدرّج التعتيم فوق الصورة: مقاديره مش معزولة عن الصورة نفسها، فمفيش رقم مكتوب له هنا.',
+  'المقاس الأصلي: الملف المقيس ٥٤٠×٩٦٠، مقصوص من ثامبنيل ١٢٨٠×٧٢٠. الأصل على الأغلب ١٠٨٠×١٩٢٠، وده غير موثّق — النسب فوق محسوبة على المرجع ١٠٨٠×١٩٢٠.',
+];
+---
+<Base title={title} description={description} path="/work/abc-news-egypt/system/" enPath="/en/work/abc-news-egypt/system/">
+  <article class="case">
+    <header class="case-head">
+      <div class="wrap">
+        <p class="eyebrow">ABC News Egypt · النظام</p>
+        <h1 class="case-title">النظام: اللي مبيتغيّرش في كل غلاف</h1>
+        <p class="case-lede">
+          كل رقم في الصفحة دي مقيس من ملف منشور فعلًا، ومكتوب جنبه الملف اللي اتقاس منه.
+          القياس على ٨ أغلفة من قناة المنصة على يوتيوب. اللي مش ظاهر في التصميم مكتوب إنه غير موثّق،
+          ومفيش رقم واحد هنا مستنتج أو تقريبي.
+        </p>
+        <dl class="case-meta">
+          {meta.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+
+      <section class="case-sec">
+        <p class="case-kicker">الشبكة</p>
+        <h2>المقاس والهوامش، مرسومة على الغلاف نفسه</h2>
+        <p class="sys-p">
+          الخطوط دي مواضع مقيسة بالبكسل على الغلاف، مرسومة بمقياس ١:١ فوق الصورة.
+          الغلاف تحت من أغلفة المنصة المنشورة.
+        </p>
+
+        <figure class="sys-fig">
+          <div class="sys-canvas sys-canvas--tall">
+            <Image src={card05} alt="غلاف ريل من ABC News Egypt، وعليه شبكة القياسات" widths={[420, 540, 760]} sizes="(max-width: 900px) 100vw, 520px" loading="eager" />
+            <svg class="sys-svg" viewBox="0 0 540 960" preserveAspectRatio="none" aria-hidden="true">
+              <line x1="39" y1="0" x2="39" y2="960" class="g-line" />
+              <line x1="501" y1="0" x2="501" y2="960" class="g-line" />
+              <rect x="26" y="165" width="89" height="42" class="g-logo" />
+              <rect x="98" y="592" width="353" height="74" class="g-head" />
+              <rect x="122" y="701" width="297" height="69" class="g-head" />
+              <rect x="221" y="788" width="96" height="35" class="g-logo" />
+              <line x1="0" y1="874" x2="540" y2="874" class="g-line g-line--accent" />
+              <line x1="0" y1="891" x2="540" y2="891" class="g-line g-line--accent" />
+              <line x1="0" y1="899" x2="540" y2="899" class="g-line g-line--dash" />
+              <line x1="0" y1="910" x2="540" y2="910" class="g-line g-line--dash" />
+            </svg>
+          </div>
+          <figcaption>
+            الأخضر: أضيق هامش جانبي في العيّنة (٣٩ بكسل على مقاس ٥٤٠، يعني ٧٨ بكسل على ١٠٨٠). البرتقالي: صندوق اللوجو وصندوق زرار التشغيل.
+            الأبيض المتقطّع: بلوك العنوان (سطر برتقالي وسطر أبيض). الأصفر: صف الأيقونات وسطر الحساب.
+            <span class="fig-credit">الغلاف من قناة ABC News Egypt على يوتيوب، حقوقه للمنصة. الصناديق مقيسة على الغلاف ده نفسه، والجدول تحت متوسط ٨ ملفات. القياس على ٥٤٠×٩٦٠ والنسب على مرجع ١٠٨٠×١٩٢٠.</span>
+          </figcaption>
+        </figure>
+
+        <div class="sys-table-wrap">
+          <table class="sys-table">
+            <thead>
+              <tr><th>القياس</th><th>القيمة</th><th>النسبة</th><th>مقيس من إيه</th></tr>
+            </thead>
+            <tbody>
+              {measurements.map(([a, b, c, d]) => (
+                <tr><td>{a}</td><td class="num">{b}</td><td class="num">{c}</td><td class="src">{d}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">التكرار</p>
+        <h2>خمس قواعد بتتكرر في كل ملف</h2>
+        <div class="sys-rules">
+          {rules.map((r, i) => (
+            <div class="sys-rule">
+              <span class="sys-n">{['١', '٢', '٣', '٤', '٥'][i]}</span>
+              <div>
+                <h3>{r.t}</h3>
+                <p>{r.b}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">اللون</p>
+        <h2>أكواد الألوان وتباينها</h2>
+        <p class="sys-p">
+          الأكواد دي مسحوبة من البكسل نفسه في الملفات، والتباين محسوب عليها بمعادلة WCAG.
+          مفيش كود هنا جاي من دليل هوية أو من الذاكرة.
+        </p>
+        <div class="sys-swatches">
+          {colors.map((c) => (
+            <div class="sys-swatch">
+              <span class="chip" style={`background:${c.hex}`} />
+              <div class="sw-body">
+                <code class="sw-hex">{c.hex}</code>
+                <strong>{c.name}</strong>
+                <span class="sw-use">{c.use}</span>
+                <span class="sw-cr">التباين: {c.contrast}</span>
+                <span class="sw-note">{c.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">التايبوغرافيا</p>
+        <h2>خط جاهز، وسلّم مبني عليه</h2>
+        <p class="sys-p">
+          الخط في هوية ABC News Egypt خط جاهز، مش خط مخصص للمنصة. الشغل كان اختيار الخط وبناء السلّم عليه:
+          سطرين، مسافة واحدة بينهم، وحبر مقيس بالبكسل.
+        </p>
+        <dl class="sys-meta">
+          <div><dt>الدور</dt><dd>اخترت الخط وبنيت عليه السلّم</dd></div>
+          <div><dt>اسم الخط</dt><dd>Greta Arabic — TPTQ Arabic</dd></div>
+        </dl>
+
+        <div class="sys-specimen">
+          <figure class="sp-row">
+            <div class="sp-crop"><Image src={card01} alt="سطرا العنوان في غلاف ABC News Egypt" widths={[420, 540]} sizes="(max-width: 900px) 100vw, 420px" /></div>
+            <figcaption><span class="sp-label">العنوان</span> حبر السطر البرتقالي ١٣٢ بكسل والسطر الأبيض ١٣٨ بكسل على مرجع ١٠٨٠×١٩٢٠ · المسافة بينهم ٥٤ بكسل</figcaption>
+          </figure>
+          <figure class="sp-row">
+            <div class="sp-crop"><Image src={card05} alt="غلاف شرح من ABC News Egypt يوضّح سطر العنوان والزرار" widths={[420, 540]} sizes="(max-width: 900px) 100vw, 420px" /></div>
+            <figcaption><span class="sp-label">نفس السلّم</span> سطرين بنفس المقاس مهما كان طول الجملة؛ اللي بيتغير هو عرض السطر مش حجم الحبر</figcaption>
+          </figure>
+        </div>
+
+        <p class="sys-note">
+          الأبجدية الكاملة محتاجة ملف الخط نفسه، والملف مش متاح. اللي فوق سطور مقصوصة من أغلفة منشورة،
+          مش نموذج حروف كامل.
+        </p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">معرض</p>
+        <h2>نماذج من الشغل المنشور</h2>
+        <p class="sys-p">نفس الملفات اللي اتقاس عليها النظام، من غير تعديل.</p>
+        <div class="sys-gallery">
+          <figure><Image src={card02} alt="غلاف سياسي من ABC News Egypt" widths={[200, 300]} sizes="(max-width: 700px) 45vw, 150px" loading="lazy" /><figcaption>سياسة</figcaption></figure>
+          <figure><Image src={card04} alt="غلاف مجتمعي من ABC News Egypt" widths={[200, 300]} sizes="(max-width: 700px) 45vw, 150px" loading="lazy" /><figcaption>مجتمع</figcaption></figure>
+          <figure><Image src={card05} alt="غلاف شرح من ABC News Egypt" widths={[200, 300]} sizes="(max-width: 700px) 45vw, 150px" loading="lazy" /><figcaption>شرح</figcaption></figure>
+          <figure><Image src={card07} alt="غلاف مجتمعي من ABC News Egypt" widths={[200, 300]} sizes="(max-width: 700px) 45vw, 150px" loading="lazy" /><figcaption>مجتمع</figcaption></figure>
+          <figure class="tall"><Image src={card08} alt="غلاف مجتمعي من ABC News Egypt" widths={[200, 300]} sizes="(max-width: 700px) 45vw, 150px" loading="lazy" /><figcaption>خبر سريع</figcaption></figure>
+        </div>
+        <p class="sys-note">كل المواد من قناة ABC News Egypt على يوتيوب، والحقوق للمنصة.</p>
+      </section>
+
+      <section class="case-sec case-sec--last">
+        <p class="case-kicker">الحدود</p>
+        <h2>إيه اللي مش موثّق</h2>
+        <ul class="sys-docs">
+          {docs.map((d) => <li>{d}</li>)}
+        </ul>
+        <p class="sys-note">
+          أي رقم مش موجود في الجدول فوق، يبقى مش مقيس. مش هتلاقي في الصفحة دي «حوالي» ولا «تقريبًا».
+        </p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .sys-p { color: var(--ink-soft); line-height: 1.9; max-width: 66ch; margin: 14px 0 22px; }
+  .sys-fig { margin: 26px 0 34px; }
+  .sys-canvas { position: relative; max-width: 620px; margin-inline: auto; background: #0b0b0c; }
+  .sys-canvas--tall { max-width: 420px; }
+  .sys-canvas :global(img) { display: block; width: 100%; height: auto; }
+  .sys-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sys-svg .g-line { stroke: rgba(64, 196, 140, .95); stroke-width: 3; }
+  .sys-svg .g-line--accent { stroke: rgba(255, 210, 76, .95); stroke-width: 3; }
+  .sys-svg .g-line--dash { stroke: rgba(255, 255, 255, .85); stroke-width: 2; stroke-dasharray: 12 10; }
+  .sys-svg .g-logo { fill: none; stroke: rgba(255, 138, 76, .95); stroke-width: 3; }
+  .sys-svg .g-head { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 2; stroke-dasharray: 10 10; }
+
+  .sys-table-wrap { overflow-x: auto; margin-top: 8px; }
+  .sys-table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px; }
+  .sys-table th, .sys-table td { text-align: start; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .sys-table th { font-size: 12px; font-weight: 700; color: var(--muted); border-bottom-color: var(--line-strong); }
+  .sys-table .num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .sys-table .src { color: var(--muted); font-size: 13.5px; }
+
+  .sys-rules { display: grid; gap: 18px; margin-top: 22px; }
+  .sys-rule { display: flex; gap: 16px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .sys-rule:last-child { border-bottom: 0; }
+  .sys-n { flex: 0 0 30px; height: 30px; border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .sys-rule h3 { font-family: var(--display); font-size: 17.5px; margin-bottom: 5px; }
+  .sys-rule p { color: var(--ink-soft); line-height: 1.8; font-size: 15px; }
+
+  .sys-swatches { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 22px; }
+  .sys-swatch { border: 1px solid var(--line); padding: 14px; display: flex; gap: 14px; align-items: flex-start; background: #fff; }
+  .sys-swatch .chip { flex: 0 0 54px; height: 54px; border: 1px solid var(--line); }
+  .sw-body { display: grid; gap: 3px; }
+  .sw-hex { font-size: 13px; letter-spacing: .04em; font-weight: 700; direction: ltr; }
+  .sw-body strong { font-size: 14.5px; }
+  .sw-use, .sw-cr, .sw-note { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .sys-meta { display: grid; gap: 12px; margin: 20px 0 8px; }
+  .sys-meta div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .sys-meta dt { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .sys-meta dd { font-size: 15px; line-height: 1.7; }
+  .sys-meta .pending { color: var(--muted); font-style: italic; }
+
+  .sys-specimen { display: grid; gap: 22px; margin: 26px 0 14px; }
+  .sp-row { display: grid; gap: 8px; margin: 0; }
+  .sp-row figcaption { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .sp-label { font-size: 12px; font-weight: 700; color: var(--accent); }
+  .sp-crop { position: relative; overflow: hidden; background: #12100e; border: 1px solid var(--line); max-width: 420px; }
+  .sp-crop :global(img) { display: block; width: 100%; height: auto; }
+
+  .sys-note { font-size: 13.5px; color: var(--muted); line-height: 1.85; max-width: 66ch; margin-top: 18px; }
+  .sys-docs { display: grid; gap: 12px; margin: 18px 0 0; padding-inline-start: 20px; }
+  .sys-docs li { color: var(--ink-soft); line-height: 1.85; font-size: 15px; }
+
+  .sys-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 14px; margin-top: 22px; align-items: start; }
+  .sys-gallery figure { margin: 0; }
+  .sys-gallery :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .sys-gallery figcaption { font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+</style>

@@ -1,12 +1,79 @@
 ---
 import Base from '../layouts/Base.astro';
+import { timeline } from '../data/site';
+
+const title = 'عني — عبدالحي علوان';
+const description = 'مدير فني ومدير إبداعي بخبرة تتجاوز 15 عامًا في التلفزيون والمنصات الرقمية، ومؤسس ورئيس تحرير منصة مدارات.';
+const tools = [
+  { group: 'التصميم', items: 'Photoshop · Illustrator · Figma' },
+  { group: 'المونتاج والموشن', items: 'Premiere Pro · After Effects' },
+  { group: 'ثلاثي الأبعاد', items: 'Maya · ZBrush' },
+  { group: 'الذكاء الاصطناعي', items: 'توليد فيديو · هندسة أوامر · أفاتار وصوت' },
+  { group: 'غرف الأخبار', items: 'n8n · أتمتة النشر · تحقق من المصادر' },
+];
 ---
-<Base title="عني — عبدالحي علوان" description="السيرة المختصرة: خمسة عشر عامًا في التلفزيون والمنصات الرقمية، ومؤسس مدارات." path="/about/" noindex={true}>
-  <section class="stub">
+<Base title={title} description={description} path="/about/" enPath="/about/">
+  <section class="tool-hero">
     <div class="wrap">
-      <h1>عني</h1>
-      <p>الصفحة قيد البناء في المرحلة القادمة.</p>
-      <a class="btn btn--ghost" href="/">رجوع للرئيسية</a>
+      <p class="eyebrow">عني</p>
+      <h1>مدير فني، ومؤسس غرفة أخبار.</h1>
+      <p class="lede">
+        خمسة عشر عامًا في التلفزيون والمنصات الرقمية: من باكدجات القنوات وهوية الشاشة،
+        لحد بناء منصة إخبارية كاملة من الصفر.
+      </p>
     </div>
   </section>
+
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-quote">
+        <p>«الهوية مش لوجو. الهوية هي إن الخبر يفضل معروف من شكله وهو بيتنقل من الشاشة للموبايل.»</p>
+      </div>
+      <div class="about-text">
+        <p>
+          بدأت من الجرافيك والموشن، وبعدها مونتاج البرامج، لحد ما بقيت مدير فني لفريق الإبداع
+          في قناة الغد، أدير الشغل اليومي على السوشيال من الفكرة للتنفيذ.
+        </p>
+        <p>
+          في 2026 أسست <strong>مدارات</strong>، منصة إخبارية عربية مستقلة، وأديرها كرئيس تحرير:
+          التحرير، والتحقيقات، والهوية البصرية، وخط الإنتاج اللي بيشتغل بالذكاء الاصطناعي
+          تحت سيطرة تحريرية بشرية.
+        </p>
+        <p>
+          شغلي اليوم في نقطة التقاء ثلاث حاجات: الهوية البصرية، والموشن، والإنتاج المدعوم بالـAI —
+          للقنوات والشركات وغرف الأخبار.
+        </p>
+      </div>
+    </div>
+
+    <section class="section section--tight">
+      <div class="sec-head">
+        <h2 class="h2">المسار المهني</h2>
+      </div>
+      <ul class="timeline">
+        {timeline.map((item) => (
+          <li>
+            <span>{item.years}</span>
+            <div><b>{item.role}</b> — {item.org}</div>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section section--tight">
+      <div class="sec-head">
+        <h2 class="h2">الأدوات</h2>
+      </div>
+      <table class="meta-table">
+        <tbody>
+          {tools.map((row) => (
+            <tr>
+              <th>{row.group}</th>
+              <td>{row.items}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </div>
 </Base>

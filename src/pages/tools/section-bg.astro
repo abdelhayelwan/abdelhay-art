@@ -1,0 +1,329 @@
+---
+import Base from '../../layouts/Base.astro';
+import { sections, sizes } from '../../lib/sections';
+
+const title = 'خلفية بلون القسم — عبدالحي علوان';
+const description = 'أداة مجانية تحط صورتك على لون القسم من بالِت مدارات، بمقاس جاهز للنشر، وتنزّل الصورة PNG. كل حاجة بتشتغل جوه متصفحك.';
+---
+<Base title={title} description={description} path="/tools/section-bg/" enPath="/en/tools/section-bg/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">أداة ٤ من ٥ · صور</p>
+      <h1>خلفية بلون القسم، بمقاس جاهز للنشر.</h1>
+      <p class="lede">
+        تختار القسم من بالِت مدارات، والصورة تطلع على لونه بمقاس منشور جاهز — مربع، طولي، ستوري، أو لينك.
+        الصورة بتتعالج جوه المتصفح، ومش بتطلع من جهازك.
+      </p>
+      <div class="tool-badges">
+        <span>بتشتغل في المتصفح</span>
+        <span>مفيش رفع للسيرفر</span>
+        <span>٩ أقسام</span>
+        <span>٥ مقاسات</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-app" id="app">
+      <label class="drop" id="drop" for="file">
+        <strong>اختار صورة أو اسحبها هنا</strong>
+        <p>PNG بخلفية شفافة بيدي أحسن نتيجة — JPG كمان بيشتغل</p>
+        <input id="file" type="file" accept="image/*" />
+      </label>
+
+      <div id="stage" hidden>
+        <div class="sec-controls">
+          <div class="sec-block">
+            <span class="sec-label">القسم</span>
+            <div class="chips" id="chips">
+              {sections.map((section) => (
+                <button
+                  class="chip-btn"
+                  type="button"
+                  data-id={section.id}
+                  data-color={section.color}
+                  data-name={section.ar}
+                >
+                  <i style={`background:${section.color}`} aria-hidden="true"></i>
+                  {section.ar}
+                </button>
+              ))}
+            </div>
+          </div>
+          <div class="sec-row">
+            <label class="sec-block">
+              <span class="sec-label">المقاس</span>
+              <select id="size">
+                {sizes.map((size) => (
+                  <option value={size.id}>{size.ar}</option>
+                ))}
+              </select>
+            </label>
+            <label class="check">
+              <input type="checkbox" id="arcs" checked />
+              <span>أقواس للعمق</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="canvas-wrap">
+          <canvas id="canvas" width="1080" height="1080"></canvas>
+        </div>
+
+        <div class="tool-bar">
+          <a class="btn btn--primary" id="download" href="#" download="section.png" hidden>
+            نزّل الصورة
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+          </a>
+          <button class="btn btn--ghost" id="reset" type="button">صورة تانية</button>
+          <span class="status" id="status"></span>
+        </div>
+      </div>
+
+      <p class="hint">
+        أحسن نتيجة مع صورة متقصوصة من <a href="/tools/remove-background/" style="border-bottom:1px solid var(--line-strong)">أداة فصل الخلفية</a>.
+        لو رفعت صورة بخلفيتها، هتظهر زي ما هي على لون القسم.
+      </p>
+      <noscript><p class="hint">الأداة محتاجة JavaScript، لأن كل المعالجة بتحصل في المتصفح.</p></noscript>
+    </div>
+
+    <div class="tool-info">
+      <div>
+        <h2>ليه لون القسم؟</h2>
+        <p>
+          كل قسم في مدارات ليه لون ثابت، والقارئ بيعرف القسم من اللون قبل ما يقرأ الاسم.
+          الألوان اللي تحت هي نفسها المعتمدة في نظام الهوية، بما فيها تعديلات عمى الألوان
+          (عاجل وفن اتعدّلوا عشان مايتلخبطوش مع بعض).
+        </p>
+        <ul class="swatches">
+          {sections.map((section) => (
+            <li>
+              <i style={`background:${section.color}`} aria-hidden="true"></i>
+              <span>{section.ar}</span>
+              <code>{section.color}</code>
+            </li>
+          ))}
+        </ul>
+        <p style="margin-top:12px">
+          اللون لوحده مش كفاية: اسم القسم لازم يتكتب جنبه في التصميم، لأن فيه ألوان قريبة من بعض
+          للناس اللي عندها عمى ألوان.
+        </p>
+      </div>
+      <div>
+        <h2>المقاسات</h2>
+        <ul>
+          <li><strong>١٠٨٠×١٠٨٠</strong> — مربع، لإنستجرام وفيسبوك.</li>
+          <li><strong>١٠٨٠×١٣٥٠</strong> — طولي 4:5، أكبر مساحة في الفيد.</li>
+          <li><strong>١٠٨٠×١٩٢٠</strong> — ستوري وريلز.</li>
+          <li><strong>١٢٠٠×٦٣٠</strong> — صورة اللينك (OG) لما الصفحة تتشارك.</li>
+          <li><strong>١٩٢٠×١٠٨٠</strong> — عريض، للفيديو والشرائح.</li>
+        </ul>
+        <h2 style="margin-top:24px">نصايح سريعة</h2>
+        <p>
+          الصورة بتتحط على ٨٨٪ من العرض وبترتكز على تحت. لو القسم لونه غامق والصورة غامقة،
+          جرّب قسم أفتح أو استخدم صورة مقصوصة بحواف نضيفة. الحواف اللي فيها هالة فاتحة
+          بتوضّح على الألوان المشبعة.
+        </p>
+      </div>
+    </div>
+
+    <p class="credit">
+      الأداة بتشتغل بالكامل في المتصفح: الصورة بتتحول لكانفس، والملف بيتعمل في الذاكرة وينزل على جهازك.
+      مفيش طلب واحد فيه صورتك. الألوان من بالِت مدارات المعتمد، والكود مفتوح على
+      <a href="https://github.com/abdelhayelwan/abdelhay-art" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">github.com/abdelhayelwan/abdelhay-art</a>.
+    </p>
+  </div>
+
+  <style>
+    .sec-controls { display: grid; gap: 16px; margin-bottom: 16px; }
+    .sec-block { display: flex; flex-direction: column; gap: 7px; }
+    .sec-label { font-size: 12.5px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip-btn {
+      display: inline-flex; align-items: center; gap: 7px;
+      font-family: var(--body); font-size: 13px; font-weight: 600;
+      padding: 7px 13px; border: 1px solid var(--line-strong); border-radius: 100px;
+      background: var(--paper); color: var(--ink-soft); cursor: pointer;
+      transition: border-color .25s var(--ease), background .25s var(--ease), color .25s var(--ease);
+    }
+    .chip-btn:hover { border-color: var(--ink); }
+    .chip-btn[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+    .chip-btn i { width: 12px; height: 12px; border-radius: 50%; display: block; flex: 0 0 auto; box-shadow: inset 0 0 0 1px rgba(18,16,14,.18); }
+    .sec-row { display: flex; flex-wrap: wrap; gap: 18px; align-items: flex-end; }
+    .sec-row select {
+      font-family: var(--body); font-size: 14px; padding: 10px 12px;
+      border: 1px solid var(--line-strong); border-radius: 2px; background: var(--paper); color: var(--ink);
+      min-width: 220px;
+    }
+    .check { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--ink-soft); padding-bottom: 10px; }
+    .check input { width: 16px; height: 16px; accent-color: var(--accent); }
+    .canvas-wrap {
+      display: grid; place-items: center;
+      background: var(--paper); border: 1px solid var(--line); border-radius: 3px;
+      padding: 12px; max-width: 760px; margin-inline: auto;
+    }
+    .canvas-wrap canvas {
+      display: block; max-width: 100%; max-height: 60vh; width: auto; height: auto;
+      box-shadow: 0 1px 3px rgba(18,16,14,.14);
+    }
+    .swatches { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 18px; margin-top: 16px; list-style: none; padding: 0; }
+    .swatches li { display: flex; align-items: center; gap: 9px; font-size: 13.5px; }
+    .swatches i { width: 14px; height: 14px; border-radius: 2px; flex: 0 0 auto; }
+    .swatches code { margin-inline-start: auto; font-size: 12px; color: var(--muted); font-family: ui-monospace, monospace; }
+    @media (max-width: 640px) { .swatches { grid-template-columns: 1fr; } }
+  </style>
+
+  <script>
+    import { sections, sizes } from '../../lib/sections';
+
+    const drop = document.getElementById('drop') as HTMLLabelElement;
+    const input = document.getElementById('file') as HTMLInputElement;
+    const app = document.getElementById('app') as HTMLElement;
+    const stage = document.getElementById('stage') as HTMLElement;
+    const chips = document.getElementById('chips') as HTMLElement;
+    const sizeSelect = document.getElementById('size') as HTMLSelectElement;
+    const arcs = document.getElementById('arcs') as HTMLInputElement;
+    const canvas = document.getElementById('canvas') as HTMLCanvasElement;
+    const download = document.getElementById('download') as HTMLAnchorElement;
+    const reset = document.getElementById('reset') as HTMLButtonElement;
+    const statusEl = document.getElementById('status') as HTMLElement;
+    const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
+
+    let image: HTMLImageElement | null = null;
+    let imageName = 'image';
+    let section = sections[0];
+    let url: string | null = null;
+
+    const setStatus = (text: string, isError = false) => {
+      statusEl.textContent = text;
+      statusEl.classList.toggle('is-error', isError);
+    };
+
+    function paint() {
+      const size = sizes.find((s) => s.id === sizeSelect.value) ?? sizes[0];
+      canvas.width = size.w;
+      canvas.height = size.h;
+      const w = size.w;
+      const h = size.h;
+
+      ctx.fillStyle = section.color;
+      ctx.fillRect(0, 0, w, h);
+
+      const linear = ctx.createLinearGradient(0, 0, w, h);
+      linear.addColorStop(0, 'rgba(255,255,255,0.16)');
+      linear.addColorStop(0.5, 'rgba(255,255,255,0.02)');
+      linear.addColorStop(1, 'rgba(0,0,0,0.22)');
+      ctx.fillStyle = linear;
+      ctx.fillRect(0, 0, w, h);
+
+      const radial = ctx.createRadialGradient(w * 0.3, h * 0.2, 0, w * 0.3, h * 0.2, Math.max(w, h) * 0.8);
+      radial.addColorStop(0, 'rgba(255,255,255,0.10)');
+      radial.addColorStop(1, 'rgba(0,0,0,0.10)');
+      ctx.fillStyle = radial;
+      ctx.fillRect(0, 0, w, h);
+
+      if (arcs.checked) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255,255,255,0.10)';
+        ctx.lineWidth = Math.max(2, w * 0.004);
+        for (let i = 1; i <= 3; i++) {
+          ctx.beginPath();
+          ctx.arc(w * 0.02, h * 1.02, w * (0.55 + i * 0.22), -Math.PI / 2, 0);
+          ctx.stroke();
+        }
+        ctx.strokeStyle = 'rgba(0,0,0,0.08)';
+        for (let i = 1; i <= 2; i++) {
+          ctx.beginPath();
+          ctx.arc(w * 0.98, -h * 0.05, w * (0.35 + i * 0.2), 0, Math.PI / 2);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
+
+      if (image) {
+        const maxW = w * 0.88;
+        const maxH = h * 0.92;
+        const scale = Math.min(maxW / image.naturalWidth, maxH / image.naturalHeight);
+        const dw = image.naturalWidth * scale;
+        const dh = image.naturalHeight * scale;
+        ctx.imageSmoothingQuality = 'high';
+        ctx.drawImage(image, (w - dw) / 2, h - dh - h * 0.03, dw, dh);
+      }
+
+      setStatus(`القسم: ${section.ar} — ${section.color} · ${w}×${h}`);
+
+      if (url) URL.revokeObjectURL(url);
+      canvas.toBlob((blob) => {
+        if (!blob) return;
+        url = URL.createObjectURL(blob);
+        download.href = url;
+        download.download = `${imageName}-${section.id}-${w}x${h}.png`;
+        download.hidden = false;
+      }, 'image/png');
+    }
+
+    function selectSection(id: string) {
+      const found = sections.find((s) => s.id === id);
+      if (!found) return;
+      section = found;
+      chips.querySelectorAll<HTMLButtonElement>('.chip-btn').forEach((chip) => {
+        chip.setAttribute('aria-pressed', String(chip.dataset.id === id));
+      });
+      paint();
+    }
+
+    chips.addEventListener('click', (event) => {
+      const chip = (event.target as HTMLElement).closest<HTMLButtonElement>('.chip-btn');
+      if (chip?.dataset.id) selectSection(chip.dataset.id);
+    });
+
+    sizeSelect.addEventListener('change', () => { if (image) paint(); });
+    arcs.addEventListener('change', () => { if (image) paint(); });
+
+    function handleFile(file: File) {
+      if (!file || !file.type.startsWith('image/')) return;
+      const img = new Image();
+      img.onload = () => {
+        image = img;
+        imageName = (file.name || 'image').replace(/\.[^.]+$/, '');
+        app.classList.add('has-result');
+        stage.hidden = false;
+        selectSection(section.id);
+      };
+      img.onerror = () => setStatus('مش عارفين نقرا الصورة دي. جرّب JPG أو PNG.', true);
+      img.src = URL.createObjectURL(file);
+    }
+
+    input.addEventListener('change', () => {
+      const file = input.files?.[0];
+      if (file) handleFile(file);
+    });
+
+    ['dragenter', 'dragover'].forEach((type) =>
+      drop.addEventListener(type, (event) => {
+        event.preventDefault();
+        drop.classList.add('is-over');
+      })
+    );
+    ['dragleave', 'drop'].forEach((type) =>
+      drop.addEventListener(type, (event) => {
+        event.preventDefault();
+        drop.classList.remove('is-over');
+      })
+    );
+    drop.addEventListener('drop', (event) => {
+      const file = (event as DragEvent).dataTransfer?.files?.[0];
+      if (file) handleFile(file);
+    });
+
+    reset.addEventListener('click', () => {
+      image = null;
+      app.classList.remove('has-result');
+      stage.hidden = true;
+      download.hidden = true;
+      setStatus('');
+      input.value = '';
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    });
+  </script>
+</Base>

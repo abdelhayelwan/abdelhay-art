@@ -1,0 +1,55 @@
+---
+
+const { locale = 'ar' } = Astro.props as { locale?: string };
+const visions = locale === 'en'
+  ? ['Normal vision', 'Deuteranopia', 'Protanopia']
+  : ['رؤية عادية', 'ديوتيرانوپيا', 'پروتانوپيا'];
+const labelBefore = locale === 'en' ? 'Before' : 'قبل';
+const labelAfter = locale === 'en' ? 'After' : 'بعد';
+const rows = [
+  {
+    label: labelBefore,
+    cells: [
+      { a: '#E4572E', b: '#C49A3A', de76: '48.3', de2000: '29.3', hex: true },
+      { a: '#A29128', b: '#B7A53E', de76: '7.6', de2000: '6.3' },
+      { a: '#7F7128', b: '#AD9A2E', de76: '21.9', de2000: '15.7' },
+    ],
+  },
+  {
+    label: labelAfter,
+    cells: [
+      { a: '#F22E18', b: '#E5B93C', de76: '71.8', de2000: '41.8', hex: true },
+      { a: '#9F8D00', b: '#D9C343', de76: '20.2', de2000: '15.9' },
+      { a: '#70630F', b: '#CFB728', de76: '40.6', de2000: '30.2' },
+    ],
+  },
+];
+
+---
+<div class="cb-wrap">
+  <table class="cb-table">
+    <thead>
+      <tr>
+        <th scope="col"></th>
+        {visions.map((v) => <th scope="col">{v}</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {rows.map((r) => (
+        <tr>
+          <th scope="row">{r.label}</th>
+          {r.cells.map((c) => (
+            <td>
+              <span class="cb-pair">
+                <i class="cb-chip" style={`background:${c.a}`}></i>
+                <i class="cb-chip" style={`background:${c.b}`}></i>
+              </span>
+              {c.hex && <span class="cb-hex"><bdi dir="ltr">{c.a} · {c.b}</bdi></span>}
+              <span class="cb-de"><bdi dir="ltr">ΔE76 {c.de76} · ΔE2000 {c.de2000}</bdi></span>
+            </td>
+          ))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,294 @@
+---
+import { Image } from 'astro:assets';
+import BaseEn from '../../../../layouts/BaseEn.astro';
+import newsRed from '../../../../assets/img/alghad-social/news-red.webp';
+import investigation from '../../../../assets/img/alghad-social/investigation.webp';
+import program from '../../../../assets/img/alghad-social/program.webp';
+import featureCoffee from '../../../../assets/img/alghad-social/feature-coffee.webp';
+import reelMonir from '../../../../assets/img/alghad-social/reel-monir.webp';
+import specHead from '../../../../assets/img/alghad-social/spec-head.webp';
+import specBody from '../../../../assets/img/alghad-social/spec-body.webp';
+import specNum from '../../../../assets/img/alghad-social/spec-num.webp';
+
+const title = 'The Al Ghad system: measurements and rules — Abdelhay Elwan';
+const description = 'Measurements taken from published Al Ghad TV cards: grid and margins, logo position, type scale, colour codes and contrast, and the rules that repeat.';
+
+const meta = [
+  ['Base size', '1080 × 1440 px'],
+  ['Files measured', '5 cards + 1 reel cover'],
+  ['Measured', 'December 2026'],
+];
+
+const measurements = [
+  ['Canvas', '1080 × 1440 px', '3:4', 'Five published cards; the size is the same in all five'],
+  ['Logo: width', '171 px', '15.8% of width', 'Logo cut out of all five cards; identical box every time'],
+  ['Logo: height', '60 px', '4.2% of height', 'Same source'],
+  ['Logo: from the right edge', '125 px', '11.6% of width', 'Card edge to the last logo pixel'],
+  ['Logo: from the bottom edge', '68 px', '4.7% of height', 'Last logo pixel to the end of the card'],
+  ['Footer strip', 'y 1312 – 1371', '60 px tall', 'Same band as the logo: social icons on the left'],
+  ['Headline (breaking)', '146 px ink height', '10.1% of height', 'The two breaking-news cards, measured on the white ink itself'],
+  ['Body line pitch', '100 px from line start to line start', '6.9% of height', 'Three consecutive lines on the first card'],
+  ['Body ink height', '69 – 72 px', '4.8% – 5%', 'The same three lines'],
+  ['Widest body line measured', '881 px', '81.6% of width', 'Second card: from 96 to 977'],
+  ['Narrowest side margin measured', '96 px', '8.9% of width', 'Second card. The margin moves with line length; the minimum holds'],
+];
+
+const colors = [
+  { hex: '#B61402', name: 'Breaking red', use: 'The "breaking" block and breaking cards', contrast: '6.8 : 1', note: 'Exactly the same value on the first and second breaking card. Not an estimate.' },
+  { hex: '#060D1C', name: 'Deep navy', use: 'Base of the dark cards and text backing', contrast: '19.4 : 1', note: 'Measured from the dark area of the investigation card.' },
+  { hex: '#FFFFFF', name: 'White', use: 'Headline, body and logo', contrast: '—', note: 'The value everything else is measured against.' },
+];
+
+const rules = [
+  { t: 'The logo does not move', b: 'The same box (784, 1312) and the same 171×60 size across all five files. It is the most repeated number in the system.' },
+  { t: 'A footer strip closes the card', b: 'Social icons and @alghadtv on the left, the logo on the right, on the same band (1312 – 1371).' },
+  { t: 'The headline is centred', b: 'The breaking headline centres at 531 against a card centre of 540: nine pixels off, so the centring is deliberate, not accidental.' },
+  { t: 'Body copy runs on a 100 rhythm', b: 'Lines start every 100 px. That is what makes cards of different lengths look like one family.' },
+  { t: 'A colour per story type', b: 'Red for breaking, navy for investigations and files. The colour names the story type before you read the word.' },
+];
+
+const docs = [
+  'The typeface file itself is not available. The numbers above come from the ink drawn in the designs, not from a font file, so they are in pixels, not points.',
+  'A full alphabet specimen needs the font file to be shown properly. What is on this page are letterforms cut out of published designs.',
+  'The original size of the reel covers: the cover we have is 360×640 (9:16) and the original is probably larger. Undocumented.',
+  "The typeface designer or foundry: not named, at Abdelhay's request.",
+];
+---
+
+<BaseEn title={title} description={description} path="/work/alghad-identity/system/">
+  <article class="case">
+    <header class="case-head">
+      <div class="wrap">
+        <p class="eyebrow">Al Ghad identity · The system</p>
+        <h1 class="case-title">The system: what never changes on a card</h1>
+        <p class="case-lede">
+          Every number on this page was measured from a file that was actually published, and each one names
+          the file it came from. Anything the design does not show is marked undocumented. Nothing here is
+          estimated or approximate.
+        </p>
+        <dl class="case-meta">
+          {meta.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <section class="case-sec">
+        <p class="case-kicker">The grid</p>
+        <h2>Size and margins, drawn on the card itself</h2>
+        <p class="sys-p">
+          These lines are not an illustration drawn by eye: they are positions measured in pixels on the card
+          and drawn at 1:1 over the image. The card below is one of the breaking-news cards published on Al Ghad's account.
+        </p>
+
+        <figure class="sys-fig">
+          <div class="sys-canvas">
+            <Image src={newsRed} alt="An Al Ghad breaking-news card with the measurement grid drawn over it" widths={[540, 810, 1080]} sizes="(max-width: 900px) 100vw, 760px" loading="eager" />
+            <svg class="sys-svg" viewBox="0 0 1080 1440" preserveAspectRatio="none" aria-hidden="true">
+              <rect x="96" y="0" width="881" height="1440" class="g-col" />
+              <line x1="96" y1="0" x2="96" y2="1440" class="g-line" />
+              <line x1="977" y1="0" x2="977" y2="1440" class="g-line" />
+              <rect x="784" y="1312" width="171" height="60" class="g-logo" />
+              <line x1="0" y1="1312" x2="1080" y2="1312" class="g-line g-line--accent" />
+              <line x1="0" y1="1371" x2="1080" y2="1371" class="g-line g-line--accent" />
+              <rect x="334" y="701" width="396" height="145" class="g-head" />
+              <line x1="0" y1="901" x2="1080" y2="901" class="g-line g-line--dash" />
+              <line x1="0" y1="1001" x2="1080" y2="1001" class="g-line g-line--dash" />
+              <line x1="0" y1="1101" x2="1080" y2="1101" class="g-line g-line--dash" />
+            </svg>
+          </div>
+          <figcaption>
+            Green: the widest body line measured, 881 px across, 96 px from one edge and 103 px from the other.
+            Orange: the 171×60 logo box and the footer band. Dashed white: where each body line starts, every 100 px.
+            <span class="fig-credit">Card from @alghadtv on Instagram, rights Al Ghad TV. Measured on the original 1080×1440 file.</span>
+          </figcaption>
+        </figure>
+
+        <div class="sys-table-wrap">
+          <table class="sys-table">
+            <thead>
+              <tr><th>Measurement</th><th>Value</th><th>Ratio</th><th>Measured from</th></tr>
+            </thead>
+            <tbody>
+              {measurements.map(([a, b, c, d]) => (
+                <tr><td>{a}</td><td class="num">{b}</td><td class="num">{c}</td><td class="src">{d}</td></tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">Repetition</p>
+        <h2>Five rules that repeat in every file</h2>
+        <div class="sys-rules">
+          {rules.map((r, i) => (
+            <div class="sys-rule">
+              <span class="sys-n">{i + 1}</span>
+              <div>
+                <h3>{r.t}</h3>
+                <p>{r.b}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">Colour</p>
+        <h2>Colour codes and their contrast</h2>
+        <p class="sys-p">
+          These codes are sampled from the pixels of the files themselves, and the contrast is calculated on
+          those values with the WCAG formula. No code here comes from a brand guide or from memory.
+        </p>
+        <div class="sys-swatches">
+          {colors.map((c) => (
+            <div class="sys-swatch">
+              <span class="chip" style={`background:${c.hex}`} />
+              <div class="sw-body">
+                <code class="sw-hex">{c.hex}</code>
+                <strong>{c.name}</strong>
+                <span class="sw-use">{c.use}</span>
+                <span class="sw-cr">Contrast with white: {c.contrast}</span>
+                <span class="sw-note">{c.note}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">Typography</p>
+        <h2>A typeface made for the channel, shown from the published work</h2>
+        <p class="sys-p">
+          The Al Ghad identity is built on a custom typeface made for the channel, and it is the typeface
+          visible in the published cards and covers.
+        </p>
+        <dl class="sys-meta">
+          <div><dt>Role</dt><dd>Commissioned a custom typeface for the channel and art-directed its execution with an external type foundry</dd></div>
+          <div><dt>Typeface designer</dt><dd>External type foundry — commissioned, art-directed by Abdelhay</dd></div>
+        </dl>
+
+        <div class="sys-specimen">
+          <figure class="sp-row">
+            <div class="sp-crop"><Image src={specHead} alt="The word for breaking news set in the Al Ghad identity typeface" widths={[435, 870]} sizes="(max-width: 900px) 100vw, 560px" /></div>
+            <figcaption><span class="sp-label">Headline</span> 146 px ink height on a 1080×1440 canvas</figcaption>
+          </figure>
+          <figure class="sp-row">
+            <div class="sp-crop"><Image src={specBody} alt="Three lines of body copy from an Al Ghad card" widths={[850, 1200]} sizes="(max-width: 900px) 100vw, 700px" /></div>
+            <figcaption><span class="sp-label">Body</span> 69 – 72 px ink height · 100 px line pitch</figcaption>
+          </figure>
+          <figure class="sp-row">
+            <div class="sp-crop"><Image src={specNum} alt="Latin numerals in an Al Ghad card" widths={[595, 900]} sizes="(max-width: 900px) 100vw, 560px" /></div>
+            <figcaption><span class="sp-label">Numerals</span> Latin numerals in the published design, with the unit beside them</figcaption>
+          </figure>
+        </div>
+
+        <p class="sys-note">
+          A full alphabet, letters and numerals on one line, needs the font file to be shown properly, and the
+          file is not available. What is above are letterforms cut out of published designs, not a type specimen.
+        </p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">Gallery</p>
+        <h2>Samples from the published work</h2>
+        <p class="sys-p">The same files the system was measured on, unedited.</p>
+        <div class="sys-gallery">
+          <figure>
+            <Image src={newsRed} alt="An Al Ghad breaking-news card" widths={[360, 540]} sizes="(max-width: 700px) 45vw, 240px" loading="lazy" />
+            <figcaption>Breaking card · 1080×1440</figcaption>
+          </figure>
+          <figure>
+            <Image src={investigation} alt="An Al Ghad investigation card" widths={[360, 540]} sizes="(max-width: 700px) 45vw, 240px" loading="lazy" />
+            <figcaption>Investigation card · navy</figcaption>
+          </figure>
+          <figure>
+            <Image src={featureCoffee} alt="An Al Ghad feature card" widths={[360, 540]} sizes="(max-width: 700px) 45vw, 240px" loading="lazy" />
+            <figcaption>Feature card</figcaption>
+          </figure>
+          <figure>
+            <Image src={program} alt="An Al Ghad programme card" widths={[360, 540]} sizes="(max-width: 700px) 45vw, 240px" loading="lazy" />
+            <figcaption>Programme card · with a time</figcaption>
+          </figure>
+          <figure>
+            <Image src={reelMonir} alt="An Al Ghad reel cover" widths={[360, 540]} sizes="(max-width: 700px) 45vw, 240px" loading="lazy" />
+            <figcaption>Reel cover · 9:16</figcaption>
+          </figure>
+        </div>
+        <p class="sys-note">All material from @alghadtv on Instagram, rights Al Ghad TV.</p>
+      </section>
+
+      <section class="case-sec case-sec--last">
+        <p class="case-kicker">Limits</p>
+        <h2>What is not documented</h2>
+        <ul class="sys-docs">
+          {docs.map((d) => <li>{d}</li>)}
+        </ul>
+        <p class="sys-note">
+          Any number that is not in the table above is not measured. You will not find "about" or "roughly" on this page.
+        </p>
+      </section>
+    </div>
+  </article>
+</BaseEn>
+
+<style>
+  .sys-p { color: var(--ink-soft); line-height: 1.9; max-width: 66ch; margin: 14px 0 22px; }
+  .sys-fig { margin: 26px 0 34px; }
+  .sys-canvas { position: relative; max-width: 620px; margin-inline: auto; background: #0b0b0c; }
+  .sys-canvas :global(img) { display: block; width: 100%; height: auto; }
+  .sys-svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sys-svg .g-col { fill: rgba(64, 196, 140, .10); }
+  .sys-svg .g-line { stroke: rgba(64, 196, 140, .95); stroke-width: 3; }
+  .sys-svg .g-line--accent { stroke: rgba(255, 138, 76, .95); stroke-width: 3; }
+  .sys-svg .g-line--dash { stroke: rgba(255, 255, 255, .8); stroke-width: 2; stroke-dasharray: 14 12; }
+  .sys-svg .g-logo { fill: none; stroke: rgba(255, 138, 76, .95); stroke-width: 3; }
+  .sys-svg .g-head { fill: none; stroke: rgba(255, 255, 255, .85); stroke-width: 2; stroke-dasharray: 10 10; }
+
+  .sys-table-wrap { overflow-x: auto; margin-top: 8px; }
+  .sys-table { width: 100%; border-collapse: collapse; font-size: 14.5px; min-width: 640px; }
+  .sys-table th, .sys-table td { text-align: start; padding: 11px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .sys-table th { font-size: 12px; font-weight: 700; color: var(--muted); border-bottom-color: var(--line-strong); }
+  .sys-table .num { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; }
+  .sys-table .src { color: var(--muted); font-size: 13.5px; }
+
+  .sys-rules { display: grid; gap: 18px; margin-top: 22px; }
+  .sys-rule { display: flex; gap: 16px; align-items: flex-start; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+  .sys-rule:last-child { border-bottom: 0; }
+  .sys-n { flex: 0 0 30px; height: 30px; border: 1px solid var(--line-strong); border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 700; }
+  .sys-rule h3 { font-family: var(--display); font-size: 17.5px; margin-bottom: 5px; }
+  .sys-rule p { color: var(--ink-soft); line-height: 1.8; font-size: 15px; }
+
+  .sys-swatches { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin-top: 22px; }
+  .sys-swatch { border: 1px solid var(--line); padding: 14px; display: flex; gap: 14px; align-items: flex-start; background: #fff; }
+  .sys-swatch .chip { flex: 0 0 54px; height: 54px; border: 1px solid var(--line); }
+  .sw-body { display: grid; gap: 3px; }
+  .sw-hex { font-size: 13px; letter-spacing: .04em; font-weight: 700; }
+  .sw-body strong { font-size: 14.5px; }
+  .sw-use, .sw-cr, .sw-note { font-size: 13px; color: var(--muted); line-height: 1.6; }
+
+  .sys-meta { display: grid; gap: 12px; margin: 20px 0 8px; }
+  .sys-meta div { display: grid; grid-template-columns: 150px 1fr; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .sys-meta dt { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+  .sys-meta dd { font-size: 15px; line-height: 1.7; }
+  .sys-meta .pending { color: var(--muted); font-style: italic; }
+
+  .sys-specimen { display: grid; gap: 22px; margin: 26px 0 14px; }
+  .sp-row { display: grid; gap: 8px; margin: 0; }
+  .sp-row figcaption { font-size: 13px; color: var(--muted); line-height: 1.7; }
+  .sp-label { font-size: 12px; font-weight: 700; color: var(--accent); display: block; }
+  .sp-crop { overflow: hidden; background: #12100e; border: 1px solid var(--line); }
+  .sp-crop :global(img) { display: block; width: 100%; height: auto; }
+
+  .sys-note { font-size: 13.5px; color: var(--muted); line-height: 1.85; max-width: 66ch; margin-top: 18px; }
+  .sys-docs { display: grid; gap: 12px; margin: 18px 0 0; padding-inline-start: 20px; }
+  .sys-docs li { color: var(--ink-soft); line-height: 1.85; font-size: 15px; }
+
+  .sys-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-top: 22px; align-items: end; }
+  .sys-gallery figure { margin: 0; }
+  .sys-gallery :global(img) { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
+  .sys-gallery figcaption { font-size: 12.5px; color: var(--muted); margin-top: 7px; }
+</style>

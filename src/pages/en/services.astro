@@ -1,0 +1,30 @@
+---
+import BaseEn from '../../layouts/BaseEn.astro';
+import { servicesEn } from '../../data/en';
+const title = 'Services — Abdelhay Elwan';
+const description = 'Visual identity, art direction, motion graphics, reels and AI content, for channels, companies and newsrooms.';
+---
+<BaseEn title={title} description={description} path="/services/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">Services</p>
+      <h1>What I do for channels, companies and newsrooms.</h1>
+      <p class="lede">From building an identity from scratch, to running a full AI production line under human editorial control.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="services-list">
+      {servicesEn.map((service, i) => (
+        <article class="service">
+          <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
+          <div><h3>{service.title}</h3><p>{service.body}</p></div>
+        </article>
+      ))}
+    </div>
+    <div class="services-cta">
+      <a class="btn btn--primary" href="/en/contact/">Hire me</a>
+      <p>No prices on the site; every project is scoped individually.</p>
+    </div>
+  </div>
+</BaseEn>

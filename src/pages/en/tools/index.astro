@@ -1,0 +1,48 @@
+---
+import BaseEn from '../../../layouts/BaseEn.astro';
+import { toolsEn, imageServices } from '../../../data/en';
+const title = 'Tools — Abdelhay Elwan';
+const description = 'Five free tools for journalists and content makers: background removal, section-colour backgrounds, IPTC metadata, image metadata check, and site blocking check — all running in the browser.';
+---
+<BaseEn title={title} description={description} path="/tools/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">Tools</p>
+      <h1>Tools that run in the browser and ask nothing of you.</h1>
+      <p class="lede">Five tools I built for my own work: three for images, one for verification, one for the internet. No sign-up, no tracking, and your images never leave your device.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="work-grid" style="margin-top:8px">
+      {toolsEn.map((tool) => (
+        <a class="card card--half" href={tool.href} data-reveal style="grid-column:span 4">
+          <div class="card-body" style="flex-direction:column;gap:10px;padding:clamp(20px,2.4vw,30px);border:1px solid var(--line);border-radius:3px;min-height:220px">
+            <span class="eyebrow" style="margin-bottom:4px">{tool.tag}</span>
+            <h2 class="card-title" style="font-size:clamp(19px,2vw,24px)">{tool.title}</h2>
+            <p style="color:var(--ink-soft);font-size:14.5px;line-height:1.8">{tool.body}</p>
+            <span class="sec-link" style="margin-top:auto">Open the tool</span>
+          </div>
+        </a>
+      ))}
+    </div>
+    <p class="credit">The tools run entirely in the browser: nothing is uploaded, nothing is stored, and there is no sign-up.</p>
+
+    <section class="section section--tight">
+      <div class="sec-head"><h2 class="h2">Image services for newsrooms and designers</h2></div>
+      <p class="lede" style="margin-bottom:24px">The same work the tools do, ready to publish: the image comes out right, attributed, and findable in the archive.</p>
+      <div class="services-list">
+        {imageServices.map((service, i) => (
+          <article class="service">
+            <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
+            <div><h3>{service.title}</h3><p>{service.body}</p></div>
+          </article>
+        ))}
+      </div>
+      <div class="services-cta">
+        <a class="btn btn--ghost" href="/en/contact/">Ask for it</a>
+        <p>No prices on the site; scoped by volume.</p>
+      </div>
+    </section>
+  </div>
+</BaseEn>

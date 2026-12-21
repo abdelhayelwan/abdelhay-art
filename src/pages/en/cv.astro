@@ -1,0 +1,52 @@
+---
+import BaseEn from '../../layouts/BaseEn.astro';
+import { timelineEn, cvSkillsEn, en } from '../../data/en';
+const title = 'CV — Abdelhay Elwan';
+const description = 'CV: art director and creative director with more than 15 years of experience; founder and editor-in-chief of Madarat.';
+---
+<BaseEn title={title} description={description} path="/cv/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">CV</p>
+      <h1>Abdelhay Mohamed Elwan</h1>
+      <p class="lede">Art director and creative director · Founder and editor-in-chief, Madarat · Giza, Egypt.</p>
+      <div class="hero-actions" style="margin-top:26px">
+        <a class="btn btn--primary" href="/Abdelhay_Elwan_CV_English.pdf" download>Download CV (PDF)</a>
+        <a class="btn btn--ghost" href="/en/contact/">Contact</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <section class="section section--tight">
+      <div class="sec-head"><h2 class="h2">Experience</h2></div>
+      <ul class="timeline">
+        {timelineEn.map((item) => (
+          <li><span>{item.years}</span><div><b>{item.role}</b> — {item.org}</div></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section section--tight">
+      <div class="sec-head"><h2 class="h2">Skills</h2></div>
+      <table class="meta-table">
+        <tbody>
+          {cvSkillsEn.map((row) => (<tr><th>{row.group}</th><td>{row.items}</td></tr>))}
+        </tbody>
+      </table>
+    </section>
+
+    <section class="section section--tight">
+      <div class="sec-head"><h2 class="h2">Links</h2></div>
+      <table class="meta-table">
+        <tbody>
+          <tr><th>Email</th><td><a href={`mailto:${en.email}`}>{en.email}</a></td></tr>
+          <tr><th>Phone</th><td><a href={`tel:${en.phoneHref}`}><bdi dir="ltr">{en.phoneDisplay}</bdi></a></td></tr>
+          {en.socials.map((social) => (
+            <tr><th>{social.label}</th><td><a href={social.href} target="_blank" rel="noopener"><bdi dir="ltr">{social.handle}</bdi></a></td></tr>
+          ))}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</BaseEn>

@@ -1,0 +1,53 @@
+---
+import BaseEn from '../../layouts/BaseEn.astro';
+import { timelineEn } from '../../data/en';
+const title = 'About — Abdelhay Elwan';
+const description = 'Art director and creative director with more than 15 years in television and digital platforms; founder and editor-in-chief of Madarat.';
+const tools = [
+  { group: 'Design', items: 'Photoshop · Illustrator · Figma' },
+  { group: 'Editing & motion', items: 'Premiere Pro · After Effects' },
+  { group: '3D', items: 'Maya · ZBrush' },
+  { group: 'AI', items: 'Video generation · prompt engineering · avatars and voice' },
+  { group: 'Newsroom', items: 'n8n · publishing automation · source verification' },
+];
+---
+<BaseEn title={title} description={description} path="/about/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">About</p>
+      <h1>An art director who also runs a newsroom.</h1>
+      <p class="lede">Fifteen years in television and digital platforms, from channel packages to a full news platform built from scratch.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-quote">
+        <p>"Identity is not a logo. Identity is that a story is still recognisable as yours when it moves from the screen to the phone."</p>
+      </div>
+      <div class="about-text">
+        <p>I started in graphics and motion, then programme editing, until I became art director of the creative team at Al Ghad TV, running the daily social output from idea to delivery.</p>
+        <p>In 2026 I founded <strong>Madarat</strong>, an independent Arabic news platform, and run it as editor-in-chief: editorial, investigations, visual identity, and a production line built on AI under human editorial control.</p>
+        <p>My work today sits where visual identity, motion and AI production meet, for channels, companies and newsrooms.</p>
+      </div>
+    </div>
+
+    <section class="section section--tight">
+      <div class="sec-head"><h2 class="h2">Career</h2></div>
+      <ul class="timeline">
+        {timelineEn.map((item) => (
+          <li><span>{item.years}</span><div><b>{item.role}</b> — {item.org}</div></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="section section--tight">
+      <div class="sec-head"><h2 class="h2">Tools</h2></div>
+      <table class="meta-table">
+        <tbody>
+          {tools.map((row) => (<tr><th>{row.group}</th><td>{row.items}</td></tr>))}
+        </tbody>
+      </table>
+    </section>
+  </div>
+</BaseEn>

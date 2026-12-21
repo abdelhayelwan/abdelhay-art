@@ -1,12 +1,36 @@
 ---
 import Base from '../layouts/Base.astro';
+import { services } from '../data/site';
+
+const title = 'الخدمات — عبدالحي علوان';
+const description = 'هويات بصرية، إدارة فنية، موشن جرافيك، ريلز، ومحتوى بالذكاء الاصطناعي — للقنوات والشركات وغرف الأخبار.';
 ---
-<Base title="الخدمات — عبدالحي علوان" description="هويات بصرية، إدارة فنية، موشن جرافيك، ريلز، ومحتوى بالذكاء الاصطناعي." path="/services/" noindex={true}>
-  <section class="stub">
+<Base title={title} description={description} path="/services/" enPath="/services/">
+  <section class="tool-hero">
     <div class="wrap">
-      <h1>الخدمات</h1>
-      <p>الصفحة قيد البناء في المرحلة القادمة.</p>
-      <a class="btn btn--ghost" href="/">رجوع للرئيسية</a>
+      <p class="eyebrow">الخدمات</p>
+      <h1>اللي بعمله للقنوات والشركات وغرف الأخبار.</h1>
+      <p class="lede">
+        من بناء الهوية من الصفر، لحد تشغيل خط إنتاج كامل بالذكاء الاصطناعي تحت سيطرة تحريرية بشرية.
+      </p>
     </div>
   </section>
+
+  <div class="wrap">
+    <div class="services-list">
+      {services.map((service, i) => (
+        <article class="service">
+          <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3>{service.title}</h3>
+            <p>{service.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+    <div class="services-cta">
+      <a class="btn btn--primary" href="/contact/">اطلب شغل</a>
+      <p>مفيش أسعار على الموقع — كل مشروع بيتسعّر حسب نطاقه.</p>
+    </div>
+  </div>
 </Base>

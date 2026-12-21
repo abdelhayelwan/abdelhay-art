@@ -1,0 +1,38 @@
+---
+import BaseEn from '../../layouts/BaseEn.astro';
+import { en } from '../../data/en';
+const title = 'Contact — Abdelhay Elwan';
+const description = 'Work and jobs: contact@abdelhay.art — +20 100 033 0670 — Giza, Egypt.';
+---
+<BaseEn title={title} description={description} path="/contact/">
+  <section class="contact">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h2>Work, an idea, or a question? Send it.</h2>
+      <div class="contact-grid">
+        <div>
+          <a class="contact-mail" href={`mailto:${en.email}`}>{en.email}</a>
+          <div class="contact-list">
+            <a href={`tel:${en.phoneHref}`}><span>Phone</span><bdi dir="ltr">{en.phoneDisplay}</bdi></a>
+            <div><span>Location</span>{en.location}</div>
+          </div>
+          <div class="hero-actions" style="margin-top:30px">
+            <a class="btn" style="background:var(--accent);color:#fff" href={`mailto:${en.email}`}>Send an email</a>
+            <a class="btn" style="border-color:rgba(247,243,234,.4);color:var(--paper)" href="/en/cv/">CV</a>
+          </div>
+        </div>
+        <div>
+          <div class="contact-list">
+            {en.socials.map((social) => (
+              <a href={social.href} target="_blank" rel="noopener">
+                <span>{social.label}</span>
+                <bdi dir="ltr">{social.handle}</bdi>
+              </a>
+            ))}
+          </div>
+          <p class="credit" style="color:rgba(247,243,234,.55);margin-top:26px">For work, jobs and short consultations.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseEn>

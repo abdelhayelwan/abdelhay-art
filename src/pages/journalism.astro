@@ -8,7 +8,7 @@ const total = writing.reduce((n, g) => n + g.items.length, 0) - 1;
 const ar = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
 const filters = [{ id: 'all', label: 'الكل' }, ...writing.map((g) => ({ id: g.id, label: g.label }))];
 ---
-<Base title={title} description={description} path="/journalism/">
+<Base title={title} description={description} path="/journalism/" enPath="/journalism/">
   <section class="tool-hero">
     <div class="wrap">
       <p class="eyebrow">المسار الثاني</p>

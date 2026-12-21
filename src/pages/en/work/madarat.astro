@@ -1,0 +1,331 @@
+---
+import { Image } from 'astro:assets';
+import BaseEn from '../../../layouts/BaseEn.astro';
+import ReelFrames from '../../../components/ReelFrames.astro';
+import homeTop from '../../../assets/img/madarat/home-top.webp';
+import homeStrip from '../../../assets/img/madarat/home-strip.webp';
+import homeGrid from '../../../assets/img/madarat/home-grid.webp';
+import articleTop from '../../../assets/img/madarat/article-top.webp';
+import coverMunir from '../../../assets/img/madarat/reel-cover-munir.jpg';
+import frameQuote from '../../../assets/img/madarat/reel-frame-quote-tamer.webp';
+import framePost from '../../../assets/img/madarat/reel-frame-post-anbar.webp';
+import frameCover from '../../../assets/img/madarat/reel-frame-cover-anbar.webp';
+import frameCaptionNew from '../../../assets/img/madarat/reel-frame-caption-anbar.webp';
+import framePostCard from '../../../assets/img/madarat/reel-frame-postcard-anbar.webp';
+import ColourCheck from '../../../components/ColourCheck.astro';
+import coverTamer from '../../../assets/img/madarat/reel-cover-tamer.jpg';
+// import socialReels from '../../../assets/img/madarat/social-reels.webp';
+// import socialTelegram from '../../../assets/img/madarat/social-telegram.webp';
+
+const title = 'Madarat: a news platform built from zero — Abdelhay Elwan';
+const description = 'Case study: building the Madarat news platform — the design, the newsroom, the publishing line and how the work is found in search.';
+
+const meta = [
+  ['Role', 'Founder and editor-in-chief'],
+  ['Platform', 'Madarat — madarat.site'],
+  ['Period', 'From November 2026'],
+  ['Output', 'Platform design · newsroom · publishing line · archive'],
+];
+
+const built = [
+  {
+    t: 'The platform itself',
+    b: 'A complete Arabic news site: sections, a home page that turns over every hour, an article page, and search. The design sits on a quiet grid you can read from for a long time.',
+  },
+  {
+    t: 'The publishing line',
+    b: 'Every item enters with its source attached: an agency, an official site, or a statement. A translation is published with the original source named in the first line.',
+  },
+  {
+    t: 'The newsroom',
+    b: 'The editing rules are written down: what gets published, what needs a second confirmation, and how the headline is written before the editor is opened.',
+  },
+  {
+    t: 'Archive and search visibility',
+    b: 'Every item has a stable title, description and image, and the maps are generated automatically, so a story is found in search after publication, not a week later.',
+  },
+  {
+    t: 'The visual identity',
+    b: 'A colour palette per section, a fixed shape for the card and the article, a cover template that produces each reel cover, and one typeface that works for both headlines and body. The colour a story is published in is the colour behind its image.',
+  },
+];
+
+const articles = [
+  { href: 'https://madarat.site/news/article-mxfyni4n', t: 'A published piece on Madarat' },
+  { href: 'https://madarat.site/news/eisenkot-government-gaza-questions-2026-12-12', t: 'Questions for the Eisenkot government' },
+  { href: 'https://madarat.site/news/ooni-2018-list-what-remains-2026', t: 'The 2018 OONI list: what is left of it' },
+  { href: 'https://madarat.site/news/ooni-93-2018-mx399rmj', t: 'OONI measurements and blocking in Egypt' },
+  { href: 'https://madarat.site/news/digital-divide-fixed-internet-egypt', t: 'The digital divide and fixed internet' },
+  { href: 'https://madarat.site/news/instinct-mxnfx1r3', t: 'Six fact-checks published on Madarat' },
+];
+---
+<BaseEn title={title} description={description} path="/en/work/madarat/" enPath="/work/madarat/">
+  <article class="case">
+    <header class="case-head">
+      <div class="wrap">
+        <p class="eyebrow">Case study · Madarat · 2026</p>
+        <h1 class="case-title">Madarat: a news platform built from zero</h1>
+        <p class="case-lede">
+          Not a website design. A full news product: the editing decisions, the shape of an item, the publishing
+          line, and the archive. From an idea on paper to a published platform holding thousands of items and
+          running every day.
+        </p>
+        <dl class="case-meta">
+          {meta.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="case-hero case-hero--wide">
+        <Image src={homeTop} alt="The Madarat home page: a lead headline and news cards" widths={[720, 1080, 1200]} sizes="(max-width: 900px) 100vw, 1000px" loading="eager" />
+        <figcaption>
+          The home page: one lead headline, a list of items beside it, and section cards underneath.
+          <span class="fig-credit">Screenshot from madarat.site, 21 December 2026. Content rights belong to Madarat.</span>
+        </figcaption>
+      </figure>
+
+      <section class="case-sec">
+        <p class="case-kicker">The problem</p>
+        <h2>A new platform, and no time to learn the slow way</h2>
+        <div class="case-body">
+          <p>
+            A new platform starts with nothing: no audience, no archive, and no habit in the reader of opening the
+            site every day. To earn that habit it has to publish enough material every day, varied material, and
+            correct material.
+          </p>
+          <p>
+            The problem is not writing one story. The problem is the system that lets one story go out ten times a
+            day in the same shape and at the same standard, without someone checking every letter.
+          </p>
+          <p class="case-pull">
+            The question the platform is built on: what is the smallest set of rules that makes any item — breaking
+            news, a translation, an analysis — come out at the same standard, land in the same place, and be found
+            in search?
+          </p>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">1 · The identity, from scratch</p>
+        <h2>Five things, each one serving the next</h2>
+        <div class="case-split">
+          <figure class="case-fig">
+            <Image src={articleTop} alt="An article page on Madarat: headline, description, image and body" widths={[520, 760, 1080]} sizes="(max-width: 900px) 100vw, 520px" loading="lazy" />
+            <figcaption>
+              The article page: a large headline, a short description, an image with its source, and a body at a
+              comfortable reading width.
+              <span class="fig-credit">Screenshot from madarat.site.</span>
+            </figcaption>
+          </figure>
+          <ol class="case-list">
+            {built.map((s) => (
+              <li><h3>{s.t}</h3><p>{s.b}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">2 · The cover</p>
+        <h2>The cover is its own template, not a design per reel</h2>
+        <p class="case-body-p">The cover comes out of the same system: one template that generates every reel cover. A white first line, a second line in the section colour, the date in the section colour, and the section chevron, so covers stay one family whatever the story.</p>
+        <ReelFrames
+          frames={[
+            { src: frameCover, title: 'The cover template', alt: 'Cover of the Anbar al-Mawt reel on Madarat: the headline in white, the second line in a gold box, the date in gold and the arts chevron', cap: 'A white first line, a second line in a box in the section colour, the date in the section colour, and the arts chevron above.' },
+          ]}
+          note="Frame from the 21 December 2026 master, 1080×1920, with no edits made to it."
+        />
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">3 · The reel template</p>
+        <h2>The type inside the reel, and how it moves</h2>
+        <p class="case-body-p">What I built here is the template itself, end to end: the layout and layers, the headline lines, the two-line caption, and how each element enters, exits and holds. The caption sits in a black semi-transparent box and leaves to the right with a fade, the second line going first. The logo, footer and chevron are a fixed PNG layer whose position never changes, and one outro serves every reel on a transparent background.</p>
+        <ReelFrames
+          frames={[
+            { src: frameCaptionNew, title: 'Two-line caption', alt: 'Frame from the Anbar al-Mawt reel on Madarat: a two-line caption in a black semi-transparent box above the bottom bar', cap: 'Second 1.4: the caption sits in two lines in a black semi-transparent box, above the bottom bar.' },
+          ]}
+          note="Frame from the Anbar al-Mawt reel master (21 December 2026 master), 1080×1920, with no edits made to it."
+        />
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">4 · Quote and post inside the reel</p>
+        <h2>The quote and the post have a template and a motion, not a paste</h2>
+        <p class="case-body-p">The quote card and the post template (Instagram, Facebook or X) are part of the same build: each has its own shape, motion and position, and the post sits inside the reel rather than beside the video.</p>
+        <ReelFrames
+          frames={[
+            { src: frameQuote, title: 'The quote card', alt: 'Frame from the Tamer Hosny reel on Madarat: a quote card with a gold frame, Facebook icon, name and round photo', cap: 'Second 20: gold frame, Facebook icon, the quote, the name, and the round photo.' },
+            { src: framePostCard, title: 'The post card', alt: 'Frame from the Anbar al-Mawt reel on Madarat: an Instagram post card in a gold frame with the account name and text', cap: 'Second 35.5: the post card in a gold frame, Instagram icon, account name and text.' },
+            { src: framePost, title: 'Facebook or X post', alt: 'Frame from the 28 November version of the Anbar al-Mawt reel: a full Facebook post inside the reel with the caption below', cap: 'A full Facebook post inside the reel. This frame is from the 28 November version of the reel (second 40.6), not from the new master.' },
+          ]}
+          note="The cover, caption and post card come from the new master (21 December 2026). The Facebook post frame is from an older version, and the caption says so."
+        />
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">The platform at work</p>
+        <h2>The shape that repeats every day</h2>
+        <p class="case-body-p">
+          The home page is not just a list: one lead headline takes the space, a column of items sits beside it, and
+          section cards run underneath. The reader finds what matters in one look, without reading everything.
+        </p>
+        <div class="ext-list">
+          <div class="ext-row">
+            <div class="ext-text">
+              <p class="ext-label">Home page · the lead headline</p>
+              <p>One large headline in the middle, a two-line description under it, then the publication details. The decision here: never more than one lead headline.</p>
+            </div>
+            <figure class="ext-fig">
+              <Image src={homeStrip} alt="The Madarat home page strip: the lead headline and the items beside it" widths={[520, 900, 1200]} sizes="(max-width: 900px) 100vw, 56vw" loading="lazy" />
+            </figure>
+          </div>
+          <div class="ext-row">
+            <div class="ext-text">
+              <p class="ext-label">Sections · equal cards</p>
+              <p>Every item has the same card: section on top, headline, two-line description, and a date. What changes is the section and the colour, not the shape.</p>
+            </div>
+            <figure class="ext-fig">
+              <Image src={homeGrid} alt="The grid of item cards on Madarat" widths={[520, 900, 1200]} sizes="(max-width: 900px) 100vw, 56vw" loading="lazy" />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">The writing</p>
+        <h2>Pieces published under my name on the platform</h2>
+        <p class="case-body-p">
+          The platform is not only management: these are pieces I wrote and published myself, each with its source
+          named in the first line.
+        </p>
+        <ul class="case-list case-list--links">
+          {articles.map((a) => (
+            <li><h3><a href={a.href} target="_blank" rel="noopener">{a.t}</a></h3></li>
+          ))}
+        </ul>
+        <p class="case-note">The links open the piece on madarat.site.</p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">Distribution</p>
+        <h2>The story leaves the site for a different audience</h2>
+        <p class="case-body-p">
+          The platform is not only a website. Every item is published to Telegram, Facebook, Instagram and X, and
+          each channel has its own shape: a link and a short lead on Telegram, and a reel on social that drops
+          into the reel template I built. The same story, packaged differently for each audience.
+        </p>
+        <p class="case-body-p">
+          The channels: Telegram, Facebook, Instagram and X — all linked from the site footer, and every item is
+          distributed across them.
+        </p>
+        <div class="cover-row">
+          <figure>
+            <Image src={coverMunir} alt="Cover of the reel 'In the circle of the journey — farewell Mohamed Munir'" widths={[170, 340]} sizes="170px" loading="lazy" />
+            <figcaption>Mohamed Munir<br /><span>Instagram — 1,200 views<br />Published 21 December 2026</span></figcaption>
+          </figure>
+          <figure>
+            <Image src={coverTamer} alt="Cover of the reel 'Adam's tears in Kuwait' with Tamer" widths={[170, 340]} sizes="170px" loading="lazy" />
+            <figcaption>Tamer<br /><span>Instagram — 7,597 views<br />Published 19 December 2026</span></figcaption>
+          </figure>
+        </div>
+        <p class="case-note" style="margin-top:10px">Both covers are outputs of the cover template in the identity system, not a hand design per cover; the view counts were read from the platform's Instagram account on 21 December 2026.</p>
+        <p class="ext-label" style="margin-top:26px">The top reel on Facebook — the Bahaa Sultan reel</p>
+        <p class="dist-nums"><b>363K</b> views</p>
+        <p class="case-note">
+          Read on 21 December 2026, from a screenshot of the Reels tab on the platform's Facebook page. This is the
+          figure we can tie to one specific reel; the other Facebook figures are left out until each is matched to
+          its reel.
+        </p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">The result</p>
+        <h2>What now exists</h2>
+        <div class="case-body">
+          <p>
+            The platform is published and running, holding thousands of items (the counter on the home page read
+            6,075 on 21 December 2026). More important, the shape is now fixed: a new item arrives knowing where
+            it belongs on the page, and search finds it.
+          </p>
+          <p>
+            What I took from the work is to build the system before the content: with the rules written first, the
+            team grows without the shape falling apart, and the content stays the thing that changes.
+          </p>
+        </div>
+      <section class="case-sec">
+        <p class="case-kicker">Method</p>
+        <h2>The shape is built on measurement, and the colour is checked before it is picked</h2>
+        <div class="method">
+          <div class="method-item">
+            <h3>Geometric build</h3>
+            <p>
+              The identity is not freehand: a grid, margins, sizes and ratios, with a slot for every element.
+              The grid is set first, then the card, the cover and the reel are built on it, so anyone adding a new
+              story gets the same shape.
+            </p>
+          </div>
+          <div class="method-item">
+            <h3>Colour</h3>
+            <p>
+              Colours are chosen on colour theory and on the colour wheel, then checked: contrast against the
+              background, and distance between section colours under colour-vision simulation. That check changed
+              two colours in the section palette, Ajel and Fan; the old and new codes are under the table.
+            </p>
+            <ColourCheck locale="en" />
+            <p class="case-note">
+              The figures are computed here: Machado 2009 simulation at severity 1.0 for deuteranopia and
+              protanopia, and the distance between the two colours by CIE76 and CIEDE2000. Before the change the
+              two collapsed under deuteranopia (ΔE76 7.6); after it they sit at 20.2.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec case-sec--last">
+        <p class="case-kicker">5 · Handoff</p>
+        <h2>What is delivered is a working system on Premiere, not designs</h2>
+        <p class="case-body-p">The template is built in After Effects and delivered as a MOGRT on Premiere, so anyone on the team changes the text and the image and exports the reel with the same layout and motion.</p>
+        <ul class="case-list">
+          <li>Built in: After Effects</li>
+          <li>Delivered as: a MOGRT on Premiere</li>
+          <li>The team changes: text and image</li>
+          <li>Never changes: layout, motion, size, outro</li>
+        </ul>
+      </section>
+        <div class="case-nav">
+          <a class="btn btn--ghost" href="/en/design/">All work</a>
+          <a class="btn btn--primary" href="https://madarat.site/" target="_blank" rel="noopener">Open Madarat</a>
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseEn>
+
+<style>
+  .case-hero--wide { max-width: 100%; }
+  .case-list--links { gap: 10px; }
+  .case-list--links h3 { font-size: 16px; }
+  .case-list--links a { text-decoration: underline; text-underline-offset: 3px; }
+
+  .dist-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 26px; }
+  .dist-card { border: 1px solid var(--line); border-radius: 12px; padding: 18px 18px 20px; display: flex; flex-direction: column; gap: 4px; background: var(--paper); }
+  .dist-name { font-size: 12.5px; font-weight: 700; letter-spacing: .04em; color: var(--muted); }
+  .dist-card strong { font-size: 30px; line-height: 1.1; font-weight: 600; }
+  .dist-unit { font-size: 13px; color: var(--ink-soft); }
+  @media (max-width: 700px) { .dist-grid { grid-template-columns: 1fr; } }
+
+  .dist-nums { font-size: 20px; line-height: 1.7; letter-spacing: .01em; margin: 8px 0 0; }
+  .dist-table th, .dist-table td { text-align: start; padding: 10px 12px; border-bottom: 1px solid var(--line); font-size: 14px; }
+  .dist-table td:last-child { font-weight: 600; }
+
+  .cover-row { display: flex; gap: 16px; align-items: flex-start; margin: 22px 0 6px; }
+  .cover-row figure { margin: 0; width: 170px; }
+  .cover-row figure :global(img) { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+  .cover-row figcaption { font-size: 13px; line-height: 1.6; margin-top: 8px; color: var(--ink-soft); }
+  .cover-row figcaption span { color: var(--muted); font-size: 12.5px; }
+  @media (max-width: 520px) { .cover-row figure { width: 45%; } }
+</style>

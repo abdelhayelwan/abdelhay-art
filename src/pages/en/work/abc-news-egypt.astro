@@ -1,0 +1,267 @@
+---
+import { Image } from 'astro:assets';
+import BaseEn from '../../../layouts/BaseEn.astro';
+import ReelFrames from '../../../components/ReelFrames.astro';
+import card01 from '../../../assets/img/abc/card-01.webp';
+import card02 from '../../../assets/img/abc/card-02.webp';
+import card03 from '../../../assets/img/abc/card-03.webp';
+import card04 from '../../../assets/img/abc/card-04.webp';
+import card05 from '../../../assets/img/abc/card-05.webp';
+import card06 from '../../../assets/img/abc/card-06.webp';
+import card07 from '../../../assets/img/abc/card-07.webp';
+import card08 from '../../../assets/img/abc/card-08.webp';
+import reelHealth from '../../../assets/img/abc-healthcare.webp';
+import reelHeat from '../../../assets/img/abc-heat-explainer.webp';
+import reelBallon from '../../../assets/img/abc-ballon-dor.webp';
+
+const title = 'ABC News Egypt: one identity across every story — Abdelhay Elwan';
+const description = 'Case study: building the visual identity of ABC News Egypt and applying it to reel covers, cards and daily news.';
+
+const meta = [
+  ['Role', 'Built the platform identity and applied it on social'],
+  ['Typeface', 'Greta Arabic — TPTQ Arabic'],
+  ['Client', 'ABC News Egypt'],
+  ['Period', '2025'],
+  ['Output', 'Platform identity · reel covers · news cards · motion'],
+];
+
+const system = [
+  { t: 'The logo holds one corner', b: 'Top left in every file, in exactly the same box: 178 × 84 px at 1080×1920. You know a cover is ABC before you read a word.' },
+  { t: 'Two lines, never more', b: 'An orange line above and a white line below. The orange carries the idea, the white carries the detail. Same size every time; only the words change.' },
+  { t: 'Orange is the signal', b: 'One colour separates the headline from the photograph: #FF8813. It does not change from story to story, and it closes on the play button under the headline.' },
+  { t: 'The play button sits centred', b: '192 × 70 px, centred: its centre lands at 537 against the cover centre of 540. The same shape in every file I measured.' },
+  { t: 'The photo is the background', b: 'No flat colour behind anything. The photograph fills the cover, with a light dark gradient over it to keep the words readable. That is how every cover differs and all of them still read as one family.' },
+  { t: 'The account bar closes it', b: 'A row of social icons and @ABCNewsEgypt at the end of the cover. That bar pins the source and stops the cover looking cut out of context.' },
+];
+
+const grid = [
+  { img: card02, cat: 'Politics', cap: 'The Iraqi prime minister arriving at Jurf al-Sakhar' },
+  { img: card03, cat: 'Politics', cap: 'Comment on a scene people did not believe' },
+  { img: card04, cat: 'Society', cap: 'A courtroom fight inside the hall' },
+  { img: card05, cat: 'Explainer', cap: 'Dubai to the flying transit network' },
+  { img: card06, cat: 'Society', cap: 'Your child is not responsible for your happiness' },
+  { img: card07, cat: 'Society', cap: 'Marriage is a partnership, not a one-way service' },
+  { img: card08, cat: 'Society', cap: 'A child on top of a moving train' },
+  { img: card01, cat: 'Health', cap: 'How a male and a female doctor are treated in Egypt' },
+];
+
+const reels = [
+  { img: reelHealth, cap: 'Health reel · 9:16' },
+  { img: reelHeat, cap: 'Explainer reel · 9:16' },
+  { img: reelBallon, cap: 'Sport reel · 9:16' },
+];
+---
+<BaseEn title={title} description={description} path="/en/work/abc-news-egypt/" enPath="/work/abc-news-egypt/">
+  <article class="case">
+    <header class="case-head">
+      <div class="wrap">
+        <p class="eyebrow">Case study · ABC News Egypt · 2025</p>
+        <h1 class="case-title">ABC News Egypt: one identity across every story</h1>
+        <p class="case-lede">
+          A digital news platform publishing reel covers and news cards every day across several channels.
+          The work was building the platform's visual identity, then applying it to content that changes daily:
+          politics, society, sport, explainers and health.
+        </p>
+        <dl class="case-meta">
+          {meta.map(([k, v]) => (
+            <div><dt>{k}</dt><dd>{v}</dd></div>
+          ))}
+        </dl>
+      </div>
+    </header>
+
+    <div class="wrap">
+      <figure class="case-hero case-hero--tall">
+        <Image src={card01} alt="A reel cover from ABC News Egypt about how doctors are treated, with an orange and a white headline over a photo" widths={[420, 540, 760]} sizes="(max-width: 900px) 100vw, 420px" loading="eager" />
+        <figcaption>
+          Reel cover: logo top left, an orange headline line over a white one, a centred play button, the account bar at the bottom.
+          <span class="fig-credit">Cover from the ABC News Egypt YouTube channel; rights belong to the platform.</span>
+        </figcaption>
+      </figure>
+
+      <section class="case-sec">
+        <p class="case-kicker">The problem</p>
+        <h2>A digital platform competing in a single swipe</h2>
+        <div class="case-body">
+          <p>
+            This is not a channel that opens on a screen. It opens on a phone, in the middle of a scroll.
+            The audience does not know the source before the cover appears, and the cover decides whether they stop or keep going.
+          </p>
+          <p>
+            There are dozens of stories a day and not one designer making them all. If each cover is designed to
+            whoever made it that morning, the platform stops being recognisable and every story starts from nothing.
+          </p>
+          <p class="case-pull">
+            The question: what is the smallest set of fixed decisions that makes a cover read as "ABC" before you read the words,
+            while still leaving room for the story itself?
+          </p>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">1 · The identity, from scratch</p>
+        <h2>Six decisions, everything else changes</h2>
+        <p class="case-body-p">
+          The identity was built on a small set of fixed decisions. Any new cover starts from them, and design time goes
+          into the photograph and the sentence.
+        </p>
+        <div class="case-split">
+          <figure class="case-fig">
+            <Image src={card07} alt="A reel cover about marriage as a partnership, showing the logo, the headline, the play button and the bottom bar" widths={[400, 520, 760]} sizes="(max-width: 900px) 100vw, 400px" loading="lazy" />
+            <figcaption>
+              The same elements every time: the logo in its corner, two headline lines, one orange, and the account bar at the bottom.
+              <span class="fig-credit">From the ABC News Egypt YouTube channel.</span>
+            </figcaption>
+          </figure>
+          <ol class="case-list">
+            {system.map((s) => (
+              <li><h3>{s.t}</h3><p>{s.b}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">The system at work</p>
+        <h2>The same template across subjects</h2>
+        <p class="case-body-p">
+          Covers on completely different subjects, all from the same family. What changes is the photograph, the sentence
+          and the length of the line.
+        </p>
+        <div class="case-grid case-grid--tall">
+          {grid.map((g) => (
+            <figure class="case-card">
+              <Image src={g.img} alt={g.cap} widths={[240, 360, 540]} sizes="(max-width: 700px) 45vw, 22vw" loading="lazy" />
+              <figcaption>
+                <span class="gc-cat">{g.cat}</span>
+                <span class="gc-cap">{g.cap}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="case-credit">
+          Every cover here comes from the ABC News Egypt YouTube channel, published as it is. Rights belong to the platform.
+        </p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">Extension</p>
+        <h2>The same identity through the reel</h2>
+        <p class="case-body-p">
+          The cover is the first frame, and the reel carries the same order: logo at the top, headline in the middle,
+          the account bar at the bottom.
+        </p>
+        <div class="ext-list">
+          {reels.map((r) => (
+            <div class="ext-row ext-row--tall">
+              <figure class="ext-fig">
+                <Image src={r.img} alt={r.cap} widths={[300, 460, 640]} sizes="(max-width: 900px) 100vw, 34vw" loading="lazy" />
+              </figure>
+              <div class="ext-text">
+                <p class="ext-label">{r.cap}</p>
+                <p class="fig-credit">From the platform's published accounts.</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">2 · The cover</p>
+        <h2>The cover is part of the system</h2>
+        <p class="case-body-p">The cover is not a separate design: it comes out of the same identity template, with the same type, colours and chevron, and repeats on every reel.</p>
+        <p class="case-note">No cover frames in the available material, so this section is text only.</p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">3 · The reel template</p>
+        <h2>The type inside the reel, and how it moves</h2>
+        <p class="case-body-p">The template carries on inside the video: the first headline line in the platform colour, the second in white, the caption in two lines, and every element entering on its own mark. Same order every episode; only the story changes. The logo and chevron are a fixed layer, and one outro serves every reel.</p>
+        <ReelFrames
+          rules={['Headline lines and their entry', 'Fixed type positions', 'Two-line caption', 'Type exit']}
+          note="The frames have not arrived yet. The block is laid out and will be filled with frames from the reel itself, not a mockup or a rebuild."
+        />
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">4 · Quote and post inside the reel</p>
+        <h2>The quote and the post have a template and a motion, not a paste</h2>
+        <p class="case-body-p">The quote takes a fixed card with its own size and motion, and a Facebook or X post sits inside the reel in a fixed frame, not a pasted screenshot.</p>
+        <ReelFrames
+          rules={['Quote card', 'Quote card motion', 'Facebook or X post inside the reel', 'Post motion']}
+          note="Same rule: frames from the video itself, and the block waits until they land."
+        />
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">The system</p>
+        <h2>The measurements this work rests on</h2>
+        <p style="color:var(--ink-soft);line-height:1.9;max-width:62ch;margin:12px 0 18px">
+          A separate page with the grid and margins drawn on the cover itself, the logo position in pixels,
+          the colour codes and their contrast, and the headline scale. Every number measured from a published file,
+          with the file named next to it.
+        </p>
+        <p><a class="btn btn--ghost" href="/en/work/abc-news-egypt/system/">The system and measurements</a></p>
+      </section>
+
+      <section class="case-sec">
+        <p class="case-kicker">A note on the material</p>
+        <div class="case-body">
+          <p>
+            Every image here is a cover published on the ABC News Egypt YouTube channel. The measurements on the system page
+            come from 8 covers from that channel, not from the original design files.
+          </p>
+          <p class="case-disclaimer">
+            The platform's visual identity is my work. The published material belongs to the platform and appears here
+            as examples of the system in use.
+          </p>
+        </div>
+      <section class="case-sec">
+        <p class="case-kicker">Method</p>
+        <h2>The shape is built on measurement, and the colour is checked before it is picked</h2>
+        <div class="method">
+          <div class="method-item">
+            <h3>Geometric build</h3>
+            <p>
+              The grid, margins and sizes are measured from the published files and drawn on the cover itself,
+              not estimated by eye. Every measurement is published on the system page: the logo box in pixels, the
+              headline scale, and the side margins.
+            </p>
+            <p class="case-note"><a href="/en/work/abc-news-egypt/system/">The system page: grid and measurements</a></p>
+          </div>
+          <div class="method-item">
+            <h3>Colour</h3>
+            <p>
+              The section colours were chosen on colour theory and on the colour wheel, and each one was checked for
+              contrast against its background before it was adopted. The codes and contrast ratios are on the system
+              page; anything not measured is not written.
+            </p>
+            <p class="case-note"><a href="/en/work/abc-news-egypt/system/">Colour codes and contrast</a></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-sec case-sec--last">
+        <p class="case-kicker">5 · Handoff</p>
+        <h2>What is delivered is a working system on Premiere, not designs</h2>
+        <p class="case-body-p">The template is built in After Effects and delivered as a MOGRT on Premiere, so the team ships the daily episodes without anyone opening After Effects.</p>
+        <ul class="case-list">
+          <li>Built in: After Effects</li>
+          <li>Delivered as: a MOGRT on Premiere</li>
+          <li>The team changes: text and image</li>
+          <li>Never changes: layout, motion, size</li>
+        </ul>
+      </section>
+        <div class="case-nav">
+          <a class="btn btn--ghost" href="/en/design/">All work</a>
+          <a class="btn btn--primary" href="/en/contact/">Start a project</a>
+        </div>
+      </section>
+    </div>
+  </article>
+</BaseEn>
+
+<style>
+  .case-hero--tall :global(img) { max-width: 420px; margin-inline: auto; }
+  .case-grid--tall { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+</style>

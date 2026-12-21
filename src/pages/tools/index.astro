@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 const title = 'أدوات — عبدالحي علوان';
-const description = 'ثلاث أدوات مجانية للصحفيين وصناع المحتوى: فصل خلفية الصور، فحص بيانات الصورة، وفحص حجب المواقع — كلها بتشتغل في المتصفح.';
+const description = 'خمس أدوات مجانية للصحفيين وصناع المحتوى: فصل خلفية الصور، خلفية بلون القسم، كتابة بيانات IPTC، فحص بيانات الصورة، وفحص حجب المواقع — كلها بتشتغل في المتصفح.';
 const tools = [
   {
     n: '01',
@@ -24,15 +24,29 @@ const tools = [
     body: 'تكتب لينك، والأداة تسأل بيانات OONI وتقول لك هل الموقع متحجب في مصر ولا لأ، بآخر القياسات.',
     tag: 'إنترنت',
   },
+  {
+    n: '04',
+    href: '/tools/section-bg/',
+    title: 'خلفية بلون القسم',
+    body: 'تختار القسم من بالِت مدارات، والصورة تطلع على لونه بمقاس نشر جاهز (مربع، طولي، ستوري، لينك)، وتنزّلها PNG.',
+    tag: 'صور',
+  },
+  {
+    n: '05',
+    href: '/tools/iptc/',
+    title: 'كتابة بيانات IPTC',
+    body: 'الكريدت والمصدر والتاريخ والحقوق والوصف بيتكتبوا جوه الملف نفسه (IPTC وXMP)، والأداة بتقراهم تاني من الملف بعد التنزيل.',
+    tag: 'صور',
+  },
 ];
 ---
-<Base title={title} description={description} path="/tools/">
+<Base title={title} description={description} path="/tools/" enPath="/tools/">
   <section class="tool-hero">
     <div class="wrap">
       <p class="eyebrow">أدوات</p>
       <h1>أدوات بتشتغل في المتصفح، ومحتاجة منك ولا حاجة.</h1>
       <p class="lede">
-        تلات أدوات بنيتها لشغلي: واحدة للصور، وواحدة للتحقق، وواحدة للإنترنت.
+        خمس أدوات بنيتها لشغلي: تلات للصور، وواحدة للتحقق، وواحدة للإنترنت.
         مفيش تسجيل، مفيش تتبع، ومفيش رفع لصورك على أي سيرفر.
       </p>
     </div>
@@ -53,5 +67,36 @@ const tools = [
     <p class="credit">
       الأدوات بتشتغل بالكامل في المتصفح. مفيش حساب، ومفيش تحليلات، ومفيش أي طلب بيتبعت فيه محتوى من عندك.
     </p>
+
+    <section class="section section--tight">
+      <div class="sec-head">
+        <h2 class="h2">خدمات الصور للصحفيين والمصممين</h2>
+      </div>
+      <p class="lede" style="margin-bottom:24px">
+        نفس اللي بتعمله الأدوات، بس جاهز للنشر: الصورة تخرج صح، وموثّقة، وسهل تلاقيها في الأرشيف.
+      </p>
+      <div class="services-list">
+        <article class="service">
+          <span class="service-num">01</span>
+          <div><h3>قص وتفريغ بجودة النشر</h3><p>قص دقيق وفصل خلفية بمستوى يتحمل الطباعة والنشر، مش مجرد صورة سريعة للسوشيال.</p></div>
+        </article>
+        <article class="service">
+          <span class="service-num">02</span>
+          <div><h3>خلفية بلون القسم</h3><p>خلفيات من بالِت مدارات: كل صورة تفضل متسقة مع لون القسم اللي هتنشر فيه.</p></div>
+        </article>
+        <article class="service">
+          <span class="service-num">03</span>
+          <div><h3>ميتا داتا IPTC</h3><p>الحقوق والمصدر والتاريخ وحقوق الاستخدام والتعليق — فكل صورة تفضل موثّقة وسهلة الوصول في الأرشيف.</p></div>
+        </article>
+        <article class="service">
+          <span class="service-num">04</span>
+          <div><h3>تحقق عكسي للصور</h3><p>من أين جاءت الصورة، ومتى نُشرت أول مرة، وهل تُستخدم في سياقها الصحيح.</p></div>
+        </article>
+      </div>
+      <div class="services-cta">
+        <a class="btn btn--ghost" href="/contact/">اطلب الخدمة</a>
+        <p>من غير أسعار على الموقع — حسب حجم الشغل.</p>
+      </div>
+    </section>
   </div>
 </Base>

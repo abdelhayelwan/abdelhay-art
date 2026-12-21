@@ -6,8 +6,9 @@ import { designItems, designFilters, services, timeline } from '../data/site';
 const title = 'إعلام وتصميم — عبدالحي علوان';
 const description = 'هويات بصرية، إدارة فنية، موشن جرافيك، ريلز، وإنتاج بالذكاء الاصطناعي. أعمال لقناة الغد وABC News Egypt ومنصة مدارات.';
 const norm = (s: string) => s.replace('ذكاء اصطناعي', 'ai');
+const defaultFilter = 'هويات';
 ---
-<Base title={title} description={description} path="/design/">
+<Base title={title} description={description} path="/design/" enPath="/design/">
   <section class="tool-hero">
     <div class="wrap">
       <p class="eyebrow">المسار الأول</p>
@@ -22,7 +23,7 @@ const norm = (s: string) => s.replace('ذكاء اصطناعي', 'ai');
   <div class="wrap">
     <div class="filters" role="group" aria-label="تصفية الأعمال">
       {designFilters.map((f, i) => (
-        <button class="filter" type="button" data-filter data-value={norm(f)} aria-pressed={i === 0 ? 'true' : 'false'}>{f}</button>
+        <button class="filter" type="button" data-filter data-value={norm(f)} aria-pressed={norm(f) === defaultFilter ? 'true' : 'false'}>{f}</button>
       ))}
     </div>
 
@@ -66,15 +67,14 @@ const norm = (s: string) => s.replace('ذكاء اصطناعي', 'ai');
   <script>
     const btns = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
     const items = document.querySelectorAll<HTMLElement>('[data-cats]');
-    btns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const v = btn.dataset.value!;
-        btns.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-        items.forEach((el) => {
-          const on = v === 'الكل' || el.dataset.cats!.split(' ').includes(v);
-          el.hidden = !on;
-        });
+    const apply = (v: string) => {
+      btns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.value === v)));
+      items.forEach((el) => {
+        const on = v === 'الكل' || el.dataset.cats!.split(' ').includes(v);
+        el.hidden = !on;
       });
-    });
+    };
+    btns.forEach((btn) => btn.addEventListener('click', () => apply(btn.dataset.value!)));
+    apply('هويات');
   </script>
 </Base>

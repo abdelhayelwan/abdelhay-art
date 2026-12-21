@@ -1,0 +1,409 @@
+---
+import BaseEn from '../../../layouts/BaseEn.astro';
+
+const title = 'Write IPTC metadata — Abdelhay Elwan';
+const description = 'A free tool that writes the credit, source, date, rights and description inside the image file itself (IPTC and XMP), then reads them back from that file. Everything runs in the browser.';
+---
+<BaseEn title={title} description={description} path="/en/tools/iptc/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">Tool 5 of 5 · Images</p>
+      <h1>IPTC metadata: written inside the file, not just in the interface.</h1>
+      <p class="lede">
+        You write the credit, the source, the date, the rights and the description, and the file downloads with
+        that data actually in it. The tool reads the file back after writing and shows you what was written — you
+        can confirm it yourself with exiftool or Photoshop.
+      </p>
+      <div class="tool-badges">
+        <span>IPTC + XMP</span>
+        <span>Runs in the browser</span>
+        <span>No upload</span>
+        <span>Free</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+    <div class="tool-app" id="app">
+      <label class="drop" id="drop" for="file">
+        <strong>Choose the image you want to write on</strong>
+        <p>JPG or PNG — the image stays on your device</p>
+        <input id="file" type="file" accept="image/*" />
+      </label>
+
+      <div id="stage" hidden>
+        <div class="meta-grid">
+          <div class="meta-preview">
+            <img id="preview" alt="The chosen image" />
+            <span class="file-name" id="fileName"></span>
+          </div>
+
+          <div class="meta-form">
+            <label class="field">
+              <span>Credit — the photographer or the organisation</span>
+              <input id="credit" type="text" placeholder="Mohamed Ouda" />
+            </label>
+            <label class="field">
+              <span>Source</span>
+              <input id="source" type="text" placeholder="madarat.site" />
+            </label>
+            <label class="field">
+              <span>Image date</span>
+              <input id="date" type="date" />
+            </label>
+            <label class="field">
+              <span>Rights</span>
+              <input id="rights" type="text" placeholder="© 2026 Abdelhay Elwan — all rights reserved" />
+            </label>
+            <label class="field">
+              <span>Description</span>
+              <textarea id="description" rows="3" placeholder="A short description: who, where, when"></textarea>
+            </label>
+            <label class="field">
+              <span>Output format</span>
+              <select id="format">
+                <option value="jpeg">JPEG — full IPTC + XMP</option>
+                <option value="png">PNG — XMP (and text data)</option>
+              </select>
+            </label>
+            <div class="tool-bar">
+              <button class="btn btn--primary" id="apply" type="button">
+                Write the data and download
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 4v12m0 0 5-5m-5 5-5-5M4 20h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+              </button>
+              <button class="btn btn--ghost" id="reset" type="button">Another image</button>
+            </div>
+            <p class="status" id="status" role="status"></p>
+          </div>
+        </div>
+
+        <div class="readback" id="readback" hidden>
+          <div class="readback-head">
+            <h2>What the tool read back from the file after writing</h2>
+            <span class="readback-count" id="readbackCount"></span>
+          </div>
+          <table class="meta-table" id="readbackTable">
+            <thead>
+              <tr><th>Field</th><th>IPTC</th><th>XMP</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+          <details class="raw">
+            <summary>The raw data read from the file (JSON)</summary>
+            <pre id="rawJson"></pre>
+          </details>
+        </div>
+      </div>
+
+      <p class="hint">
+        The data is written twice: IPTC-IIM inside a Photoshop block (read by exiftool, Photoshop and most news
+        systems), and XMP (read by almost everything). The file that downloads is the same file the data below
+        was read from.
+      </p>
+      <noscript><p class="hint">The tool needs JavaScript, because all the processing happens in the browser.</p></noscript>
+    </div>
+
+    <div class="tool-info">
+      <div>
+        <h2>Why the data belongs inside the file</h2>
+        <p>
+          A credit written in the caption is lost the moment the image is shared on its own. Data buried in the
+          file stays with it: any editor or publishing system reads and shows it, and anyone who downloads the
+          image knows whose it is.
+        </p>
+        <p style="margin-top:12px">
+          If you work with photographers or agencies, this is cleaner than a spreadsheet of credits: the image
+          carries its own rights with it.
+        </p>
+        <h2 style="margin-top:24px">How to confirm it</h2>
+        <p>
+          After downloading, run <code>exiftool -a -G1 your-file.jpg</code> and read the IPTC section. Or open the
+          file in Photoshop → File Info. If you want to check without downloading anything, the table above is
+          read from the very bytes that downloaded.
+        </p>
+      </div>
+      <div>
+        <h2>The fields written</h2>
+        <ul>
+          <li><strong>Credit</strong> — By-line and Credit in IPTC, creator in XMP.</li>
+          <li><strong>Source</strong> — Source in IPTC and XMP.</li>
+          <li><strong>Date</strong> — DateCreated in IPTC, CreateDate in XMP.</li>
+          <li><strong>Rights</strong> — Copyright Notice in IPTC, rights in XMP.</li>
+          <li><strong>Description</strong> — Caption-Abstract in IPTC, description in XMP.</li>
+        </ul>
+        <h2 style="margin-top:24px">What to know</h2>
+        <p>
+          The file is re-encoded: JPEG downloads at 92% quality, PNG losslessly. JPEG does not keep transparency —
+          if the image is cut out, choose PNG. The original data (EXIF from the camera) is not stripped, but it is
+          not copied across in full to the new copy either.
+        </p>
+      </div>
+    </div>
+
+    <p class="credit">
+      The tool runs entirely in the browser, and reads the file back itself to confirm.
+      Want to see the data already in an image? <a href="/en/tools/image-check/" style="border-bottom:1px solid var(--line-strong)">Check it here</a>.
+      The code is open at
+      <a href="https://github.com/abdelhayelwan/abdelhay-art" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line-strong)">github.com/abdelhayelwan/abdelhay-art</a>.
+    </p>
+  </div>
+
+  <style>
+    .meta-grid { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); gap: clamp(16px, 2.6vw, 32px); align-items: start; }
+    .meta-preview { position: relative; border: 1px solid var(--line); border-radius: 3px; background: var(--paper); padding: 10px; display: grid; gap: 8px; justify-items: center; }
+    .meta-preview img { max-width: 100%; max-height: 380px; display: block; object-fit: contain; }
+    .file-name { font-size: 11.5px; color: var(--muted); word-break: break-all; text-align: center; }
+    .meta-form { display: grid; gap: 12px; }
+    .field { display: grid; gap: 6px; font-size: 12.5px; color: var(--muted); }
+    .field > span { font-weight: 600; letter-spacing: .01em; }
+    .field input, .field textarea, .field select {
+      font-family: var(--body); font-size: 14px; padding: 10px 12px;
+      border: 1px solid var(--line-strong); border-radius: 2px;
+      background: var(--paper); color: var(--ink); width: 100%;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+    .field textarea { resize: vertical; }
+    .readback { margin-top: clamp(20px, 3vw, 32px); border-top: 1px solid var(--line); padding-top: 18px; }
+    .readback-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+    .readback-head h2 { font-size: clamp(16px, 1.7vw, 20px); }
+    .readback-count { font-size: 12.5px; color: var(--muted); }
+    .meta-table th { text-align: start; font-size: 11.5px; font-weight: 700; letter-spacing: .04em; color: var(--muted); padding: 8px 12px; border-bottom: 1px solid var(--line-strong); }
+    .meta-table td:first-child { font-weight: 600; color: var(--muted); white-space: nowrap; width: 26%; }
+    .meta-table td:nth-child(2), .meta-table td:nth-child(3) { font-size: 13px; }
+    .meta-table td.ok { color: #0F7B5F; font-weight: 600; }
+    .meta-table td.miss { color: #A3231B; }
+    .raw { margin-top: 12px; font-size: 13px; }
+    .raw summary { cursor: pointer; color: var(--muted); font-weight: 600; }
+    .raw pre { margin-top: 10px; padding: 12px; background: var(--paper); border: 1px solid var(--line); border-radius: 2px; overflow: auto; max-height: 280px; font-size: 12px; direction: ltr; text-align: left; }
+    @media (max-width: 820px) { .meta-grid { grid-template-columns: 1fr; } }
+  </style>
+
+  <script>
+    import exifr from 'exifr';
+    import { embedJpeg, embedPng, type MetaFields } from '../../../lib/iptc';
+
+    const drop = document.getElementById('drop') as HTMLLabelElement;
+    const input = document.getElementById('file') as HTMLInputElement;
+    const app = document.getElementById('app') as HTMLElement;
+    const stage = document.getElementById('stage') as HTMLElement;
+    const preview = document.getElementById('preview') as HTMLImageElement;
+    const fileName = document.getElementById('fileName') as HTMLElement;
+    const apply = document.getElementById('apply') as HTMLButtonElement;
+    const reset = document.getElementById('reset') as HTMLButtonElement;
+    const statusEl = document.getElementById('status') as HTMLElement;
+    const readback = document.getElementById('readback') as HTMLElement;
+    const readbackBody = document.querySelector('#readbackTable tbody') as HTMLElement;
+    const readbackCount = document.getElementById('readbackCount') as HTMLElement;
+    const rawJson = document.getElementById('rawJson') as HTMLElement;
+    const formatSelect = document.getElementById('format') as HTMLSelectElement;
+
+    let file: File | null = null;
+
+    const setStatus = (text: string, isError = false) => {
+      statusEl.textContent = text;
+      statusEl.classList.toggle('is-error', isError);
+    };
+
+    const fieldEl = (id: string) => document.getElementById(id) as HTMLInputElement | HTMLTextAreaElement;
+
+    function collect(): MetaFields {
+      return {
+        credit: fieldEl('credit').value.trim(),
+        source: fieldEl('source').value.trim(),
+        date: fieldEl('date').value,
+        rights: fieldEl('rights').value.trim(),
+        description: fieldEl('description').value.trim(),
+      };
+    }
+
+    function handleFile(selected: File) {
+      if (!selected || !selected.type.startsWith('image/')) return;
+      file = selected;
+      fileName.textContent = `${selected.name} — ${Math.round(selected.size / 1024)} KB`;
+      preview.src = URL.createObjectURL(selected);
+      app.classList.add('has-result');
+      stage.hidden = false;
+      readback.hidden = true;
+      setStatus('');
+    }
+
+    input.addEventListener('change', () => {
+      const selected = input.files?.[0];
+      if (selected) handleFile(selected);
+    });
+
+    ['dragenter', 'dragover'].forEach((type) =>
+      drop.addEventListener(type, (event) => {
+        event.preventDefault();
+        drop.classList.add('is-over');
+      })
+    );
+    ['dragleave', 'drop'].forEach((type) =>
+      drop.addEventListener(type, (event) => {
+        event.preventDefault();
+        drop.classList.remove('is-over');
+      })
+    );
+    drop.addEventListener('drop', (event) => {
+      const dropped = (event as DragEvent).dataTransfer?.files?.[0];
+      if (dropped) handleFile(dropped);
+    });
+
+    const loadImage = (blob: Blob) =>
+      new Promise<HTMLImageElement>((resolve, reject) => {
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => reject(new Error('decode'));
+        img.src = URL.createObjectURL(blob);
+      });
+
+    const toBlob = (canvas: HTMLCanvasElement, type: string, quality = 1) =>
+      new Promise<Blob>((resolve, reject) =>
+        canvas.toBlob((blob) => (blob ? resolve(blob) : reject(new Error('encode'))), type, quality)
+      );
+
+    const asText = (value: unknown): string => {
+      if (value == null) return '';
+      if (Array.isArray(value)) return value.map(asText).filter(Boolean).join(', ');
+      if (typeof value === 'object') {
+        const record = value as Record<string, unknown>;
+        if ('value' in record) return asText(record.value);
+        return '';
+      }
+      return String(value);
+    };
+
+    // exifr decodes IPTC as Latin-1; put the UTF-8 bytes back together.
+    const fixUtf8 = (text: string): string => {
+      if (!text) return text;
+      const codes = Array.from(text, (c) => c.charCodeAt(0));
+      if (codes.some((c) => c > 0xff)) return text;
+      try {
+        const decoded = new TextDecoder('utf-8', { fatal: true }).decode(Uint8Array.from(codes));
+        return decoded;
+      } catch {
+        return text;
+      }
+    };
+
+    const fmtDate = (value: unknown): string => {
+      const text = asText(value);
+      if (value instanceof Date) return value.toISOString().slice(0, 10);
+      if (/^\d{8}$/.test(text)) return `${text.slice(0, 4)}-${text.slice(4, 6)}-${text.slice(6, 8)}`;
+      if (/^\d{4}-\d{2}-\d{2}T/.test(text)) return text.slice(0, 10);
+      return text;
+    };
+
+    const ROWS: Array<{ label: string; iptc: string[]; xmp: string[]; date?: boolean }> = [
+      { label: 'Credit', iptc: ['Byline', 'By-line', 'Credit'], xmp: ['creator'] },
+      { label: 'Source', iptc: ['Source'], xmp: ['Source'] },
+      { label: 'Date', iptc: ['DateCreated'], xmp: ['CreateDate'], date: true },
+      { label: 'Rights', iptc: ['CopyrightNotice'], xmp: ['rights'] },
+      { label: 'Description', iptc: ['Caption', 'Caption-Abstract'], xmp: ['description'] },
+    ];
+
+    const escapeHtml = (value: string) =>
+      value.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+    function renderReadback(parsed: Record<string, unknown>) {
+      const rows: string[] = [];
+      let found = 0;
+      let total = 0;
+      for (const row of ROWS) {
+        const cells = [row.iptc, row.xmp].map((keys) => {
+          total++;
+          const key = keys.find((k) => asText(parsed[k]).trim().length > 0);
+          if (!key) return '<td class="miss">—</td>';
+          const raw = row.date ? fmtDate(parsed[key]) : fixUtf8(asText(parsed[key]));
+          if (!raw) return '<td class="miss">—</td>';
+          found++;
+          return `<td class="ok">${escapeHtml(raw)}</td>`;
+        });
+        rows.push(`<tr><td>${row.label}</td>${cells.join('')}</tr>`);
+      }
+      readbackBody.innerHTML = rows.join('');
+      readbackCount.textContent = `${found} of ${total} cells read from the file`;
+      rawJson.textContent = JSON.stringify(parsed, null, 2);
+      readback.hidden = false;
+    }
+
+    apply.addEventListener('click', async () => {
+      if (!file) {
+        setStatus('Choose an image first.', true);
+        return;
+      }
+      apply.disabled = true;
+      setStatus('Writing the data…');
+      try {
+        const fields = collect();
+        const src = await loadImage(file);
+        const canvas = document.createElement('canvas');
+        canvas.width = src.naturalWidth;
+        canvas.height = src.naturalHeight;
+        const ctx = canvas.getContext('2d') as CanvasRenderingContext2D;
+        const format = formatSelect.value;
+
+        let bytes: Uint8Array;
+        let blob: Blob;
+        let name: string;
+        const base = (file.name || 'image').replace(/\.[^.]+$/, '');
+
+        if (format === 'jpeg') {
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(src, 0, 0);
+          const jpeg = await toBlob(canvas, 'image/jpeg', 0.92);
+          bytes = embedJpeg(new Uint8Array(await jpeg.arrayBuffer()), fields);
+          blob = new Blob([bytes], { type: 'image/jpeg' });
+          name = `${base}-iptc.jpg`;
+        } else {
+          ctx.drawImage(src, 0, 0);
+          const png = await toBlob(canvas, 'image/png');
+          bytes = embedPng(new Uint8Array(await png.arrayBuffer()), fields);
+          blob = new Blob([bytes], { type: 'image/png' });
+          name = `${base}-iptc.png`;
+        }
+
+        // Read the metadata back out of the exact bytes we are about to hand over.
+        const parsed = (await exifr.parse(blob, {
+          iptc: true,
+          xmp: true,
+          exif: true,
+          tiff: true,
+          translateKeys: true,
+          reviveValues: false,
+        })) as Record<string, unknown> | undefined;
+
+        renderReadback(parsed ?? {});
+
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = name;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+
+        setStatus(`Downloaded: ${name} — ${Math.round(blob.size / 1024)} KB.`);
+      } catch (error) {
+        console.error(error);
+        setStatus('Something went wrong while writing. Try another format or a smaller image.', true);
+      } finally {
+        apply.disabled = false;
+      }
+    });
+
+    reset.addEventListener('click', () => {
+      file = null;
+      app.classList.remove('has-result');
+      stage.hidden = true;
+      readback.hidden = true;
+      preview.removeAttribute('src');
+      input.value = '';
+      setStatus('');
+    });
+
+    (document.getElementById('date') as HTMLInputElement).value = new Date().toISOString().slice(0, 10);
+  </script>
+</BaseEn>

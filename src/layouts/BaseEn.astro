@@ -1,0 +1,93 @@
+---
+import '../styles/global.css';
+import { en, navEn } from '../data/en';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+  noindex?: boolean;
+}
+
+const { title, description, path, noindex = false } = Astro.props;
+const enPath = path === '/' ? '/en/' : path.startsWith('/en/') ? path : `/en${path}`;
+const canonical = new URL(enPath, Astro.site);
+const arPath = enPath.replace(/^\/en/, '') || '/';
+const year = new Date().getFullYear();
+---
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="en" href={canonical} />
+    <link rel="alternate" hreflang="ar" href={new URL(arPath, Astro.site)} />
+    <link rel="alternate" hreflang="x-default" href={new URL(arPath, Astro.site)} />
+    {noindex && <meta name="robots" content="noindex, follow" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#F7F3EA" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={en.name} />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="ar_EG" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={new URL('/og-default.jpg', Astro.site)} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preload" href="/fonts/Almarai-800-arabic.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/IBMPlexSansArabic-400-arabic.woff2" as="font" type="font/woff2" crossorigin />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/en/" aria-label={`${en.name} — home`}>
+          <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="10" fill="#12100E"></rect>
+            <path d="M18 46 L32 18 L46 46" fill="none" stroke="#F7F3EA" stroke-width="5"></path>
+            <path d="M25 38 H39" fill="none" stroke="#C0422B" stroke-width="5"></path>
+          </svg>
+          <span>{en.name}<small>{en.role}</small></span>
+        </a>
+        <nav class="nav" aria-label="Main navigation">
+          {navEn.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <a class="header-cta" href="/en/contact/">
+          Hire me
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="15" height="15"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+        </a>
+      </div>
+    </header>
+    <main id="main">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap footer-inner">
+        <p>© {year} {en.name} — {en.location}</p>
+        <nav class="footer-links" aria-label="Footer links">
+          {navEn.map((item) => <a href={item.href}>{item.label}</a>)}
+          <a href="/">العربية</a>
+          <a href={`mailto:${en.email}`}>{en.email}</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-in');
+              io.unobserve(entry.target);
+            }
+          }
+        },
+        { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+    </script>
+  </body>
+</html>

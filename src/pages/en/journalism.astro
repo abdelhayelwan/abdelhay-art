@@ -1,0 +1,36 @@
+---
+import BaseEn from '../../layouts/BaseEn.astro';
+import { writing } from '../../data/writing';
+const title = 'Journalism — Abdelhay Elwan';
+const description = 'Investigations on Madarat and essays on Medium and LinkedIn: internet blocking, the digital divide, Egyptian media, and AI in creative work.';
+const groupEn: Record<string, string> = { madarat: 'Madarat', medium: 'Medium', linkedin: 'LinkedIn' };
+---
+<BaseEn title={title} description={description} path="/journalism/">
+  <section class="tool-hero">
+    <div class="wrap">
+      <p class="eyebrow">Track two</p>
+      <h1>Journalism: investigations and essays under my name.</h1>
+      <p class="lede">Investigations published on Madarat, plus essays on Medium and LinkedIn. The published pieces are in Arabic; the links go to the originals.</p>
+    </div>
+  </section>
+
+  <div class="wrap">
+    {writing.map((group) => (
+      <section class="tool-group jgroup" id={group.id}>
+        <div class="tool-group-head">
+          <h2>{groupEn[group.id] ?? group.label} <span>{group.items.length}</span></h2>
+        </div>
+        <ul class="writing-list">
+          {group.items.map((item) => (
+            <li>
+              <a href={item.href} target="_blank" rel="noopener">
+                <span class="w-title" dir={item.lang === 'en' ? 'ltr' : 'rtl'}>{item.title}</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="15" height="15"><path d="M7 17 17 7M17 7H9m8 0v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))}
+  </div>
+</BaseEn>

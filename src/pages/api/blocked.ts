@@ -25,12 +25,15 @@ export const GET: APIRoute = async ({ url }) => {
   const target = normalise(url.searchParams.get('url') ?? '');
   if (!target) return json({ error: 'invalid_url' }, 400);
 
-  const listUrl = `https://api.ooni.io/api/v1/measurements?domain=${encodeURIComponent(target.domain)}&probe_cc=EG&limit=50&order=desc`;
+  const listUrl = `https://api.ooni.io/api/v1/measurements?domain=${encodeURIComponent(target.domain)}&probe_cc=EG&limit=20&order=desc`;
 
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
-    const res = await fetch(listUrl, { headers: { accept: 'application/json' }, signal: controller.signal });
+    const timer = setTimeout(() => controller.abort(), 9000);
+    const res = await fetch(listUrl, {
+      headers: { accept: 'application/json', 'user-agent': 'abdelhay-art-tools/1.0 (+https://abdelhay.art)' },
+      signal: controller.signal,
+    });
     clearTimeout(timer);
     if (!res.ok) return json({ error: 'ooni_unavailable', status: res.status }, 502);
     const payload = (await res.json()) as { results?: Array<Record<string, unknown>> };
@@ -53,6 +56,12 @@ export const GET: APIRoute = async ({ url }) => {
     }));
     return json({ domain: target.domain, country: 'EG', sample: results.length, counts, measurements, source: 'OONI API' });
   } catch (error) {
-    return json({ error: 'fetch_failed', detail: String(error) }, 502);
+    const aborted = error instanceof Error && error.name === 'AbortError';
+    return json(
+      aborted
+        ? { error: 'ooni_timeout', detail: 'OONI did not answer within 9 seconds. Try again in a moment.' }
+        : { error: 'fetch_failed', detail: String(error) },
+      504,
+    );
   }
 };

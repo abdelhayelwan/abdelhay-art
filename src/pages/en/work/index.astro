@@ -1,0 +1,28 @@
+---
+import BaseEn from '../../../layouts/BaseEn.astro';
+import { works } from '../../../data/site';
+const title = 'Work — Abdelhay Elwan';
+const description = 'Case studies in visual identity, art direction and digital products: Al Ghad TV, ABC News Egypt, Madarat.';
+const enTitles: Record<string, string> = {
+  'alghad-identity': 'Al Ghad TV identity: from screen to social',
+  'abc-news-egypt': 'ABC News Egypt: one identity across every story',
+  madarat: 'Madarat: a news platform built from scratch',
+};
+---
+<BaseEn title={title} description={description} path="/work/" noindex={true}>
+  <section class="section">
+    <div class="wrap">
+      <p class="eyebrow">Work</p>
+      <h1 class="h2" style="margin-top:14px">Case studies</h1>
+      <p class="lede" style="margin-top:16px">The written case studies are in Arabic for now.</p>
+      <ul class="timeline" style="margin-top:36px">
+        {works.map((work) => (
+          <li>
+            <b><a href={`/work/${work.slug}/`}>{enTitles[work.slug] ?? work.title}</a></b>
+            <span>{work.year}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseEn>
