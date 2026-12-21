@@ -36,7 +36,6 @@ export const nav = [
   { label: 'إعلام وتصميم', href: '/design/' },
   { label: 'صحافة', href: '/journalism/' },
   { label: 'أدوات', href: '/tools/' },
-  { label: 'الخدمات', href: '/services/' },
   { label: 'عني', href: '/about/' },
   { label: 'السيرة', href: '/cv/' },
   { label: 'تواصل', href: '/contact/' },

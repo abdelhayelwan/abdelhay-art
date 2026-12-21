@@ -20,7 +20,6 @@ export const navEn = [
   { label: 'Design & Media', href: '/en/design/' },
   { label: 'Journalism', href: '/en/journalism/' },
   { label: 'Tools', href: '/en/tools/' },
-  { label: 'Services', href: '/en/services/' },
   { label: 'About', href: '/en/about/' },
   { label: 'CV', href: '/en/cv/' },
   { label: 'Contact', href: '/en/contact/' },

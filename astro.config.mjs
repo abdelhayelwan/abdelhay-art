@@ -12,7 +12,11 @@ export default defineConfig({
     routing: { prefixDefaultLocale: false },
   },
   build: { inlineStylesheets: 'auto' },
-  redirects: { '/writing/': '/journalism/' },
+  redirects: {
+    '/writing/': '/journalism/',
+    '/services/': '/tools/#services',
+    '/en/services/': '/en/tools/#services',
+  },
   integrations: [sitemap()],
   adapter: vercel(),
 });

@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { services } from '../../data/site';
 const title = 'أدوات — عبدالحي علوان';
 const description = 'خمس أدوات مجانية للصحفيين وصناع المحتوى: فصل خلفية الصور، خلفية بلون القسم، كتابة بيانات IPTC، فحص بيانات الصورة، وفحص حجب المواقع — كلها بتشتغل في المتصفح.';
 const tools = [
@@ -67,6 +68,31 @@ const tools = [
     <p class="credit">
       الأدوات بتشتغل بالكامل في المتصفح. مفيش حساب، ومفيش تحليلات، ومفيش أي طلب بيتبعت فيه محتوى من عندك.
     </p>
+
+    <section class="section section--tight" id="services">
+      <div class="sec-head">
+        <p class="eyebrow">الخدمات</p>
+        <h2 class="h2">اللي بعمله للقنوات والشركات وغرف الأخبار.</h2>
+      </div>
+      <p class="lede" style="margin-bottom:24px">
+        من بناء الهوية من الصفر، لحد تشغيل خط إنتاج كامل بالذكاء الاصطناعي تحت سيطرة تحريرية بشرية.
+      </p>
+      <div class="services-list">
+        {services.map((service, i) => (
+          <article class="service">
+            <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
+            <div>
+              <h3>{service.title}</h3>
+              <p>{service.body}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div class="services-cta">
+        <a class="btn btn--primary" href="/contact/">اطلب شغل</a>
+        <p>مفيش أسعار على الموقع — كل مشروع بيتسعّر حسب نطاقه.</p>
+      </div>
+    </section>
 
     <section class="section section--tight">
       <div class="sec-head">

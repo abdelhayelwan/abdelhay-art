@@ -166,22 +166,7 @@ const description = 'مدير فني ومدير إبداعي بخبرة تتجا
           <p class="eyebrow">خدمات للشركات</p>
           <h2 class="h2" style="margin-top:14px">من الهوية إلى التنفيذ اليومي.</h2>
         </div>
-        <a class="sec-link" href="/services/">تفاصيل الخدمات</a>
-      </div>
-      <div class="services-list">
-        {services.map((service, i) => (
-          <article class="service" data-reveal style={`transition-delay:${i * 50}ms`}>
-            <span class="service-num">{String(i + 1).padStart(2, '0')}</span>
-            <div>
-              <h3>{service.title}</h3>
-              <p>{service.body}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-      <div class="services-cta" data-reveal>
-        <a class="btn btn--primary" href="/contact/">اطلب عرض للمشروع</a>
-        <p>أو ابعت على <a href={`mailto:${site.email}`} style="border-bottom:1px solid var(--line-strong)">{site.email}</a></p>
+        <a class="sec-link" href="/tools/#services">الخدمات الستة كاملة</a>
       </div>
     </div>
   </section>
