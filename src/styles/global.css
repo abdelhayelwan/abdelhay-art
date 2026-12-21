@@ -470,3 +470,12 @@ a.d-item:hover .d-title{color:var(--accent)}
 .method-item h3{font-size:clamp(17px,1.7vw,20px);margin-bottom:8px}
 .method-item p{color:var(--ink-soft);line-height:1.9;font-size:15px;max-width:66ch}
 @media (min-width:900px){.method{grid-template-columns:1fr 1fr}}
+
+/* ---------- Wikipedia block (small, secondary) ---------- */
+.wiki-block{margin-top:clamp(30px,4vw,48px);border-top:1px solid var(--line);padding-top:18px;max-width:62ch}
+.wiki-block h2{font-size:15px;font-weight:600;color:var(--ink-soft);margin-bottom:10px}
+.wiki-block ul{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:7px}
+.wiki-block li{font-size:14.5px;line-height:1.7}
+.wiki-block a{border-bottom:1px solid var(--line-strong);transition:border-color .25s var(--ease),color .25s var(--ease)}
+.wiki-block a:hover{border-color:var(--ink);color:var(--ink)}
+.wiki-block p{font-size:13px;color:var(--muted);line-height:1.8}
