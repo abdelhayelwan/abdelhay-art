@@ -101,61 +101,6 @@ const videos = [
           <p class="case-pull">The question we worked on: what is the smallest number of fixed elements that makes any card recognisably "Al Ghad", while leaving enough room for the story itself?</p>
         </div>
       </section>
-
-      <section class="case-sec">
-        <p class="case-kicker">1 · The identity, from scratch</p>
-        <h2>Six fixed elements, everything else changes</h2>
-        <p class="case-body-p">The system rests on six decisions. Any new card drops into that template, and design time goes into the content: the image, the line, the number.</p>
-        <div class="case-split">
-          <figure class="case-fig">
-            <Image src={card02} alt="A card on Iranian drone capabilities showing the logo, headline, number boxes and bottom bar" widths={[400, 520, 760]} sizes="(max-width: 900px) 100vw, 520px" loading="lazy" />
-            <figcaption>A military card: logo top right, headline below, four number boxes, the full bottom bar.<span class="fig-credit">Same source as the hero (Behance, 28 June 2023).</span></figcaption>
-          </figure>
-          <ol class="case-list">
-            {system.map((s) => (<li><h3>{s.t}</h3><p>{s.b}</p></li>))}
-          </ol>
-        </div>
-      </section>
-
-      <section class="case-sec">
-        <p class="case-kicker">The system at work</p>
-        <h2>The same rules on every subject</h2>
-        <p class="case-body-p">Military, history, sport, politics. The template is one; what changes is the image, the colour and the line.</p>
-        <div class="case-grid">
-          {grid.map((g) => (
-            <figure class="case-card">
-              <Image src={g.img} alt={g.cap} widths={[320, 540, 760]} sizes="(max-width: 700px) 50vw, 25vw" loading="lazy" />
-              <figcaption>
-                <span class="gc-cat">{g.cat}</span>
-                <span class="gc-cap">{g.cap}</span>
-                {g.src && <span class="gc-src">Source on the card: {g.src}</span>}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <p class="case-credit">All these cards come from the "Al Ghad tv channel infographic" project published under my name on Behance in June 2023, shown as published with the sources printed on them.</p>
-      </section>
-
-      <section class="case-sec">
-        <p class="case-kicker">The extension</p>
-        <h2>From the square to horizontal and vertical</h2>
-        <p class="case-body-p">The same identity has to work on three screens: a square card in the feed, a horizontal package on YouTube and Facebook, and a vertical reel on TikTok and Instagram. The order stays fixed; the size is what changes.</p>
-        <div class="ext-list">
-          {ext.map((e) => (
-            <div class:list={['ext-row', { 'ext-row--tall': !e.wide }]}>
-              <div class="ext-text">
-                <p class="ext-label">{e.label}</p>
-                <p>{e.b}</p>
-                <p class="fig-credit">{e.credit}</p>
-              </div>
-              <figure class="ext-fig">
-                <Image src={e.img} alt={e.alt} widths={[420, 760, 1080]} sizes="(max-width: 900px) 100vw, 56vw" loading="lazy" />
-              </figure>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section class="case-sec">
         <p class="case-kicker">From card to video</p>
         <h2>When a story deserves more than a card</h2>
@@ -182,16 +127,8 @@ const videos = [
         </div>
         <p class="case-note">These figures come from a screenshot of the channel's Facebook post at publication. They are not full reach numbers, because Facebook does not show those publicly.</p>
       </section>
-
       <section class="case-sec">
-        <p class="case-kicker">2 · The cover</p>
-        <h2>The cover comes out of the same system</h2>
-        <p class="case-body-p">The cover template is separate from the news card and is generated from the same identity: the logo, the section colour, the type and the section chevron. Not a hand design for each reel.</p>
-        <p class="case-note">No cover frames are available for Al Ghad, so this section is text only.</p>
-      </section>
-
-      <section class="case-sec">
-        <p class="case-kicker">3 · The reel template</p>
+        <p class="case-kicker">1 · The reel template</p>
         <h2>The type inside the reel, and how it moves</h2>
         <p class="case-body-p">The template is not the cover; it is what moves inside the video. Headline lines in the section colour, the caption in two lines, and every element with a fixed position and a defined entry and exit, so a new episode takes minutes, not hours. The logo, footer and chevron are a fixed PNG layer whose position never changes, and one outro serves every reel on a transparent background.</p>
         <ReelFrames
@@ -206,17 +143,67 @@ const videos = [
           note="Frames from Al Ghad reels on Facebook, 20 and 21 December 2026 (read 21 December 2026). Cropped to the frame only, with no edits to the design."
         />
       </section>
-
       <section class="case-sec">
-        <p class="case-kicker">4 · Quote and post inside the reel</p>
+        <p class="case-kicker">2 · The cover</p>
+        <h2>The cover comes out of the same system</h2>
+        <p class="case-body-p">The cover template is separate from the news card and is generated from the same identity: the logo, the section colour, the type and the section chevron. Not a hand design for each reel.</p>
+      </section>
+      <section class="case-sec">
+        <p class="case-kicker">3 · Quote and post inside the reel</p>
         <h2>The quote and the post have a template and a motion, not a paste</h2>
         <p class="case-body-p">The quote has its own card, size and motion: it enters on a set alignment and holds long enough to read. Same for a Facebook or X post: it sits inside the reel in a fixed frame and moves with the rest.</p>
-        <ReelFrames
-          rules={['Quote card', 'Quote card motion', 'Facebook or X post inside the reel', 'Post motion']}
-          note="Same rule: frames from the video itself, and the block waits until they land."
-        />
       </section>
-
+      <section class="case-sec">
+        <p class="case-kicker">4 · The identity, from scratch</p>
+        <h2>Six fixed elements, everything else changes</h2>
+        <p class="case-body-p">The system rests on six decisions. Any new card drops into that template, and design time goes into the content: the image, the line, the number.</p>
+        <div class="case-split">
+          <figure class="case-fig">
+            <Image src={card02} alt="A card on Iranian drone capabilities showing the logo, headline, number boxes and bottom bar" widths={[400, 520, 760]} sizes="(max-width: 900px) 100vw, 520px" loading="lazy" />
+            <figcaption>A military card: logo top right, headline below, four number boxes, the full bottom bar.<span class="fig-credit">Same source as the hero (Behance, 28 June 2023).</span></figcaption>
+          </figure>
+          <ol class="case-list">
+            {system.map((s) => (<li><h3>{s.t}</h3><p>{s.b}</p></li>))}
+          </ol>
+        </div>
+      </section>
+      <section class="case-sec">
+        <p class="case-kicker">The system at work</p>
+        <h2>The same rules on every subject</h2>
+        <p class="case-body-p">Military, history, sport, politics. The template is one; what changes is the image, the colour and the line.</p>
+        <div class="case-grid">
+          {grid.map((g) => (
+            <figure class="case-card">
+              <Image src={g.img} alt={g.cap} widths={[320, 540, 760]} sizes="(max-width: 700px) 50vw, 25vw" loading="lazy" />
+              <figcaption>
+                <span class="gc-cat">{g.cat}</span>
+                <span class="gc-cap">{g.cap}</span>
+                {g.src && <span class="gc-src">Source on the card: {g.src}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="case-credit">All these cards come from the "Al Ghad tv channel infographic" project published under my name on Behance in June 2023, shown as published with the sources printed on them.</p>
+      </section>
+      <section class="case-sec">
+        <p class="case-kicker">The extension</p>
+        <h2>From the square to horizontal and vertical</h2>
+        <p class="case-body-p">The same identity has to work on three screens: a square card in the feed, a horizontal package on YouTube and Facebook, and a vertical reel on TikTok and Instagram. The order stays fixed; the size is what changes.</p>
+        <div class="ext-list">
+          {ext.map((e) => (
+            <div class:list={['ext-row', { 'ext-row--tall': !e.wide }]}>
+              <div class="ext-text">
+                <p class="ext-label">{e.label}</p>
+                <p>{e.b}</p>
+                <p class="fig-credit">{e.credit}</p>
+              </div>
+              <figure class="ext-fig">
+                <Image src={e.img} alt={e.alt} widths={[420, 760, 1080]} sizes="(max-width: 900px) 100vw, 56vw" loading="lazy" />
+              </figure>
+            </div>
+          ))}
+        </div>
+      </section>
       <section class="case-sec">
         <p class="case-kicker">The result</p>
         <h2>What stayed after the work</h2>
@@ -226,7 +213,6 @@ const videos = [
           <p>The long reports proved the same language works in video, not only on a card. The number I care about more than likes is that someone watched a report and shared it, because that means the form carried the content.</p>
         </div>
       </section>
-
       <section class="case-sec">
         <p class="case-kicker">The system</p>
         <h2>The measurements this file is built on</h2>
@@ -237,7 +223,6 @@ const videos = [
         </p>
         <p><a class="btn btn--ghost" href="/en/work/alghad-identity/system/">The system and measurements</a></p>
       </section>
-
       <section class="case-sec">
         <p class="case-kicker">The logo</p>
         <h2>Three copies of the logo</h2>
@@ -261,13 +246,13 @@ const videos = [
         </div>
         <p class="case-note">The channel used the white copy on its material, and the navy one for print.</p>
       </section>
-
       <section class="case-sec">
         <p class="case-kicker">A note on the material</p>
         <div class="case-body">
           <p>Every image here comes from real assets: cards from the Behance project published under my name (June 2023), and frames from the channel's packages and reels. Rights belong to their owners, and the sources are printed on the cards as published.</p>
           <p class="case-disclaimer">The on-screen identity is the channel's project. What is here is the digital side that carried the same identity on social: the cards, the packages and the reels.</p>
         </div>
+      </section>
       <section class="case-sec">
         <p class="case-kicker">Method</p>
         <h2>The shape is built on measurement, and the colour is checked before it is picked</h2>
@@ -292,7 +277,6 @@ const videos = [
           </div>
         </div>
       </section>
-
       <section class="case-sec case-sec--last">
         <p class="case-kicker">5 · Handoff</p>
         <h2>What is delivered is a working system on Premiere, not designs</h2>
@@ -308,7 +292,6 @@ const videos = [
           <a class="btn btn--ghost" href="/en/design/">All work</a>
           <a class="btn btn--primary" href="/en/contact/">Hire me</a>
         </div>
-      </section>
     </div>
   </article>
 </BaseEn>

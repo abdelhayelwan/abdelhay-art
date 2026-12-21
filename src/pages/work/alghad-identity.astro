@@ -164,75 +164,6 @@ const videos = [
           </p>
         </div>
       </section>
-
-      <section class="case-sec">
-        <p class="case-kicker">١ · الهوية من الصفر</p>
-        <h2>ستة عناصر ثابتة، والباقي بيتغير</h2>
-        <p class="case-body-p">
-          النظام اتبنى على ستة قرارات بس. أي كارت جديد بيتحط في القالب ده، ووقت التصميم بيروح على المحتوى:
-          الصورة، والجملة، والرقم.
-        </p>
-        <div class="case-split">
-          <figure class="case-fig">
-            <Image src={card02} alt="كارت عن قدرات المسيّرة الإيرانية يوضّح اللوجو والعنوان وصناديق الأرقام والشريط السفلي" widths={[400, 520, 760]} sizes="(max-width: 900px) 100vw, 520px" loading="lazy" />
-            <figcaption>
-              كارت عسكري: اللوجو أعلى اليمين، العنوان تحته، أربع صناديق أرقام، والشريط السفلي كامل.
-              <span class="fig-credit">نفس مصدر الهيرو (Behance، ٢٨ يونيو ٢٠٢٣).</span>
-            </figcaption>
-          </figure>
-          <ol class="case-list">
-            {system.map((s) => (
-              <li><h3>{s.t}</h3><p>{s.b}</p></li>
-            ))}
-          </ol>
-        </div>
-      </section>
-
-      <section class="case-sec">
-        <p class="case-kicker">النظام في الشغل</p>
-        <h2>نفس القواعد على كل موضوع</h2>
-        <p class="case-body-p">عسكري، تاريخ، رياضة، سياسة. القالب واحد، والاختيارات اللي بتتغير هي الصورة واللون والجملة.</p>
-        <div class="case-grid">
-          {grid.map((g) => (
-            <figure class="case-card">
-              <Image src={g.img} alt={g.cap} widths={[320, 540, 760]} sizes="(max-width: 700px) 50vw, 25vw" loading="lazy" />
-              <figcaption>
-                <span class="gc-cat">{g.cat}</span>
-                <span class="gc-cap">{g.cap}</span>
-                {g.src && <span class="gc-src">المصدر على الكارت: {g.src}</span>}
-              </figcaption>
-            </figure>
-          ))}
-        </div>
-        <p class="case-credit">
-          كل الكروت دي من مشروع «Al Ghad tv channel infographic» المنشور باسمي على Behance في يونيو ٢٠٢٣،
-          والكروت منشورة زي ما هي بالمصادر اللي مكتوبة عليها.
-        </p>
-      </section>
-
-      <section class="case-sec">
-        <p class="case-kicker">الامتداد</p>
-        <h2>من المربع للأفقي والرأسي</h2>
-        <p class="case-body-p">
-          نفس الهوية لازم تشتغل على ثلاث شاشات: كارت مربع في الفيد، باكدج أفقي على يوتيوب وفيسبوك،
-          وريل رأسي على تيك توك وإنستجرام. الترتيب بيفضل ثابت، والمقاس هو اللي بيتغير.
-        </p>
-        <div class="ext-list">
-          {ext.map((e) => (
-            <div class:list={['ext-row', { 'ext-row--tall': !e.wide }]}>
-              <div class="ext-text">
-                <p class="ext-label">{e.label}</p>
-                <p>{e.b}</p>
-                <p class="fig-credit">{e.credit}</p>
-              </div>
-              <figure class="ext-fig">
-                <Image src={e.img} alt={e.alt} widths={[420, 760, 1080]} sizes="(max-width: 900px) 100vw, 56vw" loading="lazy" />
-              </figure>
-            </div>
-          ))}
-        </div>
-      </section>
-
       <section class="case-sec">
         <p class="case-kicker">من الكارت للفيديو</p>
         <h2>لما الموضوع بيستحق أكتر من كارت</h2>
@@ -265,16 +196,8 @@ const videos = [
           لأن فيسبوك مش بيعرضها للجمهور.
         </p>
       </section>
-
       <section class="case-sec">
-        <p class="case-kicker">٢ · الغلاف</p>
-        <h2>الغلاف بيطلع من نفس النظام</h2>
-        <p class="case-body-p">قالب الغلاف مستقل عن كارت الخبر، وبيتولد من نفس الهوية: اللوجو، ولون القسم، والخطوط، وشيب القسم. مش تصميم يدوي لكل ريل.</p>
-        <p class="case-note">مفيش فريمات للغلاف في المواد اللي عندي للغد، فالفقرة دي بالنص من غير فريم.</p>
-      </section>
-
-      <section class="case-sec">
-        <p class="case-kicker">٣ · تمبلت الريل</p>
+        <p class="case-kicker">١ · تمبلت الريل</p>
         <h2>النص جوه الريل وحركته، مش الغلاف بس</h2>
         <p class="case-body-p">التمبلت مش غلاف؛ ده اللي بيتحرك جوه الفيديو. سطور العنوان بلون القسم، التفريغ في سطرين، وكل عنصر ليه مكان ثابت ودخول وخروج محدد — فالحلقة الجديدة بتتظبط في دقايق، مش في ساعات. واللوجو والفوتر والشيب طبقة PNG ثابتة مكانها، والأوترو واحد لكل الريلز على خلفية شفافة.</p>
         <ReelFrames
@@ -289,17 +212,81 @@ const videos = [
           note="الفريمات من ريلز قناة الغد على فيسبوك، ٢٠ و٢١ ديسمبر ٢٠٢٦ (القراءة: ٢١ ديسمبر ٢٠٢٦). مقصوصة على الفريم بس، من غير أي تعديل على التصميم."
         />
       </section>
-
       <section class="case-sec">
-        <p class="case-kicker">٤ · الاقتباس والمنشور جوه الريل</p>
+        <p class="case-kicker">٢ · الغلاف</p>
+        <h2>الغلاف بيطلع من نفس النظام</h2>
+        <p class="case-body-p">قالب الغلاف مستقل عن كارت الخبر، وبيتولد من نفس الهوية: اللوجو، ولون القسم، والخطوط، وشيب القسم. مش تصميم يدوي لكل ريل.</p>
+      </section>
+      <section class="case-sec">
+        <p class="case-kicker">٣ · الاقتباس والمنشور جوه الريل</p>
         <h2>الاقتباس والمنشور ليهم تمبلت وحركة، مش لصق</h2>
         <p class="case-body-p">الاقتباس ليه شكله وحركته: بيدخل بمحاذاة معينة وبيقف مدة تكفي للقراءة. ونفس الحكاية لمنشور فيسبوك أو X: بيتحط جوه الريل ببرواز ثابت، ويتحرك زي باقي العناصر.</p>
-        <ReelFrames
-          rules={['كارت الاقتباس', 'حركة كارت الاقتباس', 'منشور فيسبوك أو X جوه الريل', 'حركة المنشور']}
-          note="نفس الحكاية: الفريمات من الفيديو نفسه، والبلوك جاهز لحد ما توصل."
-        />
       </section>
-
+      <section class="case-sec">
+        <p class="case-kicker">٤ · الهوية من الصفر</p>
+        <h2>ستة عناصر ثابتة، والباقي بيتغير</h2>
+        <p class="case-body-p">
+          النظام اتبنى على ستة قرارات بس. أي كارت جديد بيتحط في القالب ده، ووقت التصميم بيروح على المحتوى:
+          الصورة، والجملة، والرقم.
+        </p>
+        <div class="case-split">
+          <figure class="case-fig">
+            <Image src={card02} alt="كارت عن قدرات المسيّرة الإيرانية يوضّح اللوجو والعنوان وصناديق الأرقام والشريط السفلي" widths={[400, 520, 760]} sizes="(max-width: 900px) 100vw, 520px" loading="lazy" />
+            <figcaption>
+              كارت عسكري: اللوجو أعلى اليمين، العنوان تحته، أربع صناديق أرقام، والشريط السفلي كامل.
+              <span class="fig-credit">نفس مصدر الهيرو (Behance، ٢٨ يونيو ٢٠٢٣).</span>
+            </figcaption>
+          </figure>
+          <ol class="case-list">
+            {system.map((s) => (
+              <li><h3>{s.t}</h3><p>{s.b}</p></li>
+            ))}
+          </ol>
+        </div>
+      </section>
+      <section class="case-sec">
+        <p class="case-kicker">النظام في الشغل</p>
+        <h2>نفس القواعد على كل موضوع</h2>
+        <p class="case-body-p">عسكري، تاريخ، رياضة، سياسة. القالب واحد، والاختيارات اللي بتتغير هي الصورة واللون والجملة.</p>
+        <div class="case-grid">
+          {grid.map((g) => (
+            <figure class="case-card">
+              <Image src={g.img} alt={g.cap} widths={[320, 540, 760]} sizes="(max-width: 700px) 50vw, 25vw" loading="lazy" />
+              <figcaption>
+                <span class="gc-cat">{g.cat}</span>
+                <span class="gc-cap">{g.cap}</span>
+                {g.src && <span class="gc-src">المصدر على الكارت: {g.src}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+        <p class="case-credit">
+          كل الكروت دي من مشروع «Al Ghad tv channel infographic» المنشور باسمي على Behance في يونيو ٢٠٢٣،
+          والكروت منشورة زي ما هي بالمصادر اللي مكتوبة عليها.
+        </p>
+      </section>
+      <section class="case-sec">
+        <p class="case-kicker">الامتداد</p>
+        <h2>من المربع للأفقي والرأسي</h2>
+        <p class="case-body-p">
+          نفس الهوية لازم تشتغل على ثلاث شاشات: كارت مربع في الفيد، باكدج أفقي على يوتيوب وفيسبوك،
+          وريل رأسي على تيك توك وإنستجرام. الترتيب بيفضل ثابت، والمقاس هو اللي بيتغير.
+        </p>
+        <div class="ext-list">
+          {ext.map((e) => (
+            <div class:list={['ext-row', { 'ext-row--tall': !e.wide }]}>
+              <div class="ext-text">
+                <p class="ext-label">{e.label}</p>
+                <p>{e.b}</p>
+                <p class="fig-credit">{e.credit}</p>
+              </div>
+              <figure class="ext-fig">
+                <Image src={e.img} alt={e.alt} widths={[420, 760, 1080]} sizes="(max-width: 900px) 100vw, 56vw" loading="lazy" />
+              </figure>
+            </div>
+          ))}
+        </div>
+      </section>
       <section class="case-sec">
         <p class="case-kicker">النتيجة</p>
         <h2>إيه اللي فضل بعد الشغل</h2>
@@ -319,7 +306,6 @@ const videos = [
           </p>
         </div>
       </section>
-
       <section class="case-sec">
         <p class="case-kicker">النظام</p>
         <h2>القياسات اللي الملف ده اتبنى عليها</h2>
@@ -329,7 +315,6 @@ const videos = [
         </p>
         <p><a class="btn btn--ghost" href="/work/alghad-identity/system/">صفحة النظام والقياسات</a></p>
       </section>
-
       <section class="case-sec">
         <p class="case-kicker">اللوجو</p>
         <h2>نسخ اللوجو التلاتة</h2>
@@ -353,7 +338,6 @@ const videos = [
         </div>
         <p class="case-note">القناة اعتمدت الأبيض على المواد، والكحلي للطباعة.</p>
       </section>
-
       <section class="case-sec">
         <p class="case-kicker">ملاحظة عن المواد</p>
         <div class="case-body">
@@ -366,6 +350,7 @@ const videos = [
             الكروت، الباكدجات، والريلز.
           </p>
         </div>
+      </section>
       <section class="case-sec">
         <p class="case-kicker">المنهج</p>
         <h2>الشكل مبني على قياس، واللون بيتحسب قبل ما يتختار</h2>
@@ -388,7 +373,6 @@ const videos = [
           </div>
         </div>
       </section>
-
       <section class="case-sec case-sec--last">
         <p class="case-kicker">٥ · التسليم</p>
         <h2>اللي بيتسلّم نظام شغّال على بريمير، مش تصاميم</h2>
@@ -404,7 +388,6 @@ const videos = [
           <a class="btn btn--ghost" href="/design/">كل الأعمال</a>
           <a class="btn btn--primary" href="/contact/">اطلب شغل</a>
         </div>
-      </section>
     </div>
   </article>
 </Base>

@@ -12,9 +12,8 @@ const {
 
 const gridClass = cols ? `reel-frames reel-frames--${cols}` : 'reel-frames';
 
-const emptyCount = Math.max(rules.length, 1);
 ---
-{frames.length > 0 ? (
+{frames.length > 0 && (
   <div class={gridClass}>
     {frames.map((f) => (
       <figure class="reel-frame">
@@ -28,16 +27,5 @@ const emptyCount = Math.max(rules.length, 1);
       </figure>
     ))}
   </div>
-) : (
-  <div class={gridClass}>
-    {rules.slice(0, emptyCount).map((r, i) => (
-      <figure class="reel-frame">
-        <div class="reel-shot reel-shot--empty">
-          <span class="reel-slot-num">{String(i + 1).padStart(2, '0')}</span>
-          <span class="reel-slot-label">{r}</span>
-        </div>
-      </figure>
-    ))}
-  </div>
 )}
-{note && <p class="reel-empty-note">{note}</p>}
+{note && frames.length > 0 && <p class="reel-empty-note">{note}</p>}
