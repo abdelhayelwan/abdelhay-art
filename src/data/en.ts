@@ -27,6 +27,7 @@ export const navEn = [
 
 export const timelineEn = [
   { years: '2026 – now', role: 'Founder & Editor-in-Chief', org: 'Madarat' },
+  { years: '2011 – present · intermittent', role: 'Freelance journalist', org: 'Pieces and investigations published over the years alongside full-time TV work' },
   { years: '2020 – 2026', role: 'Art Director, creative team', org: 'Al Ghad TV' },
   { years: '2025', role: 'Built the platform visual identity and applied it on social', org: 'ABC News Egypt' },
   { years: '2013 – 2020', role: 'Senior editor & creative contributor', org: 'Al Mehwar TV' },
