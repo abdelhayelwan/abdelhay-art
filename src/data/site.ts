@@ -118,8 +118,8 @@ export const otherWork = [
   { src: tiktokRedSea, alt: 'فريم من ريل «حمراء الأسد» من سلسلة أيام الزمان: رجل بزي تاريخي وعمامة، وعليه لوجو تيك توك واسم الحلقة', caption: 'أيام الزمان — حمراء الأسد', altEn: 'Frame from the Hamra al-Assad reel in the Ayyam al-Zaman series: a man in period dress and a turban, with the TikTok mark and the episode name', captionEn: 'Ayyam al-Zaman — Hamra al-Assad' },
   { src: tiktokVietnam, alt: 'فيديو تيك توك عن فيتنام', caption: 'تيك توك — فيتنام', altEn: 'A short TikTok video about Vietnam', captionEn: 'TikTok — Vietnam' },
   { src: youtubeAi, alt: 'عمل إنتاج بالذكاء الاصطناعي', caption: 'إنتاج بالذكاء الاصطناعي', altEn: 'An AI production piece', captionEn: 'AI production' },
-  { src: alghadFashion, alt: 'ريل من قناة الغد', caption: 'الغد — ريل', altEn: 'A reel from Al Ghad TV', captionEn: 'Al Ghad — reel' },
-  { src: alghadSchool, alt: 'تقرير إنساني من قناة الغد', caption: 'الغد — تقرير إنساني', altEn: 'A human-interest report from Al Ghad TV', captionEn: 'Al Ghad — human-interest report' },
+  { src: alghadFashion, alt: 'ريل من قناة الغد', caption: 'الغد — ريل', altEn: 'A reel from Alghad TV', captionEn: 'Alghad — reel' },
+  { src: alghadSchool, alt: 'تقرير إنساني من قناة الغد', caption: 'الغد — تقرير إنساني', altEn: 'A human-interest report from Alghad TV', captionEn: 'Alghad — human-interest report' },
   { src: abcBallon, alt: 'ريل رياضي من ABC News Egypt', caption: 'ABC — الكرة الذهبية', altEn: 'A sports reel from ABC News Egypt', captionEn: 'ABC — Ballon d\'Or' },
   { src: abcHeat, alt: 'ريل شرح من ABC News Egypt', caption: 'ABC — شرح توعوي', altEn: 'An explainer reel from ABC News Egypt', captionEn: 'ABC — explainer' },
 ];
