@@ -20,7 +20,7 @@ await page.addStyleTag({ content: `
   .sec-head { margin: 0 0 4px !important; }
   h2 { font-size: 13px !important; margin: 0 !important; text-transform: uppercase; letter-spacing: .06em; }
   .timeline { margin: 0 !important; border-top: none !important; }
-  .timeline li { grid-template-columns: 178px 1fr !important; gap: 14px !important; align-items: baseline !important; }
+  .timeline li { grid-template-columns: 200px 1fr !important; gap: 14px !important; align-items: baseline !important; }
   .timeline li { padding: 4px 0 !important; font-size: 11.5px !important; line-height: 1.35 !important;
                  break-inside: avoid; page-break-inside: avoid; }
   .meta-table { font-size: 11.5px !important; width: 100% !important; }
