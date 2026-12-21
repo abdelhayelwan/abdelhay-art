@@ -9,17 +9,6 @@ const enTitles: Record<string, string> = {
   'abc-news-egypt': 'ABC News Egypt: one identity across every story',
   madarat: 'Madarat: a news platform built from scratch',
 };
-const otherEn = [
-  'Cairo Matba5 — animated logo',
-  'Moro — social advertising',
-  'TikTok — Red Sea',
-  'TikTok — Vietnam',
-  'AI production',
-  'Al Ghad — reel',
-  'Al Ghad — human-interest report',
-  'ABC — Ballon d\'Or',
-  'ABC — explainer',
-];
 ---
 <BaseEn title={title} description={description} path="/design/">
   <section class="tool-hero">
@@ -38,7 +27,7 @@ const otherEn = [
             <Image src={work.cover} alt={work.coverAlt} widths={[360, 560, 800]} sizes="(max-width: 820px) 100vw, 33vw" loading={i < 3 ? 'eager' : 'lazy'} />
           </div>
           <div class="d-title">{enTitles[work.slug] ?? work.title}</div>
-          <div class="d-cap">{work.year} · {work.tags}</div>
+          <div class="d-cap">{work.year} · {work.tagsEn ?? work.tags}</div>
           <span class="d-cta">Case study</span>
         </a>
       ))}
@@ -49,8 +38,8 @@ const otherEn = [
       <div class="ext-list">
         {otherWork.map((item, i) => (
           <div class="ext-row">
-            <Image src={item.src} alt={item.alt} widths={[240, 400]} sizes="(max-width: 820px) 100vw, 240px" loading="lazy" />
-            <p class="ext-text">{otherEn[i] ?? item.caption}</p>
+            <Image src={item.src} alt={item.altEn ?? item.alt} widths={[240, 400]} sizes="(max-width: 820px) 100vw, 240px" loading="lazy" />
+            <p class="ext-text">{item.captionEn ?? item.caption}</p>
           </div>
         ))}
       </div>

@@ -14,6 +14,17 @@ export interface WritingGroup {
 
 export const writing: WritingGroup[] = [
   {
+    id: 'coverage',
+    label: 'تغطيات',
+    intro: 'تغطيات صحفية لمؤتمرات وفعاليات حضرتها، منشورة على مدارات.',
+    items: [
+      { title: 'ثمانية عشر جلسة في يومين: ما خرجت به من منتدى مصر للإعلام', href: 'https://madarat.site/news/article-mxqd0i61' },
+      { title: 'HWPL تنظّم فعالية «تكريم وسائل الإعلام ٢٠٢٦» وتبحث تحويل الاهتمام إلى عمل ملموس', href: 'https://madarat.site/news/hwpl-mxlwc4z3' },
+      { title: 'HWPL تحتفي بالصحفيين في فعاليتها الإعلامية لعام ٢٠٢٦', href: 'https://madarat.site/news/hwpl-2026-mxhpsp06' },
+      { title: 'جرجس فكري في ملتقى أريج: صعوبات صناعة المحتوى السياسي وسؤال العلاقة بين الصحفيين وصنّاع المحتوى', href: 'https://madarat.site/news/article-mxhonp16' },
+    ],
+  },
+  {
     id: 'madarat',
     label: 'مدارات',
     intro: 'تحقيقات ومقالات باسمي على منصتي، بمصادرها ومنهجيتها.',

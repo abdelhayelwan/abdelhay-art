@@ -81,6 +81,7 @@ export const works = [
     client: 'قناة الغد',
     year: '2020 – 2026',
     tags: 'هوية بصرية · إدارة فنية · سوشيال',
+    tagsEn: 'Visual identity · Art direction · Social',
     summary: 'كيف تنتقل هوية قناة إخبارية من الشاشة إلى السوشيال ميديا من غير أن تفقد شخصيتها.',
     cover: alghadHeroBoard,
     coverAlt: 'أربع كروت منشورة من قناة الغد: عاجل، تحقيق، موضوع، وغلاف ريل، تحت لوجو الغد وشريط ألوان الأقسام',
@@ -92,6 +93,7 @@ export const works = [
     client: 'ABC News Egypt',
     year: '2025',
     tags: 'هوية بصرية · موشن · سوشيال',
+    tagsEn: 'Visual identity · Motion · Social',
     summary: 'بناء الهوية البصرية لمنصة إخبارية رقمية، وتطبيقها على الأخبار الرياضية والشرح والتحقيقات.',
     cover: abcBoard,
     coverAlt: 'لوحة من هوية ABC News Egypt: اللوجو على أسود، شريط ألوان برتقالي وأبيض، وأربع أغلفة ريل منشورة',
@@ -103,6 +105,7 @@ export const works = [
     client: 'مدارات',
     year: '2026',
     tags: 'منتج رقمي · تصميم · تحرير',
+    tagsEn: 'Digital product · Design · Editorial',
     summary: 'من فكرة إلى منصة منشورة: التصميم، غرفة التحرير، خط الإنتاج، والظهور في البحث.',
     cover: madaratBoard,
     coverAlt: 'لوحة من هوية مدارات: اللوجو، شريط ألوان المنصة، وأربع شاشات من الموقع المنشور',
@@ -111,15 +114,15 @@ export const works = [
 ] as const;
 
 export const otherWork = [
-  { src: cairoMatba5, alt: 'لوجو قناة كايرو مطبخ المتحرك', caption: 'كايرو مطبخ — لوجو متحرك' },
-  { src: moroSocial, alt: 'إعلان سوشيال لمورو آيس كريم', caption: 'مورو — إعلان سوشيال' },
-  { src: tiktokRedSea, alt: 'فيديو تيك توك عن البحر الأحمر', caption: 'تيك توك — البحر الأحمر' },
-  { src: tiktokVietnam, alt: 'فيديو تيك توك عن فيتنام', caption: 'تيك توك — فيتنام' },
-  { src: youtubeAi, alt: 'عمل إنتاج بالذكاء الاصطناعي', caption: 'إنتاج بالذكاء الاصطناعي' },
-  { src: alghadFashion, alt: 'ريل من قناة الغد', caption: 'الغد — ريل' },
-  { src: alghadSchool, alt: 'تقرير إنساني من قناة الغد', caption: 'الغد — تقرير إنساني' },
-  { src: abcBallon, alt: 'ريل رياضي من ABC News Egypt', caption: 'ABC — الكرة الذهبية' },
-  { src: abcHeat, alt: 'ريل شرح من ABC News Egypt', caption: 'ABC — شرح توعوي' },
+  { src: cairoMatba5, alt: 'لوجو قناة كايرو مطبخ المتحرك', caption: 'كايرو مطبخ — لوجو متحرك', altEn: 'The animated Cairo Matba5 channel logo', captionEn: 'Cairo Matba5 — animated logo' },
+  { src: moroSocial, alt: 'إعلان سوشيال لمورو آيس كريم', caption: 'مورو — إعلان سوشيال', altEn: 'A social ad for Moro ice cream', captionEn: 'Moro — social ad' },
+  { src: tiktokRedSea, alt: 'فريم من ريل «حمراء الأسد» من سلسلة أيام الزمان: رجل بزي تاريخي وعمامة، وعليه لوجو تيك توك واسم الحلقة', caption: 'أيام الزمان — حمراء الأسد', altEn: 'Frame from the Hamra al-Assad reel in the Ayyam al-Zaman series: a man in period dress and a turban, with the TikTok mark and the episode name', captionEn: 'Ayyam al-Zaman — Hamra al-Assad' },
+  { src: tiktokVietnam, alt: 'فيديو تيك توك عن فيتنام', caption: 'تيك توك — فيتنام', altEn: 'A short TikTok video about Vietnam', captionEn: 'TikTok — Vietnam' },
+  { src: youtubeAi, alt: 'عمل إنتاج بالذكاء الاصطناعي', caption: 'إنتاج بالذكاء الاصطناعي', altEn: 'An AI production piece', captionEn: 'AI production' },
+  { src: alghadFashion, alt: 'ريل من قناة الغد', caption: 'الغد — ريل', altEn: 'A reel from Al Ghad TV', captionEn: 'Al Ghad — reel' },
+  { src: alghadSchool, alt: 'تقرير إنساني من قناة الغد', caption: 'الغد — تقرير إنساني', altEn: 'A human-interest report from Al Ghad TV', captionEn: 'Al Ghad — human-interest report' },
+  { src: abcBallon, alt: 'ريل رياضي من ABC News Egypt', caption: 'ABC — الكرة الذهبية', altEn: 'A sports reel from ABC News Egypt', captionEn: 'ABC — Ballon d\'Or' },
+  { src: abcHeat, alt: 'ريل شرح من ABC News Egypt', caption: 'ABC — شرح توعوي', altEn: 'An explainer reel from ABC News Egypt', captionEn: 'ABC — explainer' },
 ];
 
 export const services = [
@@ -232,11 +235,11 @@ export const designItems: DesignItem[] = [
     alt: 'إعلان سوشيال لمورو آيس كريم',
   },
   {
-    title: 'تيك توك — البحر الأحمر',
-    caption: 'فيديو قصير بمقاس رأسي وإيقاع موبايل',
+    title: 'أيام الزمان — حمراء الأسد',
+    caption: 'ريل ٣٠ ثانية من سلسلة تاريخية بستايل سيلفي: إعادة تمثيل غزوة حمراء الأسد',
     cats: ['ريلز'],
     img: tiktokRedSea,
-    alt: 'فيديو تيك توك عن البحر الأحمر',
+    alt: 'فريم من ريل «حمراء الأسد» من سلسلة أيام الزمان: رجل بزي تاريخي وعمامة، وعليه لوجو تيك توك واسم الحلقة',
   },
   {
     title: 'تيك توك — فيتنام',

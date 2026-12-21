@@ -3,8 +3,9 @@ import Base from '../layouts/Base.astro';
 import { writing } from '../data/writing';
 
 const title = 'صحافة — عبدالحي علوان';
-const description = 'ستة تحقيقات على مدارات، وثلاثة مقالات على Medium، وأربعة على LinkedIn: حجب الإنترنت، الفجوة الرقمية، الإعلام المصري، والذكاء الاصطناعي في الإبداع.';
-const total = writing.reduce((n, g) => n + g.items.length, 0) - 1;
+const description = 'ستة تحقيقات على مدارات، وأربع تغطيات لمؤتمرات وفعاليات، وثلاثة مقالات على Medium، وأربعة على LinkedIn: حجب الإنترنت، الفجوة الرقمية، الإعلام المصري، والذكاء الاصطناعي في الإبداع.';
+const links = writing.reduce((n, g) => n + g.items.length, 0);
+const total = links - 1;
 const ar = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
 const filters = [{ id: 'all', label: 'الكل' }, ...writing.map((g) => ({ id: g.id, label: g.label }))];
 ---
@@ -14,8 +15,8 @@ const filters = [{ id: 'all', label: 'الكل' }, ...writing.map((g) => ({ id: 
       <p class="eyebrow">المسار الثاني</p>
       <h1>صحافة: تحقيقات ومقالات باسمي.</h1>
       <p class="lede">
-        ستة تحقيقات على مدارات، وثلاثة مقالات على Medium، وأربعة على LinkedIn.
-        «من شمس الشرق» منشور بالعربية والإنجليزية، فالحساب {ar(total)} مقالًا في {ar(13)} لينكًا.
+        ستة تحقيقات على مدارات، وأربع تغطيات لمؤتمرات وفعاليات، وثلاثة مقالات على Medium، وأربعة على LinkedIn.
+        «من شمس الشرق» منشور بالعربية والإنجليزية، فالحساب {ar(total)} مقالًا في {ar(links)} لينكًا.
       </p>
     </div>
   </section>

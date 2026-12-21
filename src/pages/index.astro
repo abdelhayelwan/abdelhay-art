@@ -2,6 +2,9 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { site, heroCases, investigations, works, otherWork, services, timeline, tracks } from '../data/site';
+import { writing } from '../data/writing';
+const linksCount = writing.reduce((n, g) => n + g.items.length, 0);
+const arNum = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[Number(d)]);
 
 const title = 'عبدالحي علوان — مدير فني ومدير إبداعي';
 const description = 'مدير فني ومدير إبداعي بخبرة تتجاوز 15 عامًا في التلفزيون والمنصات الرقمية، ومؤسس ورئيس تحرير منصة مدارات. هويات بصرية، إدارة فنية، موشن جرافيك، ومحتوى بالذكاء الاصطناعي.';
@@ -44,7 +47,7 @@ const description = 'مدير فني ومدير إبداعي بخبرة تتجا
         <div class="hero-stats">
           <div class="stat"><b>+15</b><span>سنة في الميديا</span></div>
           <div class="stat"><b>5</b><span>قنوات ومنصات</span></div>
-          <div class="stat"><b>12</b><span>مقالًا منشورًا</span></div>
+          <div class="stat"><b>{arNum(linksCount - 1)}</b><span>مقالًا منشورًا</span></div>
         </div>
       </div>
 
@@ -203,7 +206,7 @@ const description = 'مدير فني ومدير إبداعي بخبرة تتجا
           ))}
         </ul>
         <p style="margin-top:18px;font-size:14px;color:var(--muted)">
-          وله <a href="/writing/" style="border-bottom:1px solid var(--line-strong);color:var(--ink)">١٣ منشورًا</a> بين تحقيق ومقال على مدارات وMedium وLinkedIn.
+          وله <a href="/journalism/" style="border-bottom:1px solid var(--line-strong);color:var(--ink)">{arNum(linksCount)} منشورًا</a> بين تحقيق ومقال على مدارات وMedium وLinkedIn.
         </p>
         <div class="hero-actions" style="margin-top:22px">
           <a class="btn btn--ghost" href="/about/">عنّي بالتفصيل</a>
