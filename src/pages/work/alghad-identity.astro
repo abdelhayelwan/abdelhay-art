@@ -240,6 +240,13 @@ const videos = [
           مش كل خبر بيتحل بكارت. في مواضيع بتستحق فيديو كامل، وده اللي اشتغلت عليه بنفسي من الفكرة لحد التسليم:
           السكربت، الإخراج، المونتاج، الجرافيك، وإعادة التمثيل بالـAI. كل حاجة ما عدا الصوت.
         </p>
+        <figure class="reel-player">
+          <video controls playsinline preload="none" poster="/media/alghad-meloni-poster.webp" width="720" height="1280">
+            <source src="/media/alghad-meloni-web.mp4" type="video/mp4" />
+            <a href="/media/alghad-meloni-web.mp4">تحميل الفيديو</a>
+          </video>
+          <figcaption>في خزانة ميلوني — تصميم الشاشة والهوية البصرية لقناة الغد</figcaption>
+        </figure>
         <div class="vid-list">
           {videos.map((v) => (
             <div class="vid-item">
