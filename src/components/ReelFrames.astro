@@ -7,12 +7,15 @@ const {
   frames = [] as Frame[],
   rules = [] as string[],
   note = '',
-} = Astro.props as { frames?: Frame[]; rules?: string[]; note?: string };
+  cols = 0,
+} = Astro.props as { frames?: Frame[]; rules?: string[]; note?: string; cols?: number };
+
+const gridClass = cols ? `reel-frames reel-frames--${cols}` : 'reel-frames';
 
 const emptyCount = Math.max(rules.length, 1);
 ---
 {frames.length > 0 ? (
-  <div class="reel-frames">
+  <div class={gridClass}>
     {frames.map((f) => (
       <figure class="reel-frame">
         <div class="reel-shot">
@@ -26,7 +29,7 @@ const emptyCount = Math.max(rules.length, 1);
     ))}
   </div>
 ) : (
-  <div class="reel-frames">
+  <div class={gridClass}>
     {rules.slice(0, emptyCount).map((r, i) => (
       <figure class="reel-frame">
         <div class="reel-shot reel-shot--empty">

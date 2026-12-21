@@ -17,6 +17,11 @@ import reelCover from '../../assets/img/abc/reel-cover-mbappe.webp';
 import reelTitleBox from '../../assets/img/abc/reel-titlebox-mao.webp';
 import reelPostPhone from '../../assets/img/abc/reel-post-phone.webp';
 import reelPostX from '../../assets/img/abc/reel-post-x-cnbc.webp';
+import prodCover from '../../assets/img/abc/prod-cover.webp';
+import prodNameLabel from '../../assets/img/abc/prod-name-label.webp';
+import prodChapterDiagnosis from '../../assets/img/abc/prod-chapter-diagnosis.webp';
+import prodChapterBias from '../../assets/img/abc/prod-chapter-bias.webp';
+import prodEndcard from '../../assets/img/abc/prod-endcard.webp';
 
 const title = 'ABC News Egypt: هوية واحدة عبر كل قصة — عبدالحي علوان';
 const description = 'دراسة حالة: بناء الهوية البصرية لمنصة ABC News Egypt الرقمية وتطبيقها على أغلفة الريل والكروت والأخبار اليومية.';
@@ -223,6 +228,23 @@ const reels = [
       </section>
 
       <section class="case-sec">
+        <p class="case-kicker">من الكتابة للتنفيذ</p>
+        <h2>نفس قواعد الشاشة، بس جوه إنتاج كامل</h2>
+        <p class="case-body-p">الفيديو ده مش قالب قصير: إنتاج كامل مدته ٢:٥٣ دقيقة، من السكريبت للتصوير للمونتاج — كتبته وصوّرته وأخرجته وطلّعت المنتج النهائي بنفسي، والتقديم لرحمة الدياسطي. ونفس قواعد الشاشة اللي فوق شغالة جوه الإنتاج الكامل: عنوان سطرين على الغلاف، بوكس اسم، وعنوان فصل فوق الكادر جنب اللوجو.</p>
+        <ReelFrames
+          frames={[
+            { src: prodCover, title: 'الغلاف', alt: 'غلاف ريل ABC: لقطة في كوريدور مستشفى بلبس دكتور، وعنوان سطرين برتقالي وأبيض، وزرار play، وفوتر أيقونات السوشيال', cap: 'مقدمة بلقطة في كوريدور مستشفى بلبس دكتور، وعنوان سطرين: «معاملة الراجل والست» برتقالي و«طبيباً في مصر» أبيض، وزرار play، والفوتر.' },
+            { src: prodNameLabel, title: 'ليبل الاسم', alt: 'فريم من نفس الريل: مستطيل أبيض بشريط برتقالي على اليمين، وفيه اسم رحمة الدياسطي', cap: 'مستطيل أبيض بشريط برتقالي على اليمين، وفيه الاسم: «رحمة الدياسطي».' },
+            { src: prodChapterDiagnosis, title: 'عنوان فصل', alt: 'فريم من نفس الريل: عنوان فصل «التأخير في التشخيص» أبيض أعلى الكادر جنب اللوجو', cap: '«التأخير في التشخيص» أبيض أعلى الكادر، جنب اللوجو.' },
+            { src: prodChapterBias, title: 'عنوان فصل', alt: 'فريم من نفس الريل: عنوان فصل «التحيز» على اليمين، على نفس الأرضية الباردة', cap: '«التحيز» على اليمين، على نفس الأرضية الباردة.' },
+            { src: prodEndcard, title: 'كارت النهاية', alt: 'فريم من نفس الريل: كارت نهاية ABC بلوجو المنصة على أرضية بنفسجية', cap: 'كارت النهاية: لوجو ABC News Egypt على أرضية بنفسجية.' },
+          ]}
+          cols={5}
+          note="الفريمات الخمسة ٧٢٠×١٢٨٠ من ريل منشور على حساب abcnewsegypt على إنستجرام، قراءة ٢١ ديسمبر ٢٠٢٦، ومن غير أي تعديل عليها."
+        />
+      </section>
+
+      <section class="case-sec">
         <p class="case-kicker">النظام</p>
         <h2>القياسات اللي الشغل ده اتبنى عليها</h2>
         <p style="color:var(--ink-soft);line-height:1.9;max-width:62ch;margin:12px 0 18px">
@@ -237,13 +259,15 @@ const reels = [
         <div class="case-body">
           <p>
             أغلفة الحالات هنا من أغلفة المنشورة على قناة ABC News Egypt على يوتيوب. القياسات في صفحة النظام
-            مأخوذة من ٨ أغلفة من القناة، مش من ملفات التصميم الأصلية. وفريمات الريل في الأقسام ٢ و٣ و٤ من
-            ريل منشور على حساب القناة على إنستجرام، قراءة ٢١ ديسمبر ٢٠٢٦.
+            مأخوذة من ٨ أغلفة من القناة، مش من ملفات التصميم الأصلية. وفريمات الريل في الأقسام ٢ و٣ و٤ وفي
+            قسم «من الكتابة للتنفيذ» من ريلز منشورة على حساب القناة على إنستجرام، قراءة ٢١ ديسمبر ٢٠٢٦.
           </p>
           <p class="case-disclaimer">
             الهوية البصرية للمنصة من شغلي. المواد المنشورة حقوقها للمنصة، ومنشورة هنا كنماذج من التطبيق.
           </p>
         </div>
+      </section>
+
       <section class="case-sec">
         <p class="case-kicker">المنهج</p>
         <h2>الشكل مبني على قياس، واللون بيتحسب قبل ما يتختار</h2>
@@ -282,7 +306,6 @@ const reels = [
           <a class="btn btn--ghost" href="/design/">كل الأعمال</a>
           <a class="btn btn--primary" href="/contact/">اطلب شغل</a>
         </div>
-      </section>
     </div>
   </article>
 </Base>
