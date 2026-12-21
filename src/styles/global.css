@@ -51,6 +51,10 @@ ul{margin:0;padding:0;list-style:none}
 .lede{color:var(--ink-soft);font-size:clamp(16px,1.25vw,19px);line-height:1.85;max-width:62ch}
 .skip{position:absolute;inset-inline-start:-9999px;top:0;background:var(--ink);color:var(--paper);padding:12px 18px;z-index:100}
 .skip:focus{inset-inline-start:12px;top:12px}
+.to-top{position:fixed;inset-inline-start:18px;bottom:18px;z-index:70;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line-strong);border-radius:50%;background:var(--paper);color:var(--ink);box-shadow:0 8px 22px rgba(18,16,14,.14);cursor:pointer;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s var(--ease),transform .25s var(--ease),background .3s var(--ease),color .3s var(--ease)}
+.to-top.is-on{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{background:var(--ink);color:var(--paper)}
+@media (max-width:760px){.to-top{inset-inline-start:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px))}}
 
 /* ---------- Header ---------- */
 .site-header{
@@ -70,6 +74,8 @@ ul{margin:0;padding:0;list-style:none}
 .nav a{padding-block:6px;white-space:nowrap;position:relative}
 .nav a::after{content:"";position:absolute;inset-inline:0;bottom:0;height:1px;background:var(--ink);transform:scaleX(0);transform-origin:var(--origin,right);transition:transform .35s var(--ease)}
 .nav a:hover::after{transform:scaleX(1)}
+.nav a.is-active{color:var(--ink);font-weight:600}
+.nav a.is-active::after{transform:scaleX(1)}
 .header-cta{
   display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);
   padding:9px 16px;border-radius:2px;font-size:14px;font-weight:600;white-space:nowrap;
@@ -78,7 +84,7 @@ ul{margin:0;padding:0;list-style:none}
 .header-cta:hover{background:var(--ink);color:var(--paper)}
 @media (max-width:760px){
   .header-inner{min-height:auto;gap:10px}
-  .nav{order:3;width:100%;border-top:1px solid var(--line);padding-top:10px;margin-top:2px;flex-wrap:wrap;overflow:visible;gap:8px 16px;font-size:14px}
+  .nav{order:3;width:100%;border-top:1px solid var(--line);padding-top:10px;margin-top:2px;flex-wrap:nowrap;overflow-x:auto;gap:8px 14px;font-size:13.5px;-webkit-overflow-scrolling:touch}
   .nav a[href="/contact/"]{display:none}
 }
 

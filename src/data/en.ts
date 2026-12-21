@@ -16,6 +16,7 @@ export const en = {
 };
 
 export const navEn = [
+  { label: 'Home', href: '/en/' },
   { label: 'Design & Media', href: '/en/design/' },
   { label: 'Journalism', href: '/en/journalism/' },
   { label: 'Tools', href: '/en/tools/' },

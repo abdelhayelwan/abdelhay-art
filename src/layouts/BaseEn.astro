@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import { en, navEn } from '../data/en';
+import BackToTop from '../components/BackToTop.astro';
 
 interface Props {
   title: string;
@@ -14,6 +15,13 @@ const enPath = path === '/' ? '/en/' : path.startsWith('/en/') ? path : `/en${pa
 const canonical = new URL(enPath, Astro.site);
 const arPath = enPath.replace(/^\/en/, '') || '/';
 const year = new Date().getFullYear();
+const enCurrent = Astro.url.pathname.replace(/\/+$/, '') || '/en';
+const isActiveEn = (href: string) => {
+  const h = href.replace(/\/+$/, '');
+  if (h === '/en') return enCurrent === '/en';
+  if (h === '/en/design') return enCurrent === '/en/design' || enCurrent.startsWith('/en/work');
+  return enCurrent === h || enCurrent.startsWith(h + '/');
+};
 ---
 <!doctype html>
 <html lang="en" dir="ltr">
@@ -58,7 +66,7 @@ const year = new Date().getFullYear();
           </a>
         </div>
         <nav class="nav" aria-label="Main navigation">
-          {navEn.map((item) => <a href={item.href}>{item.label}</a>)}
+          {navEn.map((item) => <a href={item.href} class:list={[{ 'is-active': isActiveEn(item.href) }]} aria-current={isActiveEn(item.href) ? 'page' : undefined}>{item.label}</a>)}
         </nav>
         <a class="header-cta" href="/en/contact/">
           Hire me
@@ -73,12 +81,13 @@ const year = new Date().getFullYear();
       <div class="wrap footer-inner">
         <p>© {year} {en.name} — {en.location}</p>
         <nav class="footer-links" aria-label="Footer links">
-          {navEn.map((item) => <a href={item.href}>{item.label}</a>)}
+          {navEn.map((item) => <a href={item.href} class:list={[{ 'is-active': isActiveEn(item.href) }]} aria-current={isActiveEn(item.href) ? 'page' : undefined}>{item.label}</a>)}
           <a href="/">العربية</a>
           <a href={`mailto:${en.email}`}>{en.email}</a>
         </nav>
       </div>
     </footer>
+    <BackToTop label="Back to top" />
     <script>
       const io = new IntersectionObserver(
         (entries) => {

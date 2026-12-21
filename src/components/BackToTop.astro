@@ -1,0 +1,33 @@
+---
+interface Props {
+  label?: string;
+}
+const { label = 'الرجوع لأعلى الصفحة' } = Astro.props;
+---
+<button class="to-top" type="button" data-to-top aria-label={label} tabindex="-1">
+  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" aria-hidden="true">
+    <path d="M12 19V6m0 0-5.5 5.5M12 6l5.5 5.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="square"></path>
+  </svg>
+</button>
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-to-top]');
+  if (btn) {
+    const foot = document.querySelector('footer');
+    const update = () => {
+      const past = window.scrollY > 600;
+      const footTop = foot ? foot.getBoundingClientRect().top : Infinity;
+      const footVisible = footTop < window.innerHeight - 80;
+      const on = past && !footVisible;
+      btn.classList.toggle('is-on', on);
+      btn.tabIndex = on ? 0 : -1;
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    window.addEventListener('resize', update);
+    btn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const main = document.getElementById('main');
+      if (main) main.setAttribute('tabindex', '-1');
+    });
+  }
+</script>

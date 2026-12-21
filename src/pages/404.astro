@@ -6,7 +6,17 @@ import Base from '../layouts/Base.astro';
     <div class="wrap">
       <h1>الصفحة مش موجودة</h1>
       <p>يمكن الرابط قديم أو مكتوب غلط.</p>
-      <a class="btn btn--primary" href="/">الرئيسية</a>
+      <p class="stub-en" lang="en" dir="ltr">This page does not exist. It may be an old link, or a typo.</p>
+      <div class="stub-actions">
+        <a class="btn btn--primary" href="/">الرئيسية</a>
+        <a class="btn btn--ghost" href="/en/" lang="en" dir="ltr">Home (English)</a>
+        <a class="btn btn--ghost" href="/design/">إعلام وتصميم</a>
+      </div>
     </div>
   </section>
 </Base>
+
+<style>
+  .stub-en { color: var(--muted); font-size: 15px; margin-top: 10px; }
+  .stub-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+</style>

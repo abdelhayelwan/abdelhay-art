@@ -1,5 +1,13 @@
 ---
 import { site, nav } from '../data/site';
+
+const path = (Astro.url.pathname.replace(/\/+$/, '') || '/');
+const isActive = (href: string) => {
+  const h = href.replace(/\/+$/, '') || '/';
+  if (h === '/') return path === '/';
+  if (h === '/design/' || h === '/design') return path === '/design' || path.startsWith('/work');
+  return path === h || path.startsWith(h + '/');
+};
 ---
 <header class="site-header">
   <div class="wrap header-inner">
@@ -16,7 +24,7 @@ import { site, nav } from '../data/site';
       </a>
     </div>
     <nav class="nav" aria-label="التنقل الرئيسي">
-      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      {nav.map((item) => <a href={item.href} class:list={[{ 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>)}
     </nav>
     <a class="header-cta" href="/contact/">
       اطلب شغل
