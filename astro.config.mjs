@@ -16,6 +16,7 @@ export default defineConfig({
     '/writing/': '/journalism/',
     '/services/': '/tools/#services',
     '/en/services/': '/en/tools/#services',
+    '/Abdelhay_Elwan_CV_English.pdf': '/Abdelhay_Elwan_CV_English_2026.pdf',
   },
   integrations: [sitemap()],
   adapter: vercel(),
