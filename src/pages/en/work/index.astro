@@ -14,11 +14,11 @@ const enTitles: Record<string, string> = {
     <div class="wrap">
       <p class="eyebrow">Work</p>
       <h1 class="h2" style="margin-top:14px">Case studies</h1>
-      <p class="lede" style="margin-top:16px">The written case studies are in Arabic for now.</p>
+      <p class="lede" style="margin-top:16px">All three case studies are available in English.</p>
       <ul class="timeline" style="margin-top:36px">
         {works.map((work) => (
           <li>
-            <b><a href={`/work/${work.slug}/`}>{enTitles[work.slug] ?? work.title}</a></b>
+            <b><a href={`/en/work/${work.slug}/`}>{enTitles[work.slug] ?? work.title}</a></b>
             <span>{work.year}</span>
           </li>
         ))}

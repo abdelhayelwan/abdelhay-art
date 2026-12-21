@@ -33,7 +33,7 @@ const otherEn = [
   <div class="wrap">
     <div class="design-grid">
       {works.map((work, i) => (
-        <a class="d-item" href={`/work/${work.slug}/`} data-reveal>
+        <a class="d-item" href={`/en/work/${work.slug}/`} data-reveal>
           <div class="d-media">
             <Image src={work.cover} alt={work.coverAlt} widths={[360, 560, 800]} sizes="(max-width: 820px) 100vw, 33vw" loading={i < 3 ? 'eager' : 'lazy'} />
           </div>
