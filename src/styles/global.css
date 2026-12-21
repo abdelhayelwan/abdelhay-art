@@ -428,7 +428,7 @@ a.d-item:hover .d-title{color:var(--accent)}
 }
 
 /* ---------- Frames from inside the reel ---------- */
-.reel-player{margin:clamp(20px,2.6vw,30px) auto 0;max-width:min(100%,360px)}
+.reel-player{margin:clamp(20px,2.6vw,30px) auto 0;max-width:min(100%,440px)}
 .reel-player video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#0B0B0B;border:1px solid var(--line);border-radius:2px}
 .reel-player figcaption{margin-top:10px;font-size:13px;line-height:1.8;color:var(--ink-soft);text-align:center}
 @media (max-width:820px){.reel-player{max-width:100%}}
