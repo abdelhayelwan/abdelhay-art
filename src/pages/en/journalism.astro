@@ -1,9 +1,9 @@
 ---
 import BaseEn from '../../layouts/BaseEn.astro';
 import { writing } from '../../data/writing';
-import { enWord, coverageCount, madaratCount, mediumCount, linkedinCount } from '../../data/stats';
+import { enWordCap, enWord, coverageCount, madaratCount, mediumCount, linkedinCount } from '../../data/stats';
 const title = 'Journalism — Abdelhay Elwan';
-const description = `${enWord(madaratCount)} investigations on Madarat, ${enWord(coverageCount)} pieces of coverage of conferences and events, ${enWord(mediumCount)} essays on Medium and ${enWord(linkedinCount)} on LinkedIn: internet blocking, the digital divide, Egyptian media, and AI in creative work.`;
+const description = `${enWordCap(madaratCount)} investigations on Madarat, coverage of conferences, and essays on Medium and LinkedIn: internet blocking, the digital divide, Egyptian media and AI.`;
 const introEn: Record<string, string> = {
   coverage: 'Press coverage of conferences and events I attended, published on Madarat.',
   madarat: 'Investigations and essays under my name on my own platform, with their sources and method.',
