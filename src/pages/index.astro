@@ -8,7 +8,23 @@ const arNum = (n: number) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨
 
 const title = 'عبدالحي علوان — مدير فني ومدير إبداعي';
 const description = 'مدير فني ومدير إبداعي بخبرة تتجاوز 15 عامًا في التلفزيون والمنصات الرقمية، ومؤسس ورئيس تحرير منصة مدارات. هويات بصرية، إدارة فنية، موشن جرافيك، ومحتوى بالذكاء الاصطناعي.';
+
+const videoLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'شو ريل ٢٠٢٦ — عبدالحي علوان',
+  description: 'ستون ثانية من الشغل: هويات بصرية، موشن جرافيك، ريلز، وإنتاج بالذكاء الاصطناعي.',
+  thumbnailUrl: ['https://abdelhay.art/media/showreel-2026-poster.webp'],
+  uploadDate: '2026-12-22',
+  duration: 'PT60S',
+  contentUrl: 'https://abdelhay.art/media/showreel-2026.mp4',
+  width: 1920,
+  height: 1080,
+  inLanguage: 'ar',
+};
+
 ---
+<script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(videoLd)} />
 <Base title={title} description={description} path="/" enPath="/">
   <section class="hero">
     <div class="wrap hero-grid">
@@ -73,6 +89,21 @@ const description = 'مدير فني ومدير إبداعي بخبرة تتجا
           ))}
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section showreel" id="showreel">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">شو ريل</p>
+          <h2 class="h2" style="margin-top:14px">ستون ثانية من الشغل.</h2>
+        </div>
+      </div>
+      <video class="showreel-video" controls playsinline preload="metadata" poster="/media/showreel-2026-poster.webp" width="1920" height="1080" aria-label="شو ريل عبدالحي علوان ٢٠٢٦">
+        <source src="/media/showreel-2026.mp4" type="video/mp4" />
+        متصفحك مش بيدعم تشغيل الفيديو. <a href="/media/showreel-2026.mp4">نزّل الشو ريل</a>.
+      </video>
     </div>
   </section>
 

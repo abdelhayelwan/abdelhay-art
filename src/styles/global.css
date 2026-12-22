@@ -480,3 +480,7 @@ a.d-item:hover .d-title{color:var(--accent)}
 .wiki-block a{border-bottom:1px solid var(--line-strong);transition:border-color .25s var(--ease),color .25s var(--ease)}
 .wiki-block a:hover{border-color:var(--ink);color:var(--ink)}
 .wiki-block p{font-size:13px;color:var(--muted);line-height:1.8}
+
+/* ---------- Showreel ---------- */
+.showreel{padding-block:clamp(26px,4vw,46px)}
+.showreel-video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0B0B0B;border:1px solid var(--line);border-radius:2px}
