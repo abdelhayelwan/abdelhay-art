@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import portrait from '../assets/img/abdelhay-elwan-portrait.webp';
 import { timeline } from '../data/site';
 
 const title = 'عني — عبدالحي علوان';
@@ -27,8 +29,13 @@ const tools = [
 
   <div class="wrap">
     <div class="about-grid">
-      <div class="about-quote">
-        <p>«الهوية مش لوجو. الهوية هي إن الخبر يفضل معروف من شكله وهو بيتنقل من الشاشة للموبايل.»</p>
+      <div class="about-aside">
+        <figure class="about-photo">
+          <Image src={portrait} alt="عبدالحي علوان، مدير فني وصحفي" widths={[360, 520, 760]} sizes="(max-width:820px) 92vw, 400px" loading="lazy" />
+        </figure>
+        <div class="about-quote">
+          <p>«الهوية مش لوجو. الهوية هي إن الخبر يفضل معروف من شكله وهو بيتنقل من الشاشة للموبايل.»</p>
+        </div>
       </div>
       <div class="about-text">
         <p>

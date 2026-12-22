@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import BaseEn from '../../layouts/BaseEn.astro';
+import portrait from '../../assets/img/abdelhay-elwan-portrait.webp';
 import { timelineEn } from '../../data/en';
 import { enWordCap, enWord, yearsOfExperience } from '../../data/stats';
 const title = 'About — Abdelhay Elwan';
@@ -23,8 +25,13 @@ const tools = [
 
   <div class="wrap">
     <div class="about-grid">
-      <div class="about-quote">
-        <p>"Identity is not a logo. Identity is that a story is still recognisable as yours when it moves from the screen to the phone."</p>
+      <div class="about-aside">
+        <figure class="about-photo">
+          <Image src={portrait} alt="Abdelhay Elwan, art director and journalist" widths={[360, 520, 760]} sizes="(max-width:820px) 92vw, 400px" loading="lazy" />
+        </figure>
+        <div class="about-quote">
+          <p>"Identity is not a logo. Identity is that a story is still recognisable as yours when it moves from the screen to the phone."</p>
+        </div>
       </div>
       <div class="about-text">
         <p>I started in graphics and motion, then programme editing, until I became art director of the creative team at Alghad TV, running the daily social output from idea to delivery.</p>
