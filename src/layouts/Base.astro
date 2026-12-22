@@ -17,9 +17,38 @@ interface Props {
 const { title, description, path = Astro.url.pathname, noindex = false, ogImage = '/og-default.jpg', enPath } = Astro.props;
 const canonical = new URL(path, Astro.site);
 const enHref = enPath ? new URL(enPath.startsWith('/en/') ? enPath : `/en${enPath}`, Astro.site) : null;
+
+// ---- language counterpart (for the automatic language redirect) ----
+const allPages = Object.keys(import.meta.glob('/src/pages/**/*.astro'));
+const routesOf = (prefix: string) =>
+  allPages
+    .filter((p) => p.startsWith(prefix))
+    .map((p) => p.replace('/src/pages', '').replace(/\.astro$/, '').replace(/\/index$/, '/'))
+    .map((r) => (r.endsWith('/') ? r : r + '/'));
+const matchRoute = (routes: string[], target: string) => {
+  const norm = target.endsWith('/') ? target : target + '/';
+  for (const r of routes) {
+    if (r === norm) return true;
+    if (r.includes('[')) {
+      const re = new RegExp('^' + r.replace(/\[[^\]]+\]/g, '[^/]+').replace(/\//g, '\\/') + '$');
+      if (re.test(norm)) return true;
+    }
+  }
+  return false;
+};
+const enRoutes = routesOf('/src/pages/en/');
+const herePath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const enCandidate = herePath === '/' ? '/en/' : '/en' + herePath;
+const enCounterpart = noindex
+  ? null
+  : matchRoute(enRoutes, enCandidate)
+    ? enCandidate
+    : enHref
+      ? enHref.pathname
+      : null;
 ---
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" data-en={enCounterpart || undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,6 +59,27 @@ const enHref = enPath ? new URL(enPath.startsWith('/en/') ? enPath : `/en${enPat
     {enHref && <link rel="alternate" hreflang="en" href={enHref} />}
     <link rel="alternate" hreflang="x-default" href={canonical} />
     {noindex && <meta name="robots" content="noindex, follow" />}
+    <script is:inline>
+      // One-time automatic language redirect: a browser that is not Arabic goes to the
+      // English counterpart of this page. Skipped once a choice is stored in the `lang`
+      // cookie, for Arabic browsers, and for crawlers, so both versions stay indexable.
+      (function () {
+        try {
+          if (/(?:^|;\s*)lang=(ar|en)/.test(document.cookie)) return;
+          var target = document.documentElement.getAttribute('data-en');
+          if (!target) return;
+          var ua = navigator.userAgent || '';
+          if (/bot|crawler|spider|slurp|facebookexternalhit|embedly|whatsapp|linkedin|twitter|pinterest/i.test(ua)) return;
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          for (var i = 0; i < langs.length; i++) {
+            if (/^ar\b/i.test(langs[i] || '')) return;
+          }
+          if (location.pathname.replace(/\/+$/, '') === target.replace(/\/+$/, '')) return;
+          document.cookie = 'lang=en; path=/; max-age=31536000; samesite=lax';
+          location.replace(target + location.search + location.hash);
+        } catch (e) {}
+      })();
+    </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="theme-color" content="#F7F3EA" />
     <meta property="og:type" content="website" />

@@ -54,7 +54,7 @@ const isActive = (href: string) => {
       {nav.map((item) => <a href={item.href} class:list={[{ 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>)}
     </nav>
     <div class="header-actions">
-      <a class="lang-switch" href={enCounterpart} hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="lang-switch" href={enCounterpart} hreflang="en" lang="en" aria-label="English version" onclick="document.cookie='lang=en; path=/; max-age=31536000; samesite=lax'">EN</a>
       <a class="header-cta" href="/contact/">
       اطلب شغل
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="15" height="15"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
