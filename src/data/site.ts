@@ -16,7 +16,7 @@ import tiktokVietnam from '../assets/img/tiktok-vietnam.webp';
 export const site = {
   name: 'عبدالحي علوان',
   nameEn: 'Abdelhay Elwan',
-  role: 'مدير فني ومدير إبداعي',
+  role: 'مدير فني وصحفي',
   tagline: 'هويات بصرية · إدارة فنية · محتوى بالذكاء الاصطناعي',
   email: 'contact@abdelhay.art',
   phoneDisplay: '+20 100 033 0670',

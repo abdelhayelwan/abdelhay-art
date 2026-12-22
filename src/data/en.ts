@@ -1,6 +1,6 @@
 export const en = {
   name: 'Abdelhay Elwan',
-  role: 'Art Director & Creative Director',
+  role: 'Art Director & Journalist',
   tagline: 'Visual identity · Art direction · AI content',
   email: 'contact@abdelhay.art',
   phoneDisplay: '+20 100 033 0670',
