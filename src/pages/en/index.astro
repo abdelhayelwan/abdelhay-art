@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import BaseEn from '../../layouts/BaseEn.astro';
 import { en, timelineEn } from '../../data/en';
 import { heroCasesEn, worksEn, otherWorkEn, investigationsEn, tracksEn } from '../../data/enSite';
-import { enWordCap, enWord, yearsOfExperience, employersCount, investigationsCount, servicesCount, worksCount, essaysCount, publishedPieces } from '../../data/stats';
+import { enWord, yearsOfExperience, employersCount, investigationsCount, servicesCount, worksCount, essaysCount, publishedPieces } from '../../data/stats';
 const trackCount = (id: string) =>
   id === 'design' ? `${worksCount} works` : `${investigationsCount} investigations · ${essaysCount} essays`;
 
@@ -34,11 +34,8 @@ const videoLd = {
           <span>Art director · Creative director</span>
           <span>Founder &amp; editor-in-chief, Madarat</span>
         </div>
-        <h1>Art director and journalist. Visual systems built for daily production, and investigations published under my name.</h1>
-        <p class="hero-lede">
-          {enWordCap(yearsOfExperience)} years in television and digital platforms: visual identities, art direction, motion and AI production,
-          and investigations and essays published under my name — each track on its own, with the details and the links.
-        </p>
+        <h1>Art Director &amp; Journalist</h1>
+        <p class="hero-sub">Where visual craft meets the majesty of writing.</p>
 
         <div class="tracks">
           {tracksEn.map((t) => (
