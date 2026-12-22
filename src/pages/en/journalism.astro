@@ -1,24 +1,42 @@
 ---
 import BaseEn from '../../layouts/BaseEn.astro';
 import { writing } from '../../data/writing';
+import { enWord, coverageCount, madaratCount, mediumCount, linkedinCount } from '../../data/stats';
 const title = 'Journalism — Abdelhay Elwan';
-const description = 'Investigations on Madarat, coverage of conferences and events, and essays on Medium and LinkedIn: internet blocking, the digital divide, Egyptian media, and AI in creative work.';
+const description = `${enWord(madaratCount)} investigations on Madarat, ${enWord(coverageCount)} pieces of coverage of conferences and events, ${enWord(mediumCount)} essays on Medium and ${enWord(linkedinCount)} on LinkedIn: internet blocking, the digital divide, Egyptian media, and AI in creative work.`;
+const introEn: Record<string, string> = {
+  coverage: 'Press coverage of conferences and events I attended, published on Madarat.',
+  madarat: 'Investigations and essays under my name on my own platform, with their sources and method.',
+  medium: 'Longer analyses of media, technology and politics.',
+  linkedin: 'Posts on creativity, AI and journalism.',
+};
 const groupEn: Record<string, string> = { coverage: 'Coverage', madarat: 'Madarat', medium: 'Medium', linkedin: 'LinkedIn' };
+const filters = [{ id: 'all', label: 'All' }, ...writing.map((g) => ({ id: g.id, label: groupEn[g.id] ?? g.label }))];
 ---
 <BaseEn title={title} description={description} path="/journalism/">
   <section class="tool-hero">
     <div class="wrap">
       <p class="eyebrow">Track two</p>
       <h1>Journalism: investigations and essays under my name.</h1>
-      <p class="lede">I have published freelance journalism since 2011, on and off. Investigations published on Madarat, coverage of conferences and events, plus essays on Medium and LinkedIn. The published pieces are in Arabic; the links go to the originals.</p>
+      <p class="lede">
+        I have published freelance journalism since 2011, on and off. What is published under my name: {enWord(madaratCount)} investigations on Madarat, {enWord(coverageCount)} pieces of coverage of conferences and events, {enWord(mediumCount)} essays on Medium and {enWord(linkedinCount)} on LinkedIn.
+        The published pieces are in Arabic; the links go to the originals.
+      </p>
     </div>
   </section>
 
   <div class="wrap">
+    <div class="filters" role="group" aria-label="Filter the writing">
+      {filters.map((f, i) => (
+        <button class="filter" type="button" data-filter data-value={f.id} aria-pressed={i === 0 ? 'true' : 'false'}>{f.label}</button>
+      ))}
+    </div>
+
     {writing.map((group) => (
-      <section class="tool-group jgroup" id={group.id}>
+      <section class="tool-group jgroup" id={group.id} data-group={group.id}>
         <div class="tool-group-head">
           <h2>{groupEn[group.id] ?? group.label} <span>{group.items.length}</span></h2>
+          <p>{introEn[group.id] ?? ''}</p>
         </div>
         <ul class="writing-list">
           {group.items.map((item) => (
@@ -40,5 +58,6 @@ const groupEn: Record<string, string> = { coverage: 'Coverage', madarat: 'Madara
       </ul>
       <p>Written as <a href="https://ar.wikipedia.org/wiki/%D9%85%D8%B3%D8%AA%D8%AE%D8%AF%D9%85:Abdelhay_Elwan" target="_blank" rel="noopener">Abdelhay Elwan</a> on Arabic Wikipedia. The articles are in Arabic.</p>
     </section>
+    <p class="credit">Every link opens the original platform in a new tab. The investigations are published on <a href="https://madarat.site/" target="_blank" rel="noopener">Madarat</a>.</p>
   </div>
 </BaseEn>

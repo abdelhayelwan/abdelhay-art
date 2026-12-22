@@ -1,7 +1,34 @@
 ---
 import { site, nav } from '../data/site';
+// ---- language counterpart ----
+const allPages = Object.keys(import.meta.glob('/src/pages/**/*.astro'));
+const routesOf = (prefix: string) =>
+  allPages
+    .filter((p) => p.startsWith(prefix))
+    .map((p) => p.replace('/src/pages', '').replace(/\.astro$/, '').replace(/\/index$/, '/'))
+    .map((r) => (r.endsWith('/') ? r : r + '/'));
+const matchRoute = (routes: string[], target: string) => {
+  const norm = target.endsWith('/') ? target : target + '/';
+  for (const r of routes) {
+    if (r === norm) return true;
+    if (r.includes('[')) {
+      const re = new RegExp('^' + r.replace(/\[[^\]]+\]/g, '[^/]+').replace(/\//g, '\\/') + '$');
+      if (re.test(norm)) return true;
+    }
+  }
+  return false;
+};
+
 
 const path = (Astro.url.pathname.replace(/\/+$/, '') || '/');
+const arRoutes = routesOf('/src/pages/');
+const enRoutes = routesOf('/src/pages/en/');
+const enCounterpart = (() => {
+  const cur = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+  const candidate = '/en' + cur;
+  if (matchRoute(enRoutes, candidate)) return candidate;
+  return '/en/';
+})();
 const isActive = (href: string) => {
   const h = href.replace(/\/+$/, '') || '/';
   if (h === '/') return path === '/';
@@ -26,9 +53,12 @@ const isActive = (href: string) => {
     <nav class="nav" aria-label="التنقل الرئيسي">
       {nav.map((item) => <a href={item.href} class:list={[{ 'is-active': isActive(item.href) }]} aria-current={isActive(item.href) ? 'page' : undefined}>{item.label}</a>)}
     </nav>
-    <a class="header-cta" href="/contact/">
+    <div class="header-actions">
+      <a class="lang-switch" href={enCounterpart} hreflang="en" lang="en" aria-label="English version">EN</a>
+      <a class="header-cta" href="/contact/">
       اطلب شغل
-      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="15" height="15"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
-    </a>
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="15" height="15"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+      </a>
+    </div>
   </div>
 </header>

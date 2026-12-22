@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import { timeline, site } from '../data/site';
 
 const title = 'السيرة الذاتية — عبدالحي علوان';
-const description = 'السيرة الذاتية: مدير فني ومدير إبداعي بخبرة تتجاوز 15 عامًا، مؤسس ورئيس تحرير منصة مدارات.';
+import { arNum, yearsOfExperience } from '../data/stats';
+const description = `السيرة الذاتية: مدير فني ومدير إبداعي بخبرة ${arNum(yearsOfExperience)} عامًا، مؤسس ورئيس تحرير منصة مدارات.`;
 const skills = [
   { group: 'الإدارة والإخراج', items: 'الإدارة الفنية · الإخراج الإبداعي · قيادة فريق من 10 · استراتيجية المحتوى' },
   { group: 'التصميم والموشن', items: 'Photoshop · Illustrator · After Effects · Premiere Pro · Figma' },

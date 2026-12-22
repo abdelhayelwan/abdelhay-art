@@ -2,7 +2,8 @@
 import BaseEn from '../../layouts/BaseEn.astro';
 import { timelineEn, cvSkillsEn, en } from '../../data/en';
 const title = 'CV — Abdelhay Elwan';
-const description = 'CV: art director and creative director with more than 15 years of experience; founder and editor-in-chief of Madarat.';
+import { enWord, yearsOfExperience } from '../../data/stats';
+const description = `CV: art director and creative director with ${enWord(yearsOfExperience)} years of experience; founder and editor-in-chief of Madarat.`;
 ---
 <BaseEn title={title} description={description} path="/cv/">
   <section class="tool-hero">

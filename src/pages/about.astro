@@ -3,7 +3,8 @@ import Base from '../layouts/Base.astro';
 import { timeline } from '../data/site';
 
 const title = 'عني — عبدالحي علوان';
-const description = 'مدير فني ومدير إبداعي بخبرة تتجاوز 15 عامًا في التلفزيون والمنصات الرقمية، ومؤسس ورئيس تحرير منصة مدارات.';
+import { arNum, arWord, yearsOfExperience } from '../data/stats';
+const description = `مدير فني ومدير إبداعي بخبرة ${arNum(yearsOfExperience)} عامًا في التلفزيون والمنصات الرقمية، ومؤسس ورئيس تحرير منصة مدارات.`;
 const tools = [
   { group: 'التصميم', items: 'Photoshop · Illustrator · Figma' },
   { group: 'المونتاج والموشن', items: 'Premiere Pro · After Effects' },
@@ -18,7 +19,7 @@ const tools = [
       <p class="eyebrow">عني</p>
       <h1>مدير فني، ومؤسس غرفة أخبار.</h1>
       <p class="lede">
-        خمسة عشر عامًا في التلفزيون والمنصات الرقمية: من باكدجات القنوات وهوية الشاشة،
+        {arWord(yearsOfExperience)} عامًا في التلفزيون والمنصات الرقمية: من باكدجات القنوات وهوية الشاشة،
         لحد بناء منصة إخبارية كاملة من الصفر.
       </p>
     </div>

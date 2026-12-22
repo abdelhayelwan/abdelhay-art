@@ -1,8 +1,9 @@
 ---
 import BaseEn from '../../layouts/BaseEn.astro';
 import { timelineEn } from '../../data/en';
+import { enWordCap, enWord, yearsOfExperience } from '../../data/stats';
 const title = 'About — Abdelhay Elwan';
-const description = 'Art director and creative director with more than 15 years in television and digital platforms; founder and editor-in-chief of Madarat.';
+const description = `Art director and creative director with ${enWord(yearsOfExperience)} years in television and digital platforms; founder and editor-in-chief of Madarat.`;
 const tools = [
   { group: 'Design', items: 'Photoshop · Illustrator · Figma' },
   { group: 'Editing & motion', items: 'Premiere Pro · After Effects' },
@@ -16,7 +17,7 @@ const tools = [
     <div class="wrap">
       <p class="eyebrow">About</p>
       <h1>An art director who also runs a newsroom.</h1>
-      <p class="lede">Fifteen years in television and digital platforms, from channel packages to a full news platform built from scratch.</p>
+      <p class="lede">{enWordCap(yearsOfExperience)} years in television and digital platforms, from channel packages to a full news platform built from scratch.</p>
     </div>
   </section>
 

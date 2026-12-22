@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import { designItems, designFilters, services, timeline } from '../data/site';
+import { arNum, arWord, yearsOfExperience, servicesCount } from '../data/stats';
 
 const title = 'إعلام وتصميم — عبدالحي علوان';
 const description = 'هويات بصرية، إدارة فنية، موشن جرافيك، ريلز، وإنتاج بالذكاء الاصطناعي. أعمال لقناة الغد وABC News Egypt ومنصة مدارات.';
@@ -30,7 +31,7 @@ const videoLd = {
       <p class="eyebrow">المسار الأول</p>
       <h1>إعلام وتصميم: من الهوية إلى التنفيذ اليومي.</h1>
       <p class="lede">
-        خمسة عشر عامًا داخل غرف الأخبار والاستوديوهات. هويات بصرية للقنوات والمنصات،
+        {arWord(yearsOfExperience)} عامًا داخل غرف الأخبار والاستوديوهات. هويات بصرية للقنوات والمنصات،
         إدارة فنية للفرق الإبداعية، موشن وريلز، وخطوط إنتاج بالذكاء الاصطناعي.
       </p>
     </div>
@@ -80,7 +81,7 @@ const videoLd = {
         <h2>خدمات للشركات</h2>
         <p>نفس الشغل اللي بعمله جوّه القنوات، بشكل مباشر مع الشركات والفرق.</p>
       </div>
-      <p class="credit"><a href="/tools/#services">الخدمات الستة كاملة</a></p>
+      <p class="credit"><a href="/tools/#services">كل الخدمات ({arNum(servicesCount)})</a></p>
     </section>
   </div>
 

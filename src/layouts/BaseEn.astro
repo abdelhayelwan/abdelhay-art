@@ -2,6 +2,25 @@
 import '../styles/global.css';
 import { en, navEn } from '../data/en';
 import BackToTop from '../components/BackToTop.astro';
+// ---- language counterpart ----
+const allPages = Object.keys(import.meta.glob('/src/pages/**/*.astro'));
+const routesOf = (prefix: string) =>
+  allPages
+    .filter((p) => p.startsWith(prefix))
+    .map((p) => p.replace('/src/pages', '').replace(/\.astro$/, '').replace(/\/index$/, '/'))
+    .map((r) => (r.endsWith('/') ? r : r + '/'));
+const matchRoute = (routes: string[], target: string) => {
+  const norm = target.endsWith('/') ? target : target + '/';
+  for (const r of routes) {
+    if (r === norm) return true;
+    if (r.includes('[')) {
+      const re = new RegExp('^' + r.replace(/\[[^\]]+\]/g, '[^/]+').replace(/\//g, '\\/') + '$');
+      if (re.test(norm)) return true;
+    }
+  }
+  return false;
+};
+
 
 interface Props {
   title: string;
@@ -16,6 +35,13 @@ const canonical = new URL(enPath, Astro.site);
 const arPath = enPath.replace(/^\/en/, '') || '/';
 const year = new Date().getFullYear();
 const enCurrent = Astro.url.pathname.replace(/\/+$/, '') || '/en';
+const arRoutesEn = routesOf('/src/pages/').filter((r) => !r.startsWith('/en/'));
+const arCounterpart = (() => {
+  const cur = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+  const candidate = cur.replace(/^\/en/, '') || '/';
+  if (matchRoute(arRoutesEn, candidate)) return candidate;
+  return '/';
+})();
 const isActiveEn = (href: string) => {
   const h = href.replace(/\/+$/, '');
   if (h === '/en') return enCurrent === '/en';
@@ -69,10 +95,13 @@ const isActiveEn = (href: string) => {
         <nav class="nav" aria-label="Main navigation">
           {navEn.map((item) => <a href={item.href} class:list={[{ 'is-active': isActiveEn(item.href) }]} aria-current={isActiveEn(item.href) ? 'page' : undefined}>{item.label}</a>)}
         </nav>
-        <a class="header-cta" href="/en/contact/">
+        <div class="header-actions">
+          <a class="lang-switch" href={arCounterpart} hreflang="ar" lang="ar" aria-label="النسخة العربية">عربي</a>
+          <a class="header-cta" href="/en/contact/">
           Hire me
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="15" height="15"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
-        </a>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="15" height="15"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+          </a>
+        </div>
       </div>
     </header>
     <main id="main">
@@ -102,6 +131,56 @@ const isActiveEn = (href: string) => {
         { rootMargin: '0px 0px -6% 0px', threshold: 0.06 }
       );
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Hero slider
+      const slider = document.querySelector<HTMLElement>('[data-hero-slider]');
+      if (slider) {
+        const slides = Array.from(slider.querySelectorAll<HTMLElement>('[data-hero-slide]'));
+        const dots = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-hero-dot]'));
+        const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        let index = 0;
+        let timer: number | null = null;
+        const go = (n: number) => {
+          index = (n + slides.length) % slides.length;
+          slides.forEach((s, k) => s.classList.toggle('is-active', k === index));
+          dots.forEach((d, k) => d.setAttribute('aria-current', String(k === index)));
+        };
+        const stop = () => {
+          if (timer !== null) {
+            window.clearInterval(timer);
+            timer = null;
+          }
+        };
+        const start = () => {
+          if (reduce || slides.length < 2) return;
+          stop();
+          timer = window.setInterval(() => go(index + 1), 6000);
+        };
+        dots.forEach((dot, k) =>
+          dot.addEventListener('click', () => {
+            go(k);
+            start();
+          })
+        );
+        slider.addEventListener('mouseenter', stop);
+        slider.addEventListener('mouseleave', start);
+        document.addEventListener('visibilitychange', () => (document.hidden ? stop() : start()));
+        start();
+      }
+
+      // Horizontal strip arrows
+      document.querySelectorAll<HTMLElement>('[data-strip]').forEach((wrap) => {
+        const track = wrap.querySelector<HTMLElement>('[data-strip-track]');
+        if (!track) return;
+        const dir = getComputedStyle(track).direction === 'rtl' ? -1 : 1;
+        const step = () => Math.max(240, Math.round(track.clientWidth * 0.72));
+        wrap.querySelectorAll('[data-strip-next]').forEach((b) =>
+          b.addEventListener('click', () => track.scrollBy({ left: dir * step(), behavior: 'smooth' }))
+        );
+        wrap.querySelectorAll('[data-strip-prev]').forEach((b) =>
+          b.addEventListener('click', () => track.scrollBy({ left: -dir * step(), behavior: 'smooth' }))
+        );
+      });
     </script>
   </body>
 </html>

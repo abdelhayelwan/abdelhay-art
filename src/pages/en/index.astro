@@ -1,11 +1,14 @@
 ---
 import { Image } from 'astro:assets';
 import BaseEn from '../../layouts/BaseEn.astro';
-import alghadDubai from '../../assets/img/alghad-dubai.webp';
-import alghadHeroBoard from '../../assets/img/alghad-social/hero-board.webp';
-import { en, servicesEn } from '../../data/en';
+import { en, timelineEn } from '../../data/en';
+import { heroCasesEn, worksEn, otherWorkEn, investigationsEn, tracksEn } from '../../data/enSite';
+import { enWordCap, enWord, yearsOfExperience, employersCount, investigationsCount, servicesCount, worksCount, essaysCount, publishedPieces } from '../../data/stats';
+const trackCount = (id: string) =>
+  id === 'design' ? `${worksCount} works` : `${investigationsCount} investigations · ${essaysCount} essays`;
+
 const title = 'Abdelhay Elwan — Art Director & Creative Director';
-const description = 'Art director and creative director with more than 15 years in broadcast media and digital production; founder and editor-in-chief of Madarat.';
+const description = `Art director and creative director with ${enWord(yearsOfExperience)} years in broadcast media and digital production; founder and editor-in-chief of Madarat.`;
 
 const videoLd = {
   '@context': 'https://schema.org',
@@ -29,28 +32,63 @@ const videoLd = {
       <div>
         <div class="hero-kicker">
           <span>Art director · Creative director</span>
-          <span>Founder, Madarat</span>
+          <span>Founder &amp; editor-in-chief, Madarat</span>
         </div>
         <h1>Journalist and art director. Two bodies of work: <em>journalism</em>, and design and media.</h1>
         <p class="hero-lede">
-          Fifteen years in television and digital platforms: channel identities, art direction,
-          motion and social video, and newsroom production lines built on AI with human editorial control.
+          {enWordCap(yearsOfExperience)} years in television and digital platforms: visual identities, art direction, motion and AI production,
+          and investigations and essays published under my name — each track on its own, with the details and the links.
         </p>
+
+        <div class="tracks">
+          {tracksEn.map((t) => (
+            <a class="track" href={t.href} data-reveal>
+              <span class="track-count">{trackCount(t.id)}</span>
+              <h2 class="track-name">
+                {t.label}
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="16" height="16"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+              </h2>
+              <p>{t.line}</p>
+              <span class="track-meta">{t.meta}</span>
+            </a>
+          ))}
+        </div>
+
         <div class="hero-actions">
-          <a class="btn btn--primary" href="/en/tools/#services">Services</a>
-          <a class="btn btn--ghost" href="/en/contact/">Get in touch</a>
+          <a class="btn btn--primary" href="/en/contact/">
+            Hire me
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+          </a>
+          <a class="btn btn--ghost" href="/en/cv/">CV</a>
         </div>
         <div class="hero-stats">
-          <div class="stat"><b>15+</b><span>years in media</span></div>
-          <div class="stat"><b>5</b><span>channels &amp; platforms</span></div>
-          <div class="stat"><b>2</b><span>bodies of work</span></div>
+          <div class="stat"><b>{yearsOfExperience}+</b><span>years in media</span></div>
+          <div class="stat"><b>{employersCount}</b><span>employers</span></div>
+          <div class="stat"><b>{publishedPieces}</b><span>published pieces</span></div>
         </div>
       </div>
-      <div class="hero-cases">
-        <a class="case-slide is-active" href="/work/alghad-identity/">
-          <div class="case-top"><span class="case-label">Case study</span><span class="case-name">Alghad TV identity</span></div>
-          <div class="case-media"><Image src={alghadHeroBoard} alt="Four published Alghad cards: breaking, investigation, feature and a reel cover, under the Alghad logo and the section colour strip" widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 42vw" loading="eager" /></div>
-        </a>
+
+      <div class="hero-cases" data-hero-slider>
+        {heroCasesEn.map((item, i) => (
+          <a class:list={['case-slide', { 'is-active': i === 0 }]} href={`/en/work/${item.slug}/`} data-hero-slide>
+            <div class="case-top">
+              <span class="case-label">Case study</span>
+              <span class="case-name">{item.name}</span>
+            </div>
+            <div class="case-media">
+              <Image src={item.src} alt={item.alt} widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 42vw" loading={i === 0 ? 'eager' : 'lazy'} />
+            </div>
+            <span class="case-cta">
+              Open the case
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="16" height="16"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+            </span>
+          </a>
+        ))}
+        <div class="hero-dots" role="tablist" aria-label="Case studies">
+          {heroCasesEn.map((item, i) => (
+            <button type="button" data-hero-dot aria-current={i === 0 ? 'true' : 'false'} aria-label={`Case: ${item.name}`}></button>
+          ))}
+        </div>
       </div>
     </div>
   </section>
@@ -70,29 +108,158 @@ const videoLd = {
     </div>
   </section>
 
-  <section class="section services" id="services">
+  <section class="section section--tight" id="work">
     <div class="wrap">
-      <div class="sec-head">
-        <h2 class="h2">What I do</h2>
-        <a class="sec-link" href="/en/tools/#services">All six services</a>
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">Selected work</p>
+          <h2 class="h2" style="margin-top:14px">Three cases from the design track.</h2>
+        </div>
+        <a class="sec-link" href="/en/design/">All work</a>
+      </div>
+
+      <div class="work-grid">
+        {worksEn.map((work, i) => (
+          <a class={`card card--${work.layout}`} href={`/en/work/${work.slug}/`} data-reveal style={`transition-delay:${i * 70}ms`}>
+            <div class="card-media">
+              <Image
+                src={work.cover}
+                alt={work.coverAlt}
+                widths={[400, 640, 900]}
+                sizes={work.layout === 'wide' ? '(max-width: 900px) 100vw, 58vw' : '(max-width: 900px) 100vw, 40vw'}
+                loading="lazy"
+              />
+            </div>
+            <div class="card-body">
+              <div>
+                <h3 class="card-title">{work.title}</h3>
+                <p class="card-tags">{work.tags}</p>
+              </div>
+              <span class="card-meta">{work.year}</span>
+            </div>
+          </a>
+        ))}
+
+        <aside class="card card--tall investigations" data-reveal>
+          <div class="inv-head">
+            <span class="eyebrow" style="color:rgba(247,243,234,.6)">Investigations under my name · Madarat</span>
+            <h3>{enWord(investigationsCount)} investigations published on Madarat, with their sources and method.</h3>
+          </div>
+          <ul class="inv-list">
+            {investigationsEn.map((item) => (
+              <li>
+                <a href={item.href} target="_blank" rel="noopener">
+                  <span lang="ar" dir="rtl">{item.title}</span>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" width="15" height="15"><path d="M7 17 17 7M17 7H9m8 0v8" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="inv-more">
+            All the writing is in the <a href="/en/journalism/">journalism track</a>.
+          </p>
+        </aside>
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="h2">Selected work</h2>
-        <a class="sec-link" href="/en/design/">Design &amp; media</a>
+  <section class="section section--tight">
+    <div class="wrap" data-strip>
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">More work</p>
+          <h2 class="h2" style="margin-top:14px">Motion, reels and ads.</h2>
+        </div>
+        <div class="strip-nav">
+          <button type="button" data-strip-prev aria-label="Previous">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M15 5l-7 7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+          </button>
+          <button type="button" data-strip-next aria-label="Next">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 5l7 7-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"></path></svg>
+          </button>
+        </div>
       </div>
-      <ul class="timeline">
-        <li><b><a href="/en/work/alghad-identity/">Alghad TV identity</a></b><span>2020 – 2026</span></li>
-        <li><b><a href="/en/work/abc-news-egypt/">ABC News Egypt identity</a></b><span>2025</span></li>
-        <li><b><a href="/en/work/madarat/">Madarat news platform</a></b><span>2026</span></li>
-      </ul>
-      <div class="services-cta">
-        <a class="btn btn--primary" href="/en/contact/">Hire me</a>
-        <p>{en.email}</p>
+      <div class="strip" data-strip-track>
+        {otherWorkEn.map((item) => (
+          <figure>
+            <div class="strip-media">
+              <Image src={item.src} alt={item.alt} widths={[320, 480, 640]} sizes="(max-width: 700px) 74vw, 30vw" loading="lazy" />
+            </div>
+            <figcaption>{item.caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">Services for companies</p>
+          <h2 class="h2" style="margin-top:14px">From identity to the daily output.</h2>
+        </div>
+        <a class="sec-link" href="/en/tools/#services">All services ({servicesCount})</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="about">
+    <div class="wrap about-grid">
+      <p class="about-quote" data-reveal>Design is not decoration. Design is the way a story or an idea <span>reaches people</span>.</p>
+      <div data-reveal>
+        <div class="about-text">
+          <p>
+            I started in 3D in 2009, came into television through graphics and motion, and reached art direction of the
+            creative team at Alghad TV: the channel identity on screen, on social, and in the big coverage.
+          </p>
+          <p>
+            In 2026 I founded <strong>Madarat</strong>, an independent news platform, and run it as editor-in-chief — from design
+            and the newsroom to the production line, verification and publishing. The work does not stop at the image:
+            the question became how the story reaches people correctly.
+          </p>
+        </div>
+        <ul class="timeline">
+          {timelineEn.map((item) => (
+            <li><b>{item.role} — {item.org}</b><span>{item.years}</span></li>
+          ))}
+        </ul>
+        <p style="margin-top:18px;font-size:14px;color:var(--muted)">
+          And <a href="/en/journalism/" style="border-bottom:1px solid var(--line-strong);color:var(--ink)">{publishedPieces} published pieces</a> of investigations and essays on Madarat, Medium and LinkedIn.
+        </p>
+        <div class="hero-actions" style="margin-top:22px">
+          <a class="btn btn--ghost" href="/en/about/">About me in detail</a>
+          <a class="btn btn--ghost" href="/en/cv/">CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="wrap">
+      <p class="eyebrow" data-reveal>Contact</p>
+      <h2 data-reveal>A project or a job? Let's talk.</h2>
+      <div class="contact-grid">
+        <div data-reveal>
+          <a class="contact-mail" href={`mailto:${en.email}`}>{en.email}</a>
+          <div class="contact-list">
+            <div>
+              <span>Phone / WhatsApp</span>
+              <a href={`tel:${en.phoneHref}`} dir="ltr">{en.phoneDisplay}</a>
+            </div>
+            <div>
+              <span>Location</span>
+              {en.location}
+            </div>
+          </div>
+        </div>
+        <div data-reveal>
+          <div class="socials">
+            {en.socials.map((social) => (
+              <a href={social.href} rel="me noopener" target="_blank">{social.label}</a>
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   </section>
