@@ -6,7 +6,23 @@ import alghadHeroBoard from '../../assets/img/alghad-social/hero-board.webp';
 import { en, servicesEn } from '../../data/en';
 const title = 'Abdelhay Elwan — Art Director & Creative Director';
 const description = 'Art director and creative director with more than 15 years in broadcast media and digital production; founder and editor-in-chief of Madarat.';
+
+const videoLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'Showreel 2026 — Abdelhay Elwan',
+  description: 'Sixty seconds of work: visual identities, motion graphics, reels, and AI production.',
+  thumbnailUrl: ['https://abdelhay.art/media/showreel-2026-poster.webp'],
+  uploadDate: '2026-12-22',
+  duration: 'PT60S',
+  contentUrl: 'https://abdelhay.art/media/showreel-2026.mp4',
+  width: 1920,
+  height: 1080,
+  inLanguage: 'en',
+};
+
 ---
+<script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(videoLd)} />
 <BaseEn title={title} description={description} path="/">
   <section class="hero">
     <div class="wrap hero-grid">
@@ -36,6 +52,21 @@ const description = 'Art director and creative director with more than 15 years 
           <div class="case-media"><Image src={alghadHeroBoard} alt="Four published Alghad cards: breaking, investigation, feature and a reel cover, under the Alghad logo and the section colour strip" widths={[480, 720, 960]} sizes="(max-width: 900px) 100vw, 42vw" loading="eager" /></div>
         </a>
       </div>
+    </div>
+  </section>
+
+  <section class="section showreel" id="showreel">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">Showreel</p>
+          <h2 class="h2" style="margin-top:14px">Sixty seconds of work.</h2>
+        </div>
+      </div>
+      <video class="showreel-video" controls playsinline preload="metadata" poster="/media/showreel-2026-poster.webp" width="1920" height="1080" aria-label="Showreel — Abdelhay Elwan, 2026">
+        <source src="/media/showreel-2026.mp4" type="video/mp4" />
+        Your browser can't play this video. <a href="/media/showreel-2026.mp4">Download the showreel</a>.
+      </video>
     </div>
   </section>
 

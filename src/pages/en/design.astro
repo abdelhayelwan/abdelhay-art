@@ -9,13 +9,44 @@ const enTitles: Record<string, string> = {
   'abc-news-egypt': 'ABC News Egypt: one identity across every story',
   madarat: 'Madarat: a news platform built from scratch',
 };
+
+const videoLd = {
+  '@context': 'https://schema.org',
+  '@type': 'VideoObject',
+  name: 'Showreel 2026 — Abdelhay Elwan',
+  description: 'Sixty seconds of work: visual identities, motion graphics, reels, and AI production.',
+  thumbnailUrl: ['https://abdelhay.art/media/showreel-2026-poster.webp'],
+  uploadDate: '2026-12-22',
+  duration: 'PT60S',
+  contentUrl: 'https://abdelhay.art/media/showreel-2026.mp4',
+  width: 1920,
+  height: 1080,
+  inLanguage: 'en',
+};
+
 ---
+<script slot="head" type="application/ld+json" is:inline set:html={JSON.stringify(videoLd)} />
 <BaseEn title={title} description={description} path="/design/">
   <section class="tool-hero">
     <div class="wrap">
       <p class="eyebrow">Track one</p>
       <h1>Design &amp; media: from identity to the daily output.</h1>
       <p class="lede">Fifteen years inside newsrooms and studios: identities for channels and platforms, art direction for creative teams, motion and reels, and AI production lines.</p>
+    </div>
+  </section>
+
+  <section class="section showreel" id="showreel">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <div>
+          <p class="eyebrow">Showreel</p>
+          <h2 class="h2" style="margin-top:14px">Sixty seconds of work.</h2>
+        </div>
+      </div>
+      <video class="showreel-video" controls playsinline preload="metadata" poster="/media/showreel-2026-poster.webp" width="1920" height="1080" aria-label="Showreel — Abdelhay Elwan, 2026">
+        <source src="/media/showreel-2026.mp4" type="video/mp4" />
+        Your browser can't play this video. <a href="/media/showreel-2026.mp4">Download the showreel</a>.
+      </video>
     </div>
   </section>
 
