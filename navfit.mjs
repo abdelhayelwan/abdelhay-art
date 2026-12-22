@@ -1,21 +1,24 @@
 import { chromium } from 'playwright-core';
-const base = process.argv[2];
-const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
-const out = [];
-for (const w of [360, 390, 414]) {
-  for (const [url, lang] of [[base + '/', 'ar'], [base + '/en/', 'en']]) {
-    const p = await b.newPage({ viewport: { width: w, height: 800 }, deviceScaleFactor: 2 });
-    await p.goto(url, { waitUntil: 'networkidle' });
-    const r = await p.evaluate(() => {
-      const nav = document.querySelector('.nav');
-      const items = [...nav.querySelectorAll('a')].map(a => a.getBoundingClientRect().top);
-      const rows = new Set(items.map(t => Math.round(t))).size;
-      return { navH: Math.round(nav.getBoundingClientRect().height), rows, headerH: Math.round(document.querySelector('.site-header').getBoundingClientRect().height) };
-    });
-    await p.screenshot({ path: `/downloads/navfit-${lang}-${w}.png`, clip: { x: 0, y: 0, width: w, height: 150 } });
-    out.push({ w, lang, ...r });
-    await p.close();
-  }
+const base = 'http://localhost:4408';
+const browser = await chromium.launch({ executablePath: '/usr/bin/google-chrome' });
+for (const lang of ['ar','en']) {
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 900 }, locale: lang==='ar'?'ar-EG':'en-US' });
+  await ctx.addCookies([{ name: 'lang', value: lang, url: base }]);
+  const page = await ctx.newPage();
+  await page.goto(base + (lang==='ar'?'/about/':'/en/about/'), { waitUntil: 'networkidle' });
+  const out = await page.evaluate(() => {
+    const nav = document.querySelector('nav.nav');
+    const res = [];
+    for (const [fs, gap] of [[12,10],[11.5,9],[11.5,8],[11,8],[11,7],[10.5,7]]) {
+      nav.style.fontSize = fs + 'px';
+      nav.style.gap = `4px ${gap}px`;
+      nav.style.flexWrap = 'nowrap';
+      res.push({ fs, gap, contentW: Math.round(nav.scrollWidth), avail: Math.round(nav.clientWidth), fits: nav.scrollWidth <= nav.clientWidth });
+    }
+    nav.style.cssText = '';
+    return res;
+  });
+  console.log(lang, JSON.stringify(out));
+  await ctx.close();
 }
-console.log(JSON.stringify(out));
-await b.close();
+await browser.close();
